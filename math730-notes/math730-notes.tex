@@ -2150,7 +2150,7 @@ H_n^\Delta(X) \cong H_n^\Delta(X^{n+1}) \cong H_n(X^{n+1}) \cong H_n(X)
 Consider $f:S^n \to S^n$. Let $\alpha$ be a generator of $H_n(S^n) \cong \Z$. Then $f_{n*}(\alpha) = k\alpha$. The \term[]{degree} of $f$ is \term[]{$\deg (f)$} $:= k$.
 \end{defn}
 
-\begin{prop}
+\begin{prop} \label{prop:6-degree-props}
 The degree has some basic properties:
 \begin{enumerate}
     \item $\deg(\id)=1$.
@@ -2198,8 +2198,117 @@ thus the desired map is an isomorphism.
 
 Now (5) is clear, since $A_{n+1}$ maps $\sigma_1 -\sigma_2 \mapsto \sigma_2-\sigma_1$, then $\deg =-1$.
 
-For (6), if $A \sim \id$, then $(-1)^{n+1}=1$ and so $n$ is odd. On the other hand, if $n$ is odd... (continued next time).
+For (6), if $A \sim \id$, then $(-1)^{n+1}=1$ and so $n$ is odd. On the other hand, if $n$ is odd, then let $2m=n+1$, and we have $S^n \subset \R^{n+1} = \R^{2m}\cong \C^m$, and consider the homotopy $H(X,t)=e^{it}X$.
 \end{proof}
 
+\begin{thm}[Hairy Ball Theorem] \label{thm:hairy-ball}
+There exists a vector field $V:S^n \to \R^{n+1}$ such that for every $x \in S^n$, $V(x) \ne 0$ and $V(x)$ is tangent to $S^n$, if and only if $n$ is odd.
+\end{thm}
+
+\begin{proof}
+If $n$ is odd, then $S^n\subset \R^{n+1}=\R^{2m}$, and define 
+\begin{align*}
+V(x_1,\dots,x_{2m}) = \paren{x_2,-x_1,x_4,-x_3,\dots,x_{2m},-x_{2m-1}},
+\end{align*}
+which one sees satisfies the non-zero and tangent condition. Converely, suppose such a $V$ exists, and assume WLOG that $\norm{V} = 1$. Consider the homotopy \begin{align*}
+H(x,t):=\cos(t)x + \sin(t)V(x):S^n \times [0,\pi] \to S^n,
+\end{align*}
+and observe
+\begin{align*}
+\norm{H(x,t)}^2 &= \cos^2t \norm x^2 + \sin ^2 t \norm{V(x)}
+^2 + 2 \cos t \sin t \angles{x,V(x)} \\
+&= \cos^2 t + \sin^2 t = 1.
+\end{align*}
+It follows that $\id \sim A$, thus $n$ is odd by \Cref{prop:6-degree-props}, part $6$.
+\end{proof}
+
+\begin{prop} \label{prop:no-fixed-points-homotopic-to-A}
+Suppose $f:S^n \to S^n$ doesn't have fixed points. Then $f$ is homotopic to $A$.
+\end{prop}
+
+\begin{proof}
+Suppose $f$ is such a function. Consider the line between $f(x)$ and $-x$, namely $t(-x) + (1-t)f(x)$, which is non-zero for all $x$ since $f(x) \ne x$. Now defining
+\begin{align*}
+H(x,t) := \frac{(1-t)f(x)-tx}{\norm{(1-t)f(x)-tx}}
+\end{align*}
+provides a homotopy between $f$ and $A$.
+\end{proof}
+
+\begin{cor}
+Suppose $n$ is even, and a group $G$ acts freely on $S^n$. If $fx \ne x$ for all $f \in G\sm \{1\}$, then $G \cong \Z/2\Z$.
+\end{cor}
+
+\begin{proof}
+Let $f \in G \sm \{1\}$. Then the map $x \mapsto fx:S^n \to S^n$ has no fixed points, so by \Cref{prop:no-fixed-points-homotopic-to-A}, 
+\begin{align*}
+f \sim A &\implies \deg f = -1 \\ 
+& \implies \deg (gf)=1 \: \forall g \in G\sm \{1\} \\
+& \implies gf = \id \: \forall f,g \in G \sm \{1\} \\
+& \implies G \cong \Z/2\Z.
+\end{align*}
+\end{proof}
+
+Suppose $f:S^n \to S^n$ is continuous, and suppose further that $y \in S^n$ is such that $f^{-1}(y) = \brax{X_1,\dots,X_m}$, i.e. the preimage of $y$ is finite. Choose $V\ni y$ open such that
+\begin{align*}
+f^{-1}(V) = \coprod_{i=1}^m U_i, \quad X_i \in U_i.
+\end{align*}
+Now consider the short exact sequence
+\begin{align*}
+0 \to C_n(S^n \sm \{y\}) \to C_n(S^n) \arr[p] C_n(S^n,S^n\sm \{0\} ) \to 0,
+\end{align*}
+which induces the long exact sequence
+\begin{align*}
+H_n(S^n \sm \{y\}) \to H_n(S^n) \arr[p_*] H_n(S^n,S^n \sm \{y\}) \to H_{n-1}(S_n\sm \{y\}),
+\end{align*}
+but $S_n \sm \{y\}$ is contractible, so we just have
+\begin{align*}
+0 \to H_n(S^n) \arr[p_*] H_n(S^n,S^n \sm \{y\}) \to 0,
+\end{align*}
+hence $p_*$ is an isomorphism. Now we have the commutative diagram
+
+% https://q.uiver.app/#q=WzAsNyxbMCw0LCJIX24oU15uLFNebiBcXHNtIFxce1hfMSxcXGRvdHMsWF9tXFx9KSJdLFsyLDQsIkhfbihTXm4sU15uIFxcc20gXFx7eVxcfSkiXSxbMiwyLCJIX24oVixWIFxcc20gXFx7eVxcfSkiXSxbMCwyLCJIX25cXHBhcmVueyBcXGNvcHJvZCBVX2ksIFxcY29wcm9kIChVX2kgXFxzbSBcXHtYX2lcXH0pIH0iXSxbMiw2LCJIX24oU15uKSJdLFswLDYsIkhfbihTXm4pIl0sWzAsMCwiXFxiaWdvcGx1cyBIX24oVV9pLFVfaSBcXHNtIFxce1hfaVxcfSkiXSxbMCwxLCJmX3tuKn0iXSxbMiwxLCJpIiwyXSxbMiwxLCJcXHZzaW0gXFw6IFxcdGV4dHtFeGNpc2lvbn0iXSxbMywyLCJmX3tuKn0iXSxbMywwLCJcXHZzaW0iXSxbNCwxLCJwXyoiXSxbNCwxLCJcXHZzaW0iLDJdLFs1LDQsImZfe24qfSJdLFs1LDAsInBfKiJdLFs2LDMsIlxcdnNpbSJdLFs2LDJdXQ==
+\[\begin{tikzcd}[ampersand replacement=\&,cramped]
+	{\bigoplus H_n(U_i,U_i \sm \{X_i\})} \&\& \\
+	\\
+	{H_n\paren{ \coprod U_i, \coprod (U_i \sm \{X_i\}) }} \&\& {H_n(V,V \sm \{y\})} \\
+	\\
+	{H_n(S^n,S^n \sm \{X_1,\dots,X_m\})} \&\& {H_n(S^n,S^n \sm \{y\})} \\
+	\\
+	{H_n(S^n)} \&\& {H_n(S^n)}
+	\arrow["\vsim", from=1-1, to=3-1]
+	\arrow[from=1-1, to=3-3]
+	\arrow["{f_{n*}}", from=3-1, to=3-3]
+	\arrow["\vsim", from=3-1, to=5-1]
+	\arrow["i"', from=3-3, to=5-3]
+	\arrow["{\vsim \: \text{Excision}}", from=3-3, to=5-3]
+	\arrow["{f_{n*}}", from=5-1, to=5-3]
+	\arrow["{p_*}", from=7-1, to=5-1]
+	\arrow["{f_{n*}}", from=7-1, to=7-3]
+	\arrow["{p_*}", from=7-3, to=5-3]
+	\arrow["\vsim"', from=7-3, to=5-3]
+\end{tikzcd}\]
+
+Hence $H_n(U_j,U_j \sm \{X_j\})$ is generated by
+\begin{align*}
+\tilde p_{n*} \paren{\tilde i_{jn*}}^{-1}(\alpha)= \alpha_i,
+\end{align*}
+and $H_n(V,V \sm \{y\})$ is generated by 
+\begin{align*}
+\tilde p_{n*} \paren{i_{n*}}^{-1}(\alpha) = \tilde \alpha,
+\end{align*}
+thus
+\begin{align*}
+\paren{f |_{U_i} }_{n*}(\alpha_i) = m_i \tilde \alpha.
+\end{align*}
+\begin{defn}
+This $m_i$ above is called the \term[]{local degree} of $f$ at $X_i$.
+\end{defn}
+
+\begin{thm}
+For $f:S^n \to S^n$ as in the above discussion,
+\begin{align*}
+\deg f = \sum_{i=1}^m \deg f|_{X_i}.
+\end{align*}
+\end{thm}
 
 \end{document}
