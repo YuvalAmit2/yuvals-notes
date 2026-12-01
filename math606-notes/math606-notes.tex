@@ -4260,8 +4260,143 @@ y^2 = x^2(x+1) \\ y = xt
 We hence get two irreducible components, one defined by $x=y=0$ and $t \in \C$, which is $E$, and the other by $t^2=x+1$ and $y=xt$, which is $\Bl_0X$. Now $\Bl_0X$ meets $E$ at the two points $t = \pm 1$, i.e $[1:1]$ and $[1:-1]$, and these points correspond to the slopes of the two branches of the nodal curve at $0$.
 \end{ex}
 
+An important application of the blow-up construction is the resolution of singularities. 
+
+\begin{defn}
+For a complex algebraic variety $X$, a \term[]{resolution of singularities} is a smooth (so non-singular) algebraic variety $\tilde X$ and a \term[]{proper} birational map $\pi:\tilde X \to X$. 
+\end{defn}
+
+The existence was shown by Hironaka in all dimensions (1964) by repeatedly blowing up $X$ along non-singular subvarieties. The blow-up construction generalizes as follows.
+
+Let $X \subset \C^n$ be an (affine) algebraic variety, and let $f_0,\dots,f_k \in \C[z_1,\dots,z_n]$ be polynomials which don't vanish identically on $X$. Set
+\begin{align*}
+Y:= X \cap V(f_0,\dots,f_k)= \brax{x \in X \setbar f_0(x)=\cdots = f_k(x)=0} \subset X
+\end{align*}
+and $U:= X \sm Y$, a Zariski open set of $X$. We have a well defined map
+\begin{align*}
+f:U &\to \P^k \\
+x & \mapsto [f_0(x):\cdots f_k(x)].
+\end{align*}
+Now consider the graph of $f$
+\begin{align*}
+\Gamma(f) := \brax{(x,f(x))\setbar x \in U} \subset X \times \P^k.
+\end{align*}
+The blow-up of $X$ in $(f_0,\dots,f_k)$, denoted $\tilde X$, is the closure of $\Gamma(f)$ in in $X \times \P^k$. Then $\tilde X$ is a closed algebraic subset of $X \times \P^k$, with projection $\pi := \proj_1 |_{\tilde X}:\tilde X \to X$. We write $\Bl_YX$ for $\tilde X$, and one can show that $\tilde X$ only depends on the ideal $J= (f_0,\dots,f_k)$ of $\Gamma( X) := \C[z_1,\dots,z_n]/I(X)$, known as the \term[]{coordinate ring of $X$}. Note that $f:U \to \P^k$ extends to the map $\tilde f :=\proj_2|_{\tilde X} :\tilde X \to \P^k$. We see that blowing up can be used to extend maps past their indeterminacy locus.
 
 
+\begin{lem}
+\begin{enumerate}[(a)]
+\item The blowup $\tilde X$ is contained in the set 
+\begin{align*}
+\brax{ \paren{P,[z_0,\dots,z_k]} \setbar z_if_j(p)=z_jf_i(p), 0 \le i,j \le k } \subset X \times \P^k.
+\end{align*}
+\item The inverse image $\pi^{-1}(Y)$ is of pure dimension $\dim X - 1$, meaning all its irreducible components have dimension $\dim X -1$. It is called the \term[]{exceptional hypersurface}, contained in $Y \times \P^k$.
+\item If $Y$ is an algebraic variety (so it's irreducible) and has dimension $\dim X - k -1$, then the exceptional divisor must be all of $Y \times \P^k$ for dimension reasons.
+\item In general, one can define $\Bl_YX$ where $X$ is a smooth algebraic variety and $Y$ is a smooth algebraic subvariety. In this case, the \term[]{normal bundle} is \term[]{$N_{X/Y}$} $:= TX|_Y/TY$, and the exceptional hypersurface is $\P(N_{X/Y})$, the projectivized normal bundle of $Y$ in $X$.
+\end{enumerate}
+\end{lem}
 
+\section{Riemann's Bilinear Relations}
+
+Any compact orientable $C^\infty$ real manifold $X$ is diffeomorphic to a sphere with a finite number $g$ of attached ``handles''. Here $g= b_1(X)/2$. We can construct $X$ as follows: begin with a convex polygon $\Delta$ with $4g$ sides denotes $a_1,b_1,a_1',b_1',\dots,a_g,b_g,a_g',b_g'$ in $\C$.
+
+\tikzfig{convex-polygon-construction}
+
+If $a_1$ and $a_1'$ are the directed line segments $\bar{pq}$ and $\bar{p'q'}$, we identify $a_1$ and $a_1'$ by a linear map of $\bar{pq}$ with $\bar{q'p'}$ so $a_1'$ is identified with $a_1^{-1}$. Similarly, we identify $a_j$ with $a_j'$, $b_j$ with $b_j'$, $1 \le j \le g$. After identification, $\Delta$ becomes a compact surface $X$ diffeomorphic to a sphere with $g$ handles. All the vertices of $\Delta$ map to the same point $x_0 \in X$, and $a_j$ and $b_j$ map onto closed curves at $x_0$ in $X$, which we call again $a_j$ and $b_j$. The segments $a_j'$ and $b_j'$ map onto $a_j^{-1}$ and $b_j^{-1}$,
+
+\tikzfig{construction-visualizatoin}
+
+The curves $\{a_j,b_j\}$ form a basis of $H_1(X,\Z)$ over $\Z$, with intersection numbers $a_ia_j = b_ib_j=0$, and $a_ib_j=\delta_{ij}=-b_ja_i$. Conversely, if we cut a sphere with $g$ handles along curves $a_i$ and $b_i$ as shown, we obtain a simply connected polygon $\Delta$ with $4g$ sides.
+
+Now let $X$ be a compact Riemann surface of genus $g$, and fix an orientation preserving diffeomorphism of $X$ with a surfaced obtained from a $4g$-gon $\Delta$. For any $C^\infty$ 1-form $\vphi$ defined in a neighborhood of the curves $a_j$ and $b_j$, set 
+\begin{align*}
+A_k(\vphi) := \int_{a_k}\vphi, \qquad B_k(\vphi):= \int_{b_k}\vphi
+\end{align*}
+and call these the $a$- and $b$-periods of $\vphi$. Let $\alpha$ be a $C^\infty$ closed 1-form on $X$, and $\vphi$ a $C^\infty$ closed $1$-form defined in a neighborhood of $\bigcup a_j \cup \bigcup b_i$. Identify $\alpha$ and $\vphi$ with $1$-forms on $\Delta$ and on a neighborhood of $\partial \Delta$, respectively. Fix $P_0 \in \mathring{\Delta}$, and for $P \in \Delta$, set
+\begin{align*}
+h(P) := \int_{P_0}^P \alpha,
+\end{align*}
+which is dell-defined since $\Delta$ is simply connected.
+
+\begin{lem} \label{lem:integral-is-sum-delta}
+\begin{align*}
+\int_{\partial \Delta}h\vphi = \sum_{k=1}^g\paren{A_k(\alpha)B_k(\vphi)-B_k(\alpha)A_k(\vphi)}
+\end{align*}
+\end{lem}
+
+\begin{proof}
+Let $P \in a_k$ and $P' \in a_k'$ be the corresponding point. Let $\gamma$ be a curve connection $P'$ and $P$ as shown below. Then $h(P)-h(P') = \int \alpha$. Since $\Img \gamma \subset X$ is a closed curve homologous to $b_k^{-1}$ and $\alpha$ is closed, we have $h(P)-h(P') = \int_{b_{k}^{-1}}\alpha = -B_k(\alpha)$. Similarly, if $Q \in b_k$ and $Q' \in b_k'$ is the corresponding point on $b_k'$, we obtain
+\begin{align*}
+h(Q)-h(Q')=\int_{a_k}\alpha = A_k(\alpha).
+\end{align*}
+
+\tikzfig{integral-proof-drawing}
+
+Finally, we compute
+\begin{align*}
+\int _{\partial \Delta}h \vphi &= \sum_{k=1}^g \paren{\int _{a_k}+\int_{a_k'} + \int_{b_k}+ \int_{b_k'}}h\vphi = \\
+&= \sum_{k=1}^g
+ \int _{a_k} \paren{h(P)-h(P')}\vphi(P) + \sum_{k=1}^g \int_{b_k}\paren{h(Q)-h(Q')}\vphi(Q) \\
+&=  \sum_{k=1}^g \paren{-B_k(\alpha) \int _{a_k} \vphi + A_k(\alpha)\int _{b_k}\vphi } \\
+&= \sum_{k=1}^g \paren{-B_k(\alpha)A_k(\vphi) + A_k(\alpha) B_k)(\vphi)},
+ \end{align*}
+ as desired.
+\end{proof}
+
+\begin{prop}
+If $X$ has genus $g$ and $\omega \in \Omega(X)$ with $\omega \ne 0$, then
+\begin{align*}
+\Im \sum _{k=1}^g A_k(\omega)\bar{B_k(\omega)} < 0.
+\end{align*}
+In particular, if all $a$-periods of $\omega$ vanish, then $\omega =0$.
+\end{prop}
+
+\begin{proof}
+Apply \Cref{lem:integral-is-sum-delta} to $\alpha = \omega$ and $\vphi = \bar \omega$, which are both closed 1-forms. By Stokes' theorem and the fundamental theorem of calculus, we have
+\begin{align*}
+\int_{\partial \Delta}h \bar \omega = \int_\Delta dh \land \bar \omega =\int _X \omega \land \bar \omega.
+\end{align*}
+If $(U,z)$ is a local coordinate in $X$ and $z= x+iy$, $\omega = f\d z$ on $U$, $f \in \cO(U)$, then
+\begin{align*}
+\int_U \omega \land \bar \omega = \int_U f\d z \land \bar f \d \bar z = \int_U \abs{f}^2 \d z \land d\bar z = -2i \int_U \abs{f}^2 \d x \land dy.
+\end{align*}
+Hence
+\begin{align*}
+\frac{1}{2i}\int_X \omega \land \bar \omega < 0,
+\end{align*}
+unless $\omega \equiv 0$. Now \Cref{lem:integral-is-sum-delta} implies
+\begin{align*}
+\frac{1}{2i}\int \omega \land \bar \omega = \frac{1}{2i} \sum_{k=1}^g \paren{A_k(\omega)\bar B_k(\omega) - B_k(\omega) \bar{A_k(\omega)}}=\Im \sum_{k=1}^g A_k(\omega) \bar{B_k(\omega)},
+\end{align*}
+proving the claim.
+\end{proof}
+
+\begin{cor}
+Let $\omega_1,\dots,\omega_g$ be a basis of $\Omega(X)$. Let $A_{jk}:=\int _{a_k}\omega _j$. Then the matrix $\brax{A_{jk}}_{1 \le j,k \le g}$ is invertible.
+\end{cor}
+
+\begin{proof}
+If $A_{j}$ is the $j\th$ row, namely
+\begin{align*}
+A_j := \paren{\int_{a_1}\omega_j,\dots,\int _{a_g}\omega _j},
+\end{align*}
+then $\sum_{j=1}^g c_jA_j=0$ implies the $a$-periods of $\sum c_j\omega_j$ are all zero. Now since $\omega_1,\dots,\omega_g$ are linearly independent over $\C$, it follows that $c_1=\cdots = c_g=0$, proving the claim.
+\end{proof}
+
+\begin{rmk}
+This result implies that we can choose a basis $\omega_1,\dots,\omega_g$ of holomorphic 1-forms on $X$ such that 
+\begin{align*}
+\int_{a_k}\omega _j = \delta_{kj} = \case{1 & k=j \\ 0 & k \neq j}
+\end{align*}
+for all $k,j$. That is, the matrix $\{A_{jk}\}$ is the identity. We call this a \term[]{normalized basis} of $\Omega(X)$, relative to the chosen basis of $a_j$'s and $b_j's$ of $H_1(X,\Z)$.
+\end{rmk}
+
+\begin{thm}[Riemann's Bilinear Relations Theorem]
+Let $\omega_1,\dots,\omega_g$ be the basis of $\Omega(X)$ so that $\int_{a_k}\omega _j = \delta_{kj}$ for all $k,j$. Let
+\begin{align*}
+B:= \brax{B_{jk}}_{1\leq j,k \le g} \qquad B_{jk}= \int_{b_k}\omega _j
+\end{align*}
+be the matrix of $b$-periods. Then $B^t =B$, and $\Im(B)$ is positive definition.
+\end{thm}
 
 \end{document}
