@@ -13,7 +13,7 @@
 \chapter*{Preface}
 These notes were taken during lectures of \textit{MATH606: Algebraic Geometry I} in the fall 2026 semester at the University of Maryland. The primary purpose of these notes is to act as a reference for material covered in lecture for me and my fellow students. 
 
-I cannot promise that these notes do not contain errors, and on the contrary there may be various problems ranging from small typos to (rarely) real mathematical flaws. Obviously, I am responsible for all such errors, and not the lecturer. Using these notes as a reference outside of the context of this course should be done cautiously. 
+I cannot promise that these notes do not contain errors, and there may be various problems ranging from small typos to (rarely) real mathematical flaws. Obviously, I am responsible for all such errors, not the lecturer. Using these notes as a reference outside of the context of this course should be done cautiously. 
 
 Some links:
 \begin{itemize}
@@ -3900,7 +3900,7 @@ Consider $\P^2$ with coordinates $x,y,z$, and the plane conic curve $C:=V(xy-z^2
 \subsection{\texorpdfstring{The Tautological Line Bundle on $\P^n$}{The Tautological Line Bundle on Pn}}
 
 \begin{defn}
-The \term[]{tautological line bundle} on $\P^n$ is a holomorphic line bundle $L \to \P^n$ such that the fiber of $L$ over a point $[z] \in \P^n$ is $z$ itself, though of as a complex line in $\C^{n+1}$. The total space of $L$ is
+The \term[]{tautological line bundle} on $\P^n$ is a holomorphic line bundle $L \to \P^n$ such that the fiber of $L$ over a point $[z] \in \P^n$ is $z$ itself, thought of as a complex line in $\C^{n+1}$. The total space of $L$ is
 \begin{align*}
 L:= \brax{([z],w)\in \P^n \times \C^{n+1}\setbar w \in \Span(z)} \subset \P^n \times \C^{n+1},
 \end{align*}
@@ -3908,7 +3908,7 @@ which exhibits projections $\proj_1$ to $\P^n$ and $\proj_2$ to $\C^{n+1}$. Let 
 \end{defn}
 
 \begin{que}
-What are the transition functions of $g_{ij}$ for $L$?
+What are the transition functions $g_{ij}$ for $L$?
 \end{que}
 
 Recall $U_i := \brax{[z] \setbar z_i \ne 0}$. Define a local trivialization $\vphi_i:\pi^{-1}(U_i) \to U_i \times \C$ for $L$ by
@@ -3926,7 +3926,7 @@ g_{ij}([z])=\frac{z_i}{z_j}
 on $U_i \cap U_j$.
 
 \begin{defn}
-For any $d \in \Z$, the functions $g_{ij}([z])=(z_i/z_j)^d$ define a line bundle on $\P^n$, denoted \term[]{$\cO(d)$}. The this notation, the tautological line bundle is \term[]{$\cO(-1)$}.
+For any $d \in \Z$, the functions $g_{ij}([z])=(z_i/z_j)^d$ define a line bundle on $\P^n$, denoted \term[]{$\cO(d)$}. In this notation, the tautological line bundle is \term[]{$\cO(-1)$}.
 \end{defn}
 
 \begin{rmk}
@@ -3975,19 +3975,6 @@ H^0(\P^n,\cO(1)) = \C z_0 \oplus \cdots \oplus \C z_n.
 Show that $\cO(d)$ has no non-zero holomorphic sections if $d<0$.
 \end{exercise}
 
-\begin{defn}
-Suppose $\pi:E \to X$ is a vector bundle, and $\vphi:X' \to X$ is any holomorphic map of complex manifolds. The \term[]{pullback} by $\vphi$ of $E$ to $X'$ is the vector bundle $\vphi^*:E \to X'$ such that $\paren{\vphi^*E}_x=E_{\vphi(x')}$ for all $x' \in X'$. This corresponds to the \term[]{pullback diagram}
-% https://q.uiver.app/#q=WzAsNCxbMCwwLCJcXHZwaGleKkUiXSxbMiwwLCJFIl0sWzIsMiwiWCJdLFswLDIsIlgnIl0sWzAsM10sWzAsMV0sWzEsMiwiXFxwaSIsMl0sWzMsMiwiXFx2cGhpIl1d
-\[\begin{tikzcd}[ampersand replacement=\&,cramped]
-	{\vphi^*E} \&\& E \\
-	\\
-	{X'} \&\& X
-	\arrow[from=1-1, to=1-3]
-	\arrow[from=1-1, to=3-1]
-	\arrow["\pi"', from=1-3, to=3-3]
-	\arrow["\vphi", from=3-1, to=3-3]
-\end{tikzcd}\]
-\end{defn}
 
 \begin{prop}
 If $\{U_i\}$ is an open cover of $X$ which trivializes $E$ with transition function $\{g_{ij}\}$, then $\{\vphi^{-1}(U_i)\}_i$ is an open cover of $X'$ trivializing $\vphi^*E$ with transition functions $\brax{g_{ij}\circ \vphi}$. Moreover, sections of $E$ pull back to sections of $\vphi^*E$: if the section $s \in H^0(X,E)$ is given by a collection of function $\{f_i\}$, then the collection $\{f_i \circ \vphi\}$ defines the \term[]{pullback section} $\vphi^*s$.
@@ -4012,7 +3999,7 @@ Equivalently, $\hat H_x$ is a line $H_x$ in $V^*$. We thus get a map
 \vphi_V : X &\to P(V^*) \\
 x & \maps H_x.
 \end{align*}
-We can describe $\vphi_V$ more explicitly by choosing a basis $s_0,\dots,s_n$ for $V$. Suppose $x \in U \subset X$, and $h$ is a trivialization of $L|_U$. Clearly point
+We can describe $\vphi_V$ more explicitly by choosing a basis $s_0,\dots,s_n$ for $V$. Suppose $x \in U \subset X$, and $h$ is a trivialization of $L|_U$. Clearly the point
 \begin{align*}
 \braks{h s_0(x):\cdots : hs_n(x)} \in \P^n
 \end{align*}
@@ -4034,7 +4021,7 @@ $\vphi_L$ is injective if and only if the sections of $L$ \term{separate points}
 \end{rmk}
 
 \begin{defn}
-We say that a line bundle $L \to X$ is \term[]{very ample} if $H^0(X,L)$ gives a closed embedding $\vphi_L : X \to \P^n$ with $L =\vphi^* \cO(1).$ We say that $L$ is \term[]{ample} if $L^{\otimes m}$ is very ample for some $m \ge 1$.
+We say that a line bundle $L \to X$ is \term[]{very ample} if $H^0(X,L)$ gives a closed embedding $\vphi_L : X \to \P^n$ with $L =\vphi_L^* \cO(1).$ We say that $L$ is \term[]{ample} if $L^{\otimes m}$ is very ample for some $m \ge 1$.
 \end{defn}
 
 \begin{ex}[The Veronese embedding]
@@ -4121,7 +4108,7 @@ x \mapsto \braks{s_0(x):s_1(x):\cdots : s_n(x)}.
 \end{align*}
 We claim that, in fact, this map always exists as long as $H^0(X,L) \ne 0$. To see this, let 
 \begin{align*}
-A:= \brax{a \in X \setbar s_j(a) = 0, \forall.j \in [0,n]},
+A:= \brax{a \in X \setbar s_j(a) = 0, \forall j \in [0,n]},
 \end{align*}
 and then $\vphi_L$ is defined on $X \sm A$. For $a \in A$, find $(U,z)$ a small coordinate chart at $a$ with $z(a) = 0$, and note that $\vphi_L|_{U \sm \{a\}}$ is given by $[f_0:\cdots :f_n]$, where $f_i \in \cO_*(U)$ and non-zero on $U \sm \{a\}$. We can write $f_j:=z^kg_j$, where $k :=\min_j \ord_a(f_j)$. Then $g_k(a)\ne 0$, so $\vphi_L|_U=[g_0,\dots,g_n] \in \P^n$.
 
@@ -4130,7 +4117,7 @@ This construction only works because $\dim X = 1$. If $\dim X>1$, the base point
 \end{rmk}
 
 \begin{thm}[The Embedding Theorem] \label{thm:embedding-thm}
-When $\deg L >2g$, then $\vphi_L$ is an embedding of $X$ into $\P^n$. That is, $L$ is very ample.
+If $\deg L >2g$, then $\vphi_L$ is an embedding of $X$ into $\P^n$. That is, $L$ is very ample.
 \end{thm}
 
 \begin{proof}
@@ -4273,7 +4260,8 @@ y^2 = x^2(x+1) \\ y = xt
 We hence get two irreducible components, one defined by $x=y=0$ and $t \in \C$, which is $E$, and the other by $t^2=x+1$ and $y=xt$, which is $\Bl_0X$. Now $\Bl_0X$ meets $E$ at the two points $t = \pm 1$, i.e $[1:1]$ and $[1:-1]$, and these points correspond to the slopes of the two branches of the nodal curve at $0$.
 \end{ex}
 
-pr
+
+
 
 
 \end{document}
