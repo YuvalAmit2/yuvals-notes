@@ -2248,6 +2248,12 @@ f \sim A &\implies \deg f = -1 \\
 \end{align*}
 \end{proof}
 
+\subsection{Local Degree}
+
+\begin{notethm}[Motivation]
+We've seen the definition of a ``global'' degree of a map $f:S^n \to S^n$. In general, however, it's helpful to consider a ``local'' degree of a map. We 
+\end{notethm}
+
 Suppose $f:S^n \to S^n$ is continuous, and suppose further that $y \in S^n$ is such that $f^{-1}(y) = \brax{X_1,\dots,X_m}$, i.e. the preimage of $y$ is finite. Choose $V\ni y$ open such that
 \begin{align*}
 f^{-1}(V) = \coprod_{i=1}^m U_i, \quad X_i \in U_i.
@@ -2301,14 +2307,62 @@ thus
 \paren{f |_{U_i} }_{n*}(\alpha_i) = m_i \tilde \alpha.
 \end{align*}
 \begin{defn}
-This $m_i$ above is called the \term[]{local degree} of $f$ at $X_i$.
+This $m_i$ above is called the \term[]{local degree} of $f$ at $X_i$, denoted \term[]{$\deg_{X_i}(f)$}. In other words,
+\begin{align*}
+\deg_{X_i}(f)= \frac{f_{n*}(\alpha _i)}{\tilde \alpha_i}
+\end{align*}
 \end{defn}
 
 \begin{thm}
 For $f:S^n \to S^n$ as in the above discussion,
 \begin{align*}
-\deg f = \sum_{i=1}^m \deg f|_{X_i}.
+\deg f = \sum_{i=1}^m \deg _{X_i}f.
 \end{align*}
 \end{thm}
+
+\begin{rmk}
+Suppose $f:U_i \to V$ is a homeomorphism. Then $\deg_{X_i}f = \pm 1$.
+\end{rmk}
+
+\begin{cor}
+Let $f:S^n \to S^n$ be a map, and suppose there exists $y$ such that $f^{-1}(y)$ consists of an odd number of points around which $f$ is a local homeomorphism. Then $f$ is surjective.
+\end{cor}
+
+\begin{proof}
+By \Cref{prop:6-degree-props}, $\deg (f) \ne 0 \implies f$ is surjective. Well, we know this is the case since $\deg f$ is the sum of an odd number of $\pm 1$, which must be odd, hence non-zero.
+\end{proof}
+
+\begin{rmk}
+Suppose $f:S^n \to S^n$ is smooth and $y$ is such that $f^{-1}(y)= \{x_1,\dots,x_k\}$, where $f$ is a local diffeomorphism around each $x_i$. Then $\deg f = 1$ (resp. $-1$) if and only if $D_{x_i}f$ is orientation preserving (resp. reversing).
+\end{rmk}
+
+\begin{ex}
+For every $k \in \Z$, the map $e^{i\theta} \mapsto e^{i\theta k}:S^1 \to S^1$ has degree $k$.
+\end{ex}
+
+\begin{exercise}[]
+Let $\sigma_j(x):= \exp\paren{\frac{2\pi i (j+x)}{k}}:[0,1] \to S^1$. Show that for all $k$, $\sum_{j=0}^{k-1}\sigma _j$ is a generator of $H_1(S^1)$, and is holomologous to $\sigma := e^{2\pi i x}$. Use this to compute $\deg (e^{i\theta} \mapsto e^{i\theta k})$.
+\end{exercise}
+
+\tikzfig{exponential-circle-map}
+
+We see that the local maps are orientation-preserving, so
+
+\begin{align*}
+\deg (e^{i\theta} \mapsto e^{i \theta k}) = \sum_{j=0}^{k-1} \deg_{x_i} f_i = k
+\end{align*}
+
+\begin{thm}
+Let $X$ be a CW-complex with skeleton $X^k$. Then
+\begin{enumerate}
+\item $H_k(X^k,X^{k-1})$ is the free abelian group with generates corresponding to $k$-cells.
+\item $H_i(X^k)=\{0\}$ for all $i \ge k+1$.
+\item $i:X^k \to X$ induces an isomorphism on $H_j$ for all $j \le k-1$.
+\end{enumerate}
+\end{thm}
+
+\begin{exercise}[]
+Prove this.
+\end{exercise}
 
 \end{document}
