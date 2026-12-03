@@ -4343,7 +4343,7 @@ Finally, we compute
  as desired.
 \end{proof}
 
-\begin{prop}
+\begin{prop} \label{prop:Im-sum-bar}
 If $X$ has genus $g$ and $\omega \in \Omega(X)$ with $\omega \ne 0$, then
 \begin{align*}
 \Im \sum _{k=1}^g A_k(\omega)\bar{B_k(\omega)} < 0.
@@ -4371,7 +4371,7 @@ unless $\omega \equiv 0$. Now \Cref{lem:integral-is-sum-delta} implies
 proving the claim.
 \end{proof}
 
-\begin{cor}
+\begin{cor} \label{cor:matrix-of-a-periods-is-invertible}
 Let $\omega_1,\dots,\omega_g$ be a basis of $\Omega(X)$. Let $A_{jk}:=\int _{a_k}\omega _j$. Then the matrix $\brax{A_{jk}}_{1 \le j,k \le g}$ is invertible.
 \end{cor}
 
@@ -4392,11 +4392,151 @@ for all $k,j$. That is, the matrix $\{A_{jk}\}$ is the identity. We call this a 
 \end{rmk}
 
 \begin{thm}[Riemann's Bilinear Relations Theorem]
-Let $\omega_1,\dots,\omega_g$ be the basis of $\Omega(X)$ so that $\int_{a_k}\omega _j = \delta_{kj}$ for all $k,j$. Let
+Let $\omega_1,\dots,\omega_g$ be a normalized basis of $\Omega(X)$, so $\int_{a_k}\omega _j = \delta_{kj}$ for all $k,j$. Let
 \begin{align*}
 B:= \brax{B_{jk}}_{1\leq j,k \le g} \qquad B_{jk}= \int_{b_k}\omega _j
 \end{align*}
-be the matrix of $b$-periods. Then $B^t =B$, and $\Im(B)$ is positive definition.
+be the matrix of $b$-periods. Then $B^t =B$, and $\Im(B)$ is positive definite.
 \end{thm}
+
+\begin{proof}
+Set $h_j(P) := \int_{P_0}^P \omega _j$ as before. By Stokes' theorem,
+\begin{align*}
+\int_{\partial \Delta} h_j\omega_k = \int_X \omega_j \land \omega _k = 0,
+\end{align*}
+because locally $\omega_j = f_j\d z$ and $\omega_k=f_k\d z$, so $dz \land dz =0$.
+
+Observe \Cref{lem:integral-is-sum-delta} gives
+\begin{align*}
+\int_{\partial \Delta}h_j \omega _k &= \sum_{\nu=1}^g \paren{A_\nu(\omega_j)B_\nu (\omega_k) -B_\nu(\omega_j) A_\nu(\omega_k)} \\
+&= B_j(\omega _k)-B_k(\omega_j),
+\end{align*}
+hence $B=B^t$.
+
+Now fix $c_1,\dots,c_g \in \R$, not all zero, and set $\omega := \sum_{k=1}^g c_k\omega_k$. Then \Cref{prop:Im-sum-bar} implies
+\begin{align*}
+\Im \paren{ \sum_{\nu=1}^g A_\nu\paren{\sum c_k\omega_k} \bar{B_\nu \paren{\sum c_k\omega _k}} } < 0,
+\end{align*}
+thus
+\begin{align*}
+\Im \paren{ \sum_{\nu, k} c_\nu c_k \bar{B_{\nu k}} } < 0 \implies \Im\paren{\sum_{\nu,k}c_\nu c_k B_{\nu k}} > 0
+\end{align*}
+as desired.
+\end{proof}
+
+\section{Abelian Differentials}
+
+\begin{defn}
+\term[]{Abelian differential} is an old term for meromorphic 1-forms on $X$.
+\begin{itemize}
+\item An abelian differential of the \term[]{first kind} is just a holomorphic 1-form.
+\item Given $P \in X$, an integer $n \ge 1$, and a coordinate chart $(U,z)$ at $P$ with $z(P)=0$, there exists a unique meromorphic 1-form $\omega_P^{(n)}$ on $X$, holomorphic on $X \sm \{p \}$ such that \begin{align*}
+\omega_P^{(n)} - \frac{dz}{z^{n+1}}
+\end{align*}
+is holomorphic, and the $a$-periods of $\omega_P^{(n)}$ are zero. We call $\omega_{P}^{(n)}$ a normalized abelian differential of the \term[]{second kind}.
+\item Given distinct points $P,Q$ on $X$,there exists a meromorphic 1-form $\vphi$ on $X$ with simple poles at $P$ and $Q$, where $\res_P(\vphi)=1$ and $\res_P(\vphi)=-1$. This follows by Mittag-Leffler for 1-forms (\Cref{thm:mittag-leffler-forms}). Now by \Cref{cor:matrix-of-a-periods-is-invertible}, there exists $\vphi' \in \Omega(X)$ such that the $a$-periods of $\omega_{PQ} :=\vphi + \vphi'$ are all zero. The resulting form $\omega_{PQ}$ is uniquely determined, and is called a normalized abelian differential of the \term[]{third kind}.
+\end{itemize}
+
+Any meromorphic 1-form on $X$ is a linear combination of abelian differentials of the first, second, and third kind.
+\end{defn}
+
+\begin{thm}[The Reciprocity Theorem]
+Let $\{\omega_j\}$, $j=1,\dots,g$ be a normalized basis of $\Omega(X)$, and let $\omega_P^{(n)}$ and $\omega_{PQ}$ be normalized abelian differentials of the second and third kind respectively. Then,
+\begin{enumerate}[(1)]
+ 
+\item We have \begin{align*}
+\int_{b_k}\omega_{PQ}=2\pi i \int_Q^P \omega_k,
+\end{align*} where the integral is taken along a curve joining $P$ to $Q$ in $X \sm \bigcup (a_j\cup b_j)$.
+\item If $(U,z)$ is the coordinate chart at $P$ used to define $\omega_P^{(n)}$, and $\omega_k = f_k \d z$, we have \begin{align*}
+\int_{b_k}\omega_P^{(n)} = \frac{2\pi i }{n!} f_k^{(n-1)} (P)
+\end{align*}
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+We identify $X \sm (a_j \cup b_j)$ with a convex polygon $\Delta$ as before, and set $h_k(x) = \int_{P_0}^x \omega _k$, where $P_0$ is a fixed point in $\mathring \Delta$, and the integral is taken along any path in $\Delta$. Now \Cref{lem:integral-is-sum-delta} implies \begin{align*}
+\int_{\partial \Delta} h_k\omega_{PQ} &= \sum_{\nu} \paren{A_{\nu}(\omega_k)B_\nu (\omega_{PQ}) -B_{\nu} (\omega_k) A_\nu (\omega_{PQ}) } \\
+&= B_k(\omega_{PQ}) = \int_{b_k}\omega_{PQ}.
+\end{align*}
+On the other hand, since $\Delta$ is simply connected and $\omega_{PQ}$ has residue $1$ at $P$ and $-1$ at $Q$, the residue theorem yields \begin{align*}
+\int_{\partial \Delta} h_k \omega_{PQ} = 2\pi i \paren{h_k(P)-h_k(Q)} = 2\pi i \int_Q^P \omega_k.
+\end{align*}
+This proves (1). The prove of (2) is similar:
+\begin{align*}
+\int_{b_k}\omega_P^{(n)} &= \int_{\partial \Delta}h_k\omega_P^{(n)} = 2\pi i \Res_P \paren{h_k\omega_P^{(n)}} \\
+&= 2\pi i \Res_P \paren{ h_k(z) \frac{dz}{z^{n+1}} } \\
+&= 2\pi i \frac{1}{n!} \paren{\frac{d}{dz}}^n h_k(z)\biggl |_{z=P} \\
+&= \frac{2\pi i }{n!}f_k^{(n-1)}(P)
+\end{align*}
+since $dh_k/dz = f_k$ near $P$.
+\end{proof}
+
+\section{The Jacobian and Abel's Theorem}
+
+\begin{que}[The Motivating Question]
+Let $X$ be a compact Riemann surface and $D$ a divisor on $X$. When is there a meromorphic function $f \in \cM(X)$ with $D = \div f$?
+\end{que}
+
+We already answered this for elliptic curves. If $g=1$, so $X \equiv \C /\Lambda$ and $D = \sum n_i[P_i] \in \Div(X)$, then $D = \div f$ if and only if $\sum n_i = \deg D  =0$ AND $\sum_{i=1}^k n_iP_i \in \Lambda$.
+
+Now we want to generalize this for $g>1$. Observe in particular that the second condition above makes no sense: in an elliptic curve, the points form and abelian group and can thus be added, but this isn't the case for higher genus surfaces.
+
+Let $X$ be a compact Riemann surface of genus $g \ge 1$, and let $\omega_1,\dots,\omega_g$ be a normalized basis of $\Omega(X)$. Define $\Lambda \le \C^g$ to be the subgroup of all vectors $\lambda_\gamma := \paren{ \int_\gamma \omega_1,\dots,\int_\gamma \omega _g}$ for $\gamma \in H_1(X,\Z)$. We claim $\Lambda$ is a lattice in $\C^g$.
+
+Note that $\lambda_{a_k}=e_k = \paren{0,\dots,0,1_k,0\dots,0}$ and \begin{align*}
+\lambda_{b_k}=\paren{\int_{b_k}\omega _1 ,\dots ,\int_{b_k} \omega_g}= B_k
+\end{align*}
+are the columns of the matrix $B = (B_{jk})$ with $B_{jk}:= \int_{b_k}\omega _j$. Since $\Im B$ is positive definite, we deduce that the vectors $\brax{e_1,\dots,e_g,B_1,\dots,B_g}$ are linearly independent over $\R$. Since $\{a_k,b_k\}_k$ generate $H_1(X,\Z)$, we have $\Lambda = \Z e_1 +\cdots + \Z e_g +\Z B_1 + \cdots + \Z B_g$. Hence $\Lambda$ is a lattice in $\C^g$, so $\C^g/\Lambda$ is compact.
+
+\begin{defn}
+The \term[]{Jacobian} \term[]{$\Jac(X)$} of $X$ is the torus quotient $\C^g /\Lambda$.
+
+There is also, as always, a more intrinsic definition: \begin{align*}
+\Jac(X) := \frac{H^0(X,\Omega)^*}{\Im H_1(X,\Z)}.
+\end{align*}
+\end{defn}
+
+
+We see this as follows; $H^0(X,\Omega)^* \simeq H^1(X,\cO)$ by Serre duality \Cref{thm:serre-duality}, so $H^0(X,\Omega)^*$ to $\C^g$. The map $H_1(X,\Z) \to H^0(X,\Omega)^*$ is $\gamma \mapsto (\omega \mapsto \int_\gamma \omega)$. 
+
+\begin{defn}
+Fix a base point $p_0 \in X$. The \term[]{Abel-Jacobi} map $A:X \to \Jac(X)$ is defined by
+\begin{align*}
+A(P) := \paren{\int_{P_0}^P\omega_1,\dots,\int_{P_0}^P \omega_g} \mod \Lambda,
+\end{align*}
+where the integrals are taken with respect to a chosen curve from $P_0$ to $P$. 
+\end{defn}
+
+\begin{rmk}
+If $\gamma,\gamma'$ are two chosen curves in the above definition, then there exists $c \in H_1(X,\Z)$ with $\int_{\gamma}\omega_k = \int_{\gamma'}\omega _k  +\int_c \omega_k$ for all $k$, thus $A$ is well-defined.
+\end{rmk}
+
+\begin{rmk}
+In the intrinsic description, $A(P)$ is the class of the linear map $\omega \mapsto \int_{P_0}^P \omega$ in $H^0(X,\Omega)$.
+\end{rmk}
+
+Since $\Jac(X)$ is an abelian group, we have a map $X^N \to \Jac(X)$ sending $(P_1,\dots,P_N)$ to $\sum_{i=1}^N A(P_i)$. Let $\Div(X)$ be the abelian group of divisors on $X$. We also have a map $\Div (X) \to \Jac(X)$ sending $\sum_{i=1}^n n_i[P_i]$ to $\sum_{i=1}^n n_iA(P_i)$. Both these maps are also denoted by $A$.
+
+We're finally ready to answer our motivating question.
+
+\begin{thm}[Abel's Theorem]
+Suppose $D \in \Div(X)$ with $\deg D = 0$. Then $D$ is linearly equivalent to zero (so $D = \div f$ for some $f \in \cM(X)$) if and only if $A(D) = 0$ in $\Jac(X)$.
+\end{thm}
+
+Let $\Div^0(X)$ denote the set of divisors of degree zero on $X$, and $\Pic^0(X)= \Div^0(X)/P(X)$, where $P(X)$ is the subgroup of degree zero divisors $D \sim 0$. Then Abel's Theorem states that the homomorphism $A:\Div^0(X) \to \Jac(X)$ has kernel $P(X)$. Hence the induced map $A:\Pic^0(X) \to \Jac(X)$ is injective. Later, we will prove this $A$ is surjective, so we have the short exact sequence
+\begin{align*}
+0 \to \Pic^0(X) \to \Div^0(X) \to \Jac(X) \to 0.
+\end{align*}
+
+\begin{notethm*}[Recall]
+$\Pic(X)=\Div(X)/ \sim$ is isomorphic to the group of line bundles $L \to X$, up to isomorphism. Hence $\Pic^0(X)$ is equivalent to the set of isomorphism classes of line bundles of degree $0$. In other words, we have
+\begin{align*}
+0 \to \Pic^0(X) \to \Pic(X) \to \Z \to 0,
+\end{align*}
+and
+\begin{align*}
+\Pic(X) \equiv \coprod_{d \in \Z} \Pic^d(X).
+\end{align*}
+\end{notethm*}
 
 \end{document}
