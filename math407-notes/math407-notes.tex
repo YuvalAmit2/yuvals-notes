@@ -1,30 +1,6 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{report}
 \usepackage[notes]{yalatex}
 % \addbibresource{references.bib}   % uncomment for citations
-
-% Unnumbered chapter titles for the five parts of the course. Section numbers
-% keep running across chapters, and each chapter gets an unnumbered entry in
-% the table of contents (and a top-level PDF bookmark).
-% Spacing: change these two lengths. 0pt means "as tight as possible".
-\newlength{\chapterspaceabove}\setlength{\chapterspaceabove}{1em}
-\newlength{\chapterspacebelow}\setlength{\chapterspacebelow}{1em}
-\newcommand{\notechapter}[1]{%
-  \par
-  \phantomsection
-  \addcontentsline{toc}{part}{#1}%
-  % The space above is built into the title line (an invisible strut) instead
-  % of a \vspace, because \vspace at the top of a page is either thrown away
-  % or adds extra hidden space.
-  {\centering\normalfont\Huge\bfseries
-    \rule{0pt}{\dimexpr\fontcharht\font`d+\chapterspaceabove\relax}#1\par}%
-  \vspace{0.4em}%
-  \noindent\rule{\textwidth}{0.8pt}\par% underline
-  \nobreak\nointerlineskip
-  % An invisible strut of the requested height after the rule. (A \vspace here
-  % would be swallowed by the section heading's own space above.)
-  {\parskip=0pt \noindent\rule{0pt}{\chapterspacebelow}\par}%
-  \nobreak
-}
 
 \title{MATH407: Advanced Number Theory}
 \author{Notes by Yuval Amit}
@@ -32,23 +8,34 @@
 
 \begin{document}
 \maketitle
+\setcounter{page}{2}
 
+\chapter*{Preface}
+These notes were taken during lectures of \textit{MATH407: Advanced Number Theory} in the fall 2025 semester at the University of Maryland. The primary purpose of these notes is to act as a reference for material covered in lecture for me and my fellow students. 
+
+I cannot promise that these notes do not contain errors, and there may be various problems ranging from small typos to (rarely) real mathematical flaws. Obviously, I am responsible for all such errors, not the lecturer. Using these notes as a reference outside of the context of this course should be done cautiously. 
+
+Some links:
+\begin{itemize}
+    \item \href{https://docs.google.com/forms/d/e/1FAIpQLSdhZbMDXPyvQ3KKiL1MLr5d0WGBrnASU8-LFDA73ICSnwH_Og/viewform?usp=publish-editor}{Error report form}
+    \item \href{https://github.com/YuvalAmit2/yuvals-notes/tree/main/math407-notes}{Source code for these notes}
+    \item \href{https://github.com/YuvalAmit2/yalatex}{LaTeX template}
+\end{itemize}
+
+\newpage
 \tableofcontents
 \newpage
 
-\notechapter{Finite Fields}
+\chapter{Finite Fields}
 \input{parts/01-finite-fields}
 
-\newpage
-\notechapter{\texorpdfstring{$p$-Adic Fields}{p-Adic Fields}}
+\chapter{\texorpdfstring{$p$-Adic Fields}{p-Adic Fields}}
 \input{parts/02-p-adic-fields}
 
-\newpage
-\notechapter{The Hilbert Symbol}
+\chapter{The Hilbert Symbol}
 \input{parts/03-hilbert-symbol}
 
-\newpage
-\notechapter{Dirichlet's Theorem}
+\chapter{Dirichlet's Theorem}
 \input{parts/04-dirichlets-theorem}
 
 \end{document}
