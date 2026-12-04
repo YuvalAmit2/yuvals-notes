@@ -1,30 +1,7 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{report}
 \usepackage[notes]{yalatex}
 % \addbibresource{references.bib}   % uncomment for citations
 
-% Unnumbered chapter titles for the five parts of the course. Section numbers
-% keep running across chapters, and each chapter gets an unnumbered entry in
-% the table of contents (and a top-level PDF bookmark).
-% Spacing: change these two lengths. 0pt means "as tight as possible".
-\newlength{\chapterspaceabove}\setlength{\chapterspaceabove}{1em}
-\newlength{\chapterspacebelow}\setlength{\chapterspacebelow}{1em}
-\newcommand{\notechapter}[1]{%
-  \par
-  \phantomsection
-  \addcontentsline{toc}{part}{#1}%
-  % The space above is built into the title line (an invisible strut) instead
-  % of a \vspace, because \vspace at the top of a page is either thrown away
-  % or adds extra hidden space.
-  {\centering\normalfont\Huge\bfseries
-    \rule{0pt}{\dimexpr\fontcharht\font`d+\chapterspaceabove\relax}#1\par}%
-  \vspace{0.4em}%
-  \noindent\rule{\textwidth}{0.8pt}\par% underline
-  \nobreak\nointerlineskip
-  % An invisible strut of the requested height after the rule. (A \vspace here
-  % would be swallowed by the section heading's own space above.)
-  {\parskip=0pt \noindent\rule{0pt}{\chapterspacebelow}\par}%
-  \nobreak
-}
 
 \title{MATH600: Abstract Algebra I}
 \author{Notes by Yuval Amit}
@@ -32,8 +9,9 @@
 
 \begin{document}
 \maketitle
-\section*{Preface}
-\vspace{-0.5em}
+\setcounter{page}{2}
+
+\chapter*{Preface}
 These notes were taken during lectures of \textit{MATH600: Abstract Algebra I} in the fall 2025 semester at the University of Maryland. The primary purpose of these notes is to act as a reference for material covered in lecture for me and my fellow students. 
 
 I cannot promise that these notes do not contain errors, and there may be various problems ranging from small typos to (rarely) real mathematical flaws. Obviously, I am responsible for all such errors, not the lecturer. Using these notes as a reference outside of the context of this course should be done cautiously. 
@@ -44,27 +22,23 @@ Some links:
     \item \href{https://github.com/YuvalAmit2/yuvals-notes/tree/main/math600-notes}{Source code for these notes}
     \item \href{https://github.com/YuvalAmit2/yalatex}{LaTeX template}
 \end{itemize}
-\vspace{1em}
+\newpage
 \tableofcontents
 \newpage
 
-\notechapter{Vector Spaces}
+\chapter{Vector Spaces}
 \input{parts/01-vector-spaces}
 
-\newpage
-\notechapter{Groups}
+\chapter{Groups}
 \input{parts/02-groups}
 
-\newpage
-\notechapter{Rings}
+\chapter{Rings}
 \input{parts/03-rings}
 
-\newpage
-\notechapter{Algebraic Geometry}
+\chapter{Algebraic Geometry}
 \input{parts/04-algebraic-geometry}
 
-\newpage
-\notechapter{Modules}
+\chapter{Modules}
 \input{parts/05-modules}
 
 \end{document}
