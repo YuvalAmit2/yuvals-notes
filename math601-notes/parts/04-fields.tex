@@ -24,9 +24,9 @@
     First, assume $[L:F]<\infty$. Then, since $K$ is an $F$-subspace of $L$, we have $[K:F]<\infty$. Moreover, any finite set which spans $L$ over $F$ must also span $L$ over $K$, hence $[L:K]<\infty$.
 
 Conversely, suppose $[L:K]=n$ and $[K:F]=m$. In particular, let $u_1,\dots,u_m$ be a basis of $K$ over $F$, and $v_1,\dots,v_n$ is a basis of $L$ over $K$. We claim that $\{u_iv_j: i \in [1,m],j \in [1,j]\}$ is a basis of $L$ over $F$. Indeed, if $v \in L$, we have $v = \sum_{j=1}^n a_jv_j$ for some $a_j \in K$. Moreover, we may write $a_j = \sum_{i=1}^m a_{ij}u_j$ for some $a_{ij} \in F$. Hence, $v = \sum_{i,j}a_{ij}u_iv_j$. For linear independence,
-\begin{align*}
+\begin{eq}
     \sum_{i,j}a_{ij}u_i v_j =0 \implies \sum_{j=1}^n \paren{\sum_{i=1}^m a_{ij}u_i}v_j =0 \implies  \sum_{i=1}^m  a_{ij}u_i=0 \text{ for all }j \implies a_{ij}=0 \text{ for all } i.
-\end{align*}
+\end{eq}
 \end{proof}
 
 \begin{cor}
@@ -99,11 +99,11 @@ Conversely, suppose $[L:K]=n$ and $[K:F]=m$. In particular, let $u_1,\dots,u_m$ 
     Assume that $\alpha$ and $\beta$ have the same minimal polynomial $f(x)$. Then, we have isomorphisms $F[\alpha] \arr[\varphi] F[x]/\angles f \arr[\psi] F[\beta]$ defined by $\alpha \mapsto \bar x \mapsto \beta$. We thus define $\sigma = \psi \circ \varphi$, and it satisfies the desired properties.
 
     Conversely, suppose $\sigma :F [\alpha] \to F[\beta]$ is an isomorphism such that $\sigma (x) =x$ for all $x \in F$, and $\sigma(\alpha ) =\beta$. Then, if $f(x) = c_0+c_1x+\cdots  +c_nx^n \in F[x]$ and $f(\alpha )=0$, we have
-    \begin{align*}
+    \begin{eq}
         f(\beta) = f(\sigma(\alpha)) = c_0 + c_1\sigma (\alpha) + \cdots c_n\sigma(\alpha)^n&
         =\sigma(c_0+c_1\alpha+\cdots + c_n\alpha^n)
         \\ &=\sigma(f(\alpha))=\sigma(0)=0.
-    \end{align*}
+    \end{eq}
     Similarly, $f(\beta)=0 \implies f(\alpha)=0$, so $\alpha$ and $\beta$ are roots of the same set of polynomials in $F[x]$, so they must have the same minimal polynomial.
 \end{proof}
 
@@ -129,9 +129,9 @@ Conversely, suppose $[L:K]=n$ and $[K:F]=m$. In particular, let $u_1,\dots,u_m$ 
 
 \begin{proof}
     Suppose $\alpha,\beta$ are algebraic over $F$, where $\alpha$ has degree $n$ and $\beta$ has degree $m$. Then,
-    \begin{align*}
+    \begin{eq}
         [F(\alpha,\beta):F]=[F(\alpha)(\beta):F(\alpha)]\cdot[F(\alpha):F]<\infty.
-    \end{align*}
+    \end{eq}
     But, $\alpha \pm \beta,\alpha \cdot \beta,\frac{\alpha}{\beta} \in F(\alpha,\beta)$ which we've shown has finite degree, so they are all algebraic over $F$.
 \end{proof}
 
@@ -414,9 +414,9 @@ Follows from $(x+y)^p=x^p+y^p$ and $(xy)^p=x^py^p$ in characteristic $p$.
 
 \begin{proof}
 Suppose $\Char F =p>0$, and $f(x) \in F[x]$ is irreducible. If $f$ is inseparable, then $f(x)= q(x^p)$ for some $q(x) = a_mx^m +\cdots  + a_1x+a_0 \in F[x]$. Since $F$ is perfect, let $a_i=b_i^p$ for $0 \leq i \leq m$. Then,
-\begin{align*}
+\begin{eq}
 f(x) = b_m^px^{pm}+\cdots + b_1^px^p+b_0^p=(b_mx^m+\cdots  + b_1x+b_0)^p.
-\end{align*}
+\end{eq}
 This contradicts the irreducibility of $f(x)$.
 \end{proof}
 
@@ -514,10 +514,10 @@ as an additive group, where $d_1\mid d_2\mid \cdots \mid d_k$, and $n=d_1\cdots 
 
 \begin{proof}
 If $f(x) = c_0 + c_1x+\cdots + c_nx^n \in F[x]$ is the minimal polynomial of $\alpha$ over $F$, then
-\begin{align*}
+\begin{eq}
  f(\alpha)=0 \implies &\sigma(f(\alpha))=0\implies 0=\sigma(c_0+c_1\alpha + \cdots + c_n\alpha^n)\\ &= \sigma(c_0) + \sigma(c_1)\sigma(\alpha)  +\cdots + \sigma(c_n)\sigma(\alpha)^n
  \\ & = c_0+c_1\sigma(\alpha)+\cdots + \sigma(c_n)\sigma(\alpha)^n.
-\end{align*}
+\end{eq}
 \end{proof}
 
 \begin{ex}
@@ -808,10 +808,10 @@ We can now prove \Cref{thm:fld_thm1}. Here it is again:
 
 \begin{proof}
 Assume contrarily that we have a relation of this type with as few terms as possible. Upon renumbering, we may assume the minimal relation is $a_1\sigma_1(u) + \cdots + a_m\sigma_m(u)=0$ with $a_i \neq 0$ for all $1 \leq i \leq m$. Clearly, $m>1$, since $m=1 \implies \sigma_1=0$ or $a_1=0$. So, there exists $c \in K$ with $\sigma_1(c) \neq \sigma _m(c)$. Now,
-\begin{align*}
+\begin{eq}
   &\sum _{i=1}^ma_i\sigma_i(cu)=0 \implies \sum _{i=1}^na_i\sigma_i(c)\sigma _i(u)=0
   \\ & \sigma_1(c) \sum_{i=1}^ma_i\sigma_i(u)=0 \implies \sum_{i=1}^na_i\sigma_1(c)\sigma_i(u)=0,
-\end{align*}
+\end{eq}
 so subtracting gives
 $$\sum_{i=1}^ma_i(\sigma_i(c) - \sigma_1(c))\sigma_i(u)=0,$$
 so we obtain a contradiction with $b_i = a_i(\sigma_i(c) -\sigma_1(c))$ for $2 \leq i \leq m$.

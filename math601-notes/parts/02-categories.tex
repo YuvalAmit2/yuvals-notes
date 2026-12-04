@@ -166,10 +166,10 @@ We apply Yoneda's lemma to the special case when $\mc F=h_Y$ for an object $Y$ o
 \section{The Category R-mod}
 
 In $R$-mod, the Hom sets have a natural abelian group structure, and the product of morphisms (i.e. composition) of morphisms in $R$-mod is distributive. That is,
-\begin{align*}
+\begin{eq}
     h(f+g) = hf+hg
     \\ (f+g)h=fh+gh.
-\end{align*}
+\end{eq}
 When considering functors between categories of modules, we focus on the additive ones, i.e. such that $f \mapsto \mc Ff$ from $\Hom(M,N)$ to $\Hom(\mc FM, \mc FN)$ is a map of abelian of groups.
 
 In $R$-mod, we have notions of kernels, cokernels, short exact sequences, etc.
@@ -298,9 +298,9 @@ Then, combining the diagrams, we get
 	\arrow[from=3-7, to=3-9]
 \end{tikzcd}\]
 Since $F$ is free, hence projective, we get $g:F \to M$ such that $f\pi = \alpha g$. Moreover, we have a splitting map $\veps:P \to F$ such that $\pi \veps = 1_P$. Then,
-\begin{align*}
+\begin{eq}
     f=f1_P=f\pi \veps=\alpha g \veps,
-\end{align*}
+\end{eq}
 so $g\veps :P \to M$ satisfies the definition of projective.
 % https://q.uiver.app/#q=WzAsOCxbNiwwLCJQIl0sWzYsMiwiTiJdLFs0LDIsIk0iXSxbOCwyLCIwIl0sWzQsMCwiRiJdLFsyLDAsIlAnIl0sWzAsMCwiMCJdLFs4LDAsIjAiXSxbMCwxLCJmIl0sWzIsMSwiXFxhbHBoYSIsMix7InN0eWxlIjp7ImhlYWQiOnsibmFtZSI6ImVwaSJ9fX1dLFsxLDNdLFs0LDAsIlxccGkiLDIseyJvZmZzZXQiOjF9XSxbNSw0LCJpIl0sWzYsNV0sWzAsN10sWzQsMSwiZlxccGkiLDEseyJsYWJlbF9wb3NpdGlvbiI6NzB9XSxbNCwyLCJnIiwyLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZGFzaGVkIn19fV0sWzAsNCwiXFx2YXJlcHNpbG9uIiwyLHsib2Zmc2V0IjoxfV0sWzAsMiwiZ1xcdmFyZXBzaWxvbiIsMSx7ImxhYmVsX3Bvc2l0aW9uIjo3MH1dXQ==
 \[\begin{tikzcd}[ampersand replacement=\&]
@@ -553,9 +553,9 @@ where there exists $g :N\to M$ such that $g\circ j=i\circ f$. Hence, we have $\e
 
 \begin{proof}
 Surjective of $1 \otimes g$ follows from surjectivity of $g$. We check that $\ker (1 \otimes g)  = \Img(1 \otimes f)$. Since $gf = 0$, we have
-\begin{align*}
+\begin{eq}
     (1 \otimes g) = \paren{\sum_i m_i \otimes f(n'_i)}= \sum_i m_i \otimes gf(n_i')=0
-\end{align*}
+\end{eq}
 hence $\Img ( 1 \otimes f) \subset \ker (1 \otimes g)$. In particular, we have a map
 $$\pi :(M\otimes _RN)/\Img(1 \otimes f) \to (M\otimes _RN)/\ker (1 \otimes g) \cong M \otimes N''.$$
 We claim that $\pi$ is an isomorphism. Indeed, define $\pi': M \times N'' \to (M \otimes N)/ \Img (1 \otimes f)$ with $(m,n'') \mapsto [m \otimes n]$ for any $n$ such that $g(n) = n''$. If $n_1,n_2$ are such that $g(n_1) = g(n_2)=n''$, then $n_1-n_2 \in \ker g=\Img f$,  so $n_1-n_2 = f(n')$, thus $m \otimes n_1 = m\otimes n_2$ modulo $\Img (1 \otimes f)$. Hence, $\pi'$ is well defined. Now, $\pi'$ is $R$-bilinear, inducing a map

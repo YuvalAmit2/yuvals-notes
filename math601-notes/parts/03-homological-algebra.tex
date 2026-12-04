@@ -100,16 +100,16 @@ $$\beta_{n+1}d_{n+1}(b) = d_{n+1}\beta_n(b) = d_{n+1}(c) = 0$$
 since $c \in Z^n(\mc C)$. Since $\ker \beta_{n+1} = \Img  \alpha_{n+1}$, and $\alpha_{n+1}$ is injective, there exists a unique $a \in A^{n+1}$ such that $\alpha_{n+1}(a) = d_{n+1}(b)$. Note that,
 $$\alpha_{n+2}d_{n+2}(a)=d_{n+2}\alpha_{n+1}(a) = d_{n+2}d_{n+1}(b)=0$$
 hence $\alpha_{n+2}$ being injective implies that $d_{n+2}(a)=0$. So, $a$ is a cocycle, and so represents a class $[a] \in H^{n+1}(\mc A)$. Define
-\begin{align*}
+\begin{eq}
     \delta_n(x) := [a].
-\end{align*}
+\end{eq}
 
 To show that $\delta_n$ is well defined, we must show that $[a]$ is independent of the choices of $c$ and $b$. Then, we'll have that $\delta_n$ is a homomorphism $H^n(\mc C) \to H^{n+1}(\mc A)$.
 
 Independence of $c$: If $c = d_nc'$ for some $c' \in C^{n-1}$, there exists some $b' \in B^{n-1}$ such that $\beta_{n-1}(b')=c'$ by surjectivity. Then,
-\begin{align*}
+\begin{eq}
     \beta_n(d_nb')=d_n\beta_{n-1}b'=d_nc'=c,
-\end{align*}
+\end{eq}
 so we can take $b:= d_nb'$, and this leads to $a=0$.
 
 Independence of $b$: Exercise.
@@ -159,10 +159,10 @@ The check of exactness of the long exact sequence is also routine. For example, 
 \begin{proof}
     If $z_n \in Z^n(\mc A)$, then we have
 
-    \begin{align*}
+    \begin{eq}
         \tilde f_n(z_n ) &= \braks{f_n(z_n)}=\braks{(g_n+d_n's_n+s_{n+1}d_{n+1})(z_n)} \overset{d_{n+1}z_n=0}{=} \braks{g_n(z_n)+d_n' s_n(z_n)}
         \\ &= [g_n(z_n)] = \tilde g_n(z_n)
-    \end{align*}
+    \end{eq}
 \end{proof}
 
 \section{The Ext Groups}
@@ -194,10 +194,10 @@ Given any $R$-module $N$, we can apply the contravariant functor $\Hom(*,N)$ to 
 
 \begin{defn}
     We define the \textbf{Ext groups} $\Ext_R^\bullet (M,N)$ by
-    \begin{align*}
+    \begin{eq}
         &\Ext^0_R(M,N) := \ker d_1
         \\ &\Ext _R^n(M,N) := \ker d_{n+1}/\Img d_n \:\:\:\: \forall n\geq 1.
-    \end{align*}
+    \end{eq}
     The module $\Ext _R^n(M,N)$ is the \textbf{$n$-th cohomology group derived from the functor} $\Hom_R(*,N)$. Ext stands for extension.
 \end{defn}
 
@@ -215,25 +215,25 @@ Given any $R$-module $N$, we can apply the contravariant functor $\Hom(*,N)$ to 
     Since $P_1 \arr[d_1]P_0 \arr[\veps] M \to 0$ is exact, we deduce that
     $$0 \to \Hom(M,N) \arr[\veps] \Hom(P_0,N) \arr[d_1]\Hom (P,N)$$
     is exact. Then,
-    \begin{align*}
+    \begin{eq}
         \Ext_R^0(M,N):= \ker d_1 = \Img \veps \cong \Hom(M,N)
-    \end{align*}
+    \end{eq}
 \end{proof}
 
 \begin{ex}
     Suppose $a \in R$ is a not a zero divisor, and take $M:= R/aR$. Then,
-    \begin{align*}
+    \begin{eq}
         \Ext_R^0(R/aR,N) = \Hom(R/aR,N) = N[a]:= \{x \in N \mid ax=0\}.
-    \end{align*}
+    \end{eq}
     We call this is \textbf{$a$-torsion submodule of $N$}.
 
     We have a projective resolution
     $$0 \to R \arr[a]R \to R/aR \to 0$$
     inducing the exact sequence
-    \begin{align*}
+    \begin{eq}
         & \:0 \to \Hom_R(R/aR,N) \to \Hom(R,N) \arr[a]\Hom(R,N) \to \Hom(0,N)
         \\ \cong & \: 0 \to \Hom_R(R/aR,N) \to N \to N \to 0.
-    \end{align*}
+    \end{eq}
     We deduce that
     $$\Ext _R^n(R/aR,N) = \case{ N[a] & n=0 \\ N/aN & n=1 \\ 0 & n \geq 2 }$$
 \end{ex}
@@ -328,9 +328,9 @@ We then get induced maps on cohomology groups.
 Since $d_1':P_1' \to \ker \veps'$ is surjective and $f=0$ implies $f_0 P_0 \subset \ker \veps'$, we have a map $s_0: P_0 \to P_1'$ such that $d_1's_0 = f_0$.
 
 Next, to obtain $s_1:P_1 \to P_2'$ such that $f_1 = d_2's_1 + s_0d_1$, consider $f-s_0d_1$ and note that
-\begin{align*}
+\begin{eq}
     d_1'(f_1-s_0d_1) = f_0d_1 - (d_1's_0) d_1=0.
-\end{align*}
+\end{eq}
 As before, we can construct $s_1 : P_ 1 \to P_2'$, and so on.
 
 The above maps give a \textbf{chain homotopy} between the given resolution and $0$. Taking homomorphisms into $N$ gives a \textbf{cochain homotopy}, and the discussion from last time finishes the proof.
@@ -394,10 +394,10 @@ The next result shows that $\Ext^1_R$ is the first measure of the failure of rig
 
 \begin{thm}
     Let $0 \to M' \to M \to M'' \to 0$ be a short exact sequence of $R$-modules. Then, there is an induced long exact sequence
-    \begin{align*}
+    \begin{eq}
         0 \to \Hom_R(M'',N) \to \Hom_R(M,N) \to \Hom_R(M',N) &\arr[\delta_0] \Ext^1_R(M'',N)
         \\ \to \Ext_R^1(M,N) \to \Ext_R^1(M',N) &\arr[\delta_1]\Ext_R^2(M'',N) \to \cdots
-    \end{align*}
+    \end{eq}
 \end{thm}
 
 \begin{proof}
@@ -458,9 +458,9 @@ Now, take $\Hom(*,N)$ to get the commutative diagram
 	\arrow[from=3-4, to=4-4]
 \end{tikzcd}\]
 Then, the columns are cochain complexes and the rows are split exact, since
-\begin{align*}
+\begin{eq}
     \Hom_R(M \oplus N,D) \cong \Hom_R(M,D) \oplus \Hom_R(N,D)
-\end{align*}
+\end{eq}
 for any three modules $M,N,D$. Hence, we get a short exact sequence of complexes. The theorem now follows from the induced long exact sequence of cohomology groups.
 \end{proof}
 
@@ -483,9 +483,9 @@ for any three modules $M,N,D$. Hence, we get a short exact sequence of complexes
     (a) $\implies$ (c): Suppose $Q$ is injective, and take a projective resolution
     $$\cdots \to P_n \to P_{n-1}\to \cdots \to P_0 \to M \to 0$$
     for any $R$-module $M$. Since $Q$ is injective, the sequence
-    \begin{align*}
+    \begin{eq}
         0 \to \Hom_R(M,Q) \to \Hom _R(P_0,Q) \to \Hom_R(P_1,Q) \to \cdots
-    \end{align*}
+    \end{eq}
     is still exact (check this). So, all its cohomology groups vanish, hence $\Ext_R^n(M,Q) = 0$ for all $n \geq 1$.
 \end{proof}
 
@@ -495,10 +495,10 @@ for any three modules $M,N,D$. Hence, we get a short exact sequence of complexes
 
 \begin{thm}
     Let $0 \to N' \to N \to N'' \to 0$ be a short exact sequence of $R$-modules. Then, there is an induced long exact sequence
-    \begin{align*}
+    \begin{eq}
         0  \to \Hom_R(M,N') \to \Hom_R(M,N) \to \Hom_R(M,N'') &\arr[\delta_0']\Ext^1_R(M,N')
         \\ &\to \Ext_R^1(M,N) \to \cdots
-    \end{align*}
+    \end{eq}
 \end{thm}
 
 \begin{proof}
@@ -529,9 +529,9 @@ for any three modules $M,N,D$. Hence, we get a short exact sequence of complexes
 \begin{rmk}
     \begin{enumerate}
         \item One can dually define $\Ext_R^n(M,N)$ using an \textbf{injective resolution} of $N$, instead of a projective resolution of $M$:
-        \begin{align*}
+        \begin{eq}
             0 \to N \to Q_0 \to Q_1 \to \cdots
-        \end{align*}
+        \end{eq}
         so that $\Ext_R(M,N)$ is the $n$-th cohomology group of the cochain complex obtained by applying $\Hom_R(M,*)$ to this resolution of $N$.
         \item For any $M,N$, there is a bijection between $\Ext_R^1(M,N)$ and the set of equivalence classes of \textbf{extensions} $E$ of $M$ by $N$: i.e. short exact sequences
         $$0 \to N \to E \to M \to0.$$
@@ -549,10 +549,10 @@ Let $R$ be a commutative ring. We've seen that $* \otimes_R M$ is a right exact 
         \cdots \to M \otimes P_n \arr[1 \otimes d_n]M \otimes P_{n-1}\to \cdots \arr[1 \otimes d_1]M \otimes P_0 \arr[1 \otimes \veps] M \otimes N \to 0.
     \end{align}
     We thus define the \textbf{Tor group} to be
-    \begin{align*}
+    \begin{eq}
      & \Tor _0^R(M,N) := \text{coker}(1 \otimes d_1):= M \otimes P_0/\Img (1 \otimes d_1),
         \\ &\Tor _n^R(M,N) := \ker (1 \otimes d_n) / \Img (1 \otimes d_{n+1}).
-    \end{align*}
+    \end{eq}
     Equivalently, $\Tor_n^R(M,N)$ is the $n$-th homology group obtained from \eqref{eq:torchain} by removing the 1st term $M \otimes N$.
 \end{defn}
 
@@ -568,9 +568,9 @@ We now have analogues of all the previous results for $\Ext$ groups, with basica
 
 \begin{thm}
     Suppose $0 \to N' \to N \to N'' \to 0$ is a short exact sequence of $R$-modules. Then, there is an induced long exact sequence of abelian groups
-    \begin{align*}
+    \begin{eq}
         \cdots \to \Tor_1^R(M,N) \to \Tor_1^R(M,N'') \to M \otimes N' \to M \otimes N \to M \otimes N'' \to 0
-    \end{align*}
+    \end{eq}
 \end{thm}
 
 \begin{prop}

@@ -54,9 +54,9 @@ Let's see some examples where the power of algebraic topology helps us prove imp
     By functoriality,
     $$\tilde H_n(f) \circ \tilde H_n(i) = \tilde H_n(f \circ i) = \tilde H_n(\id) = \id.$$
     Hence, the composition
-    \begin{align*}
+    \begin{eq}
         \Z \to0 \to \Z
-    \end{align*}
+    \end{eq}
     would be the identity map $\Z \to \Z$, which is impossible.
 \end{proof}
 
@@ -241,9 +241,9 @@ Since $X$ is bounded in $\R^n$, for every $\delta>0$ the number of disjoint ball
 
 \begin{defn}
     Let $A \subset X$ be a set, and fix $\veps :=\{\veps_\alpha^n \in \R^+\}$ for every $n$ and $\alpha \in I(n)$. Then, an \term{$\veps$-neighborhood} of $A$ is the open set $N_\veps(A) \subset X$ defined as follows: let
-    \begin{align*}
+    \begin{eq}
         N_\veps^0(A) := A \cap X^0
-    \end{align*}
+    \end{eq}
     and then for every $\alpha \in I(n)$, set
     $$(\Phi_\alpha^n)^{-1}(N_\veps^n(A)) := \braks{B(A \cap \Int(D_\alpha^n),\veps_\alpha^n) \cap \Int(D_\alpha ^n)} \cup \braks{ (1-\veps _\alpha^n,1](\Phi_\alpha^n)^{-1}\paren{N_\veps^{n-1}(A)}},$$
     and
@@ -555,10 +555,10 @@ The claim follows immediately from the following lemma.
     Let $(X,p)$ be a connected pointed space, and suppose
     $$X = \bigcup_{\alpha \in I}(U_\alpha,p)$$
     where $U_\alpha \subset X$ is open and $p \in U_\alpha$. Suppose that for every $\alpha,\beta \in I$, $U_\alpha \cap U_\beta$ is path connected. Then, the map 
-    \begin{align*}
+    \begin{eq}
         \Phi: &*_{\alpha}\pi_1(U_\alpha,p) \to \pi_1(X,p)
         \\ &*_{\alpha}[\gamma_\alpha]\mapsto \star_\alpha[\gamma _\alpha]
-    \end{align*}
+    \end{eq}
     is surjective. Moreover, if $U_\alpha \cap U_\beta \cap U_\delta$ is path-connected for all $\alpha,\beta, \delta \in I$, then
     $$\pi_1(X,p) \cong *_\alpha\pi_1(U_\alpha, p)/\aangles{ i_{\alpha ,\beta}(\gamma) i_{\beta,\alpha}(\gamma^{-1})},$$
     where
@@ -1193,10 +1193,10 @@ $\partial_{n-1}\circ \partial _n\equiv 0$.
 
 \begin{proof}
 We break the sum up corresponding to when the second removed basis element comes before or after the first:
-\begin{align*}
+\begin{eq}
     \partial_{n-1}\circ \partial_n(\sigma_\alpha) &= \partial_{n-1}\paren{ \sum_{i=0}^{n} (-1)^i \sigma_\alpha|_{[e_0,\dots,\hat{e_i},\dots,e_n]} }
     \\ &=\sum_{i=0}^{n}\paren{\sum_{j=0}^{i-1}(-1)^{i+j}\sigma_\alpha|_{[e_0,\dots,\hat{e_j},\dots,\hat{e_i},\dots,e_n]}+ \sum_{j=i+1}^n(-1)^{i+j+1} \sigma_\alpha|_{[e_0,\dots,\hat{e_i},\dots,\hat{e_j},\dots,e_n]}}.
-\end{align*}
+\end{eq}
 Now, for every $k<\ell \in \{0,\dots,n\}$, the $(n-2)$-simplex
 \[
 \sigma_\alpha|_{[e_0,\dots,\hat{e_k},\dots,\hat{e_\ell},\dots,e_n]}
@@ -1236,10 +1236,10 @@ Let $X = \T^2$. We have the $\Delta$-structure:
 Similar to before, we have $H_k^\Delta(\T^2)=0$ for $k \geq 3$, since there are no simplices of dimension greater than $2$.
 
 Now, we observe that the two $2$-simplices $U$ and $L$ have the same image under the boundary map:
-\begin{align*}
+\begin{eq}
     \partial _2U &= b-c+a, \\
     \partial _2L &= a-c+b,
-\end{align*}
+\end{eq}
 Since $U$ and $L$ generate $\Delta_2(X)$, it follows that $\ker (\partial_2)= \angles{U-L}\cong \Z$, i.e. the free abelian group on one generator. Moreover, there are no $3$-simplices so $\Img(\partial_3)=0$, and we deduce that
 \[
 H_2^\Delta(\T^2)=\ker (\partial _2)/\Img(\partial_3)=\Z.
@@ -1491,9 +1491,9 @@ commutes.
 
 \begin{thm}[Snake Lemma] \label{thm:snake-lemma}
 Let $0 \to A \arr[f] B \arr[g]C \to 0$ be a short exact sequence of chain complexes. Then there exist natural homomorphisms $d_n:H_n(C) \to H_{n-1}(A)$ such that the sequence
-\begin{align*}
+\begin{eq}
     \cdots \to H_{n+1}(C) \arr[d_{n+1}] H_n(A) \arr[f_{n*}] H_n(B)\arr[g_{n*}] H_n(C) \arr[d_n]H_{n-1}(A) \to \cdots
-\end{align*}
+\end{eq}
 is exact.
 
 The maps $d_n$ are natural in the following sense: given short exact sequences and chain maps
@@ -1560,10 +1560,10 @@ is an isomorphism.
 
 \begin{exercise}
 Given a 1-chain $\sigma:[0,1]\to X$, $\partial \sigma =0$, consider the simplices $\sigma_1:[0,1]\to X$ and $\sigma_2:[0,1]\to X$, where
-\begin{align*}
+\begin{eq}
     \sigma_1(t)&=\sigma(t/2), \\
     \sigma_2(t)&=\sigma(1/2+t/2).
-\end{align*}
+\end{eq}
 Show that 
 \[
 \sigma - \sigma_1 - \sigma_2 = \partial \tau
@@ -1585,10 +1585,10 @@ For all $n \geq 0$, we have $\tilde H_n(S^n)=\Z$, and $\tilde H_k(S^n)=0$ for $k
 
 \begin{proof}
 Write $S^n = U\cup L$, where $U$ is the thickened upper-hemisphere and $L$ the thickened lower-hemisphere. Now we want to use Mayer–Vietoris, and we observe
-\begin{align*}
+\begin{eq}
     \tilde H_k(U \cap L) &= \tilde H_k(S^{n-1}), \\
     \tilde H_k(U) &= \tilde H_k(L)=0.
-\end{align*}
+\end{eq}
 Hence we have the exact sequence
 \[
 \tilde H_k(S^{n-1}) \to 0 \to \tilde H_k(S^n) \to \tilde H_{k-1}(S^{n-1}) \to 0 \to \tilde H_{k-1}(S^n),
@@ -1671,21 +1671,21 @@ b\paren{[v_0,\dots,v_n]} := [b,v_0,\dots,v_n].
 
 \begin{rmk} \label{rmk:sigma-as-partials-and-bari}
 Let $b_\sigma$ be the barycenter of $\sigma$. Then
-\begin{align*}
+\begin{eq}
 \partial b_\sigma\paren{[v_0,\dots,v_n]} &= \partial [b_\sigma,v_0,\dots,v_n] \\
  &= [v_0,\dots,v_n]-b_\sigma\partial [v_0,\dots,v_n],
-\end{align*}
+\end{eq}
 hence $\partial b_\sigma \sigma = \sigma - b_\sigma \partial \sigma$, so
-\begin{align*}
+\begin{eq}
 \sigma = \partial b_\sigma \sigma + b_\sigma \partial \sigma.
-\end{align*}
+\end{eq}
 \end{rmk}
 
 \begin{defn}
 Define the \term[]{barycentric subdivision operator} $S:\LC_n(Y) \to \LC_n(Y)$ inductively by
-\begin{align*}
+\begin{eq}
 S(\sigma) = b_\sigma (S(\partial \sigma)),
-\end{align*}
+\end{eq}
 and $S[\emptyset] = [\emptyset]$ on $\LC_{-1}(Y)$.
 \end{defn}
 
@@ -1709,12 +1709,12 @@ The barycentric subdivision operator $S$ is a chain map: we have $\partial S = S
 
 \begin{proof}
 We compute
-\begin{align*}
+\begin{eq}
 \partial S(\sigma) &=\partial b_\sigma (S\partial \sigma) \\
  &= S \partial \sigma - b_\sigma \partial S \partial \sigma \qquad (\Cref{rmk:sigma-as-partials-and-bari}) \\ 
  &= S \partial \sigma - b_\sigma S \partial \partial \sigma \qquad (\text{Induction}) \\ 
  &= S \partial \sigma,
-\end{align*}
+\end{eq}
 thus $S$ is a chain map.
 \end{proof}
 
@@ -1728,31 +1728,31 @@ Define $T$ inductively by $T([\emptyset]):=0$ and $T(\sigma):=b_\sigma(\sigma - 
 \partial T + T\partial = \id - S.
 \end{equation}
 Checking this for the base case is an exercise. Now inductively,
-\begin{align*}
+\begin{eq}
 \partial T (\sigma) 
 &= \partial b_\sigma ( \sigma - T(\partial \sigma)) \\
 &= \sigma - T\partial \sigma - b_\sigma\partial(\sigma - T\partial \sigma) \\
 &= \sigma - T\partial \sigma - b_\sigma \partial \sigma + b_\sigma (\partial \sigma - S \partial \sigma)- b_\sigma (T \partial \partial \sigma) \\
 &= \sigma - T\partial \sigma-b_\sigma (S \partial \sigma) \\
 &= \sigma - T\partial \sigma-S(\sigma),
-\end{align*}
+\end{eq}
 and rearranging gives \eqref{eq:chain-hom-identity-relation}.
 \end{proof}
 
 \begin{defn}
 We define
-\begin{align*}
+\begin{eq}
 S &: C_n(X) \to C_n(X) \\
 T &:C_n(X) \to C_{n+1}(X)
-\end{align*}
+\end{eq}
 by pushing forward $S$ and $T$ via simplices. That is, defining $S,T$ amounts to defining them on $\sigma : \Delta^n \to X$ continuous. For instance
-\begin{align*}
+\begin{eq}
 S(\sigma) &= \sigma_*\paren{S [ e_0,\dots,e_n]} \\
 &= \sigma_* \paren{\sum m_{\alpha}[w_0^\alpha,\dots,w_n^\alpha]} \\
 &= \sum{m_\alpha} \sigma |_{[w_0^\alpha,\dots,w_n^\alpha]},
 \intertext{and similarly}
 T(\sigma) &= \sigma_*(T[e_0,\dots,e_n]).
-\end{align*}
+\end{eq}
 \end{defn}
 
 \begin{prop}
@@ -1761,7 +1761,7 @@ $S$ is a chain map, and $T$ is a chain homotopy between $S$ and $\id$.
 
 \begin{proof}
 We compute
-\begin{align*}
+\begin{eq}
 \partial S(\sigma) &= \partial \sigma_* \paren{S [e_0,\dots,e_n]} \\
 &= \sigma_*\paren{\partial S[e_0,\dots,e_n]} \\
 &= \sigma_*(S \partial [e_0,\dots,e_n]) \\
@@ -1769,7 +1769,7 @@ We compute
 &= \sum (-1)^i \sigma_*\paren{S\braks{e_0,\dots,\hat{e_i},\dots,e_n}} \\
 &= \sum (-1)^i S\sigma|_{[e_0,\dots,\hat{e_i},\dots,e_n]} \\
 &= S(\partial \sigma).
-\end{align*}
+\end{eq}
 The proof for $T$ is similar.
 \end{proof}
 
@@ -1778,25 +1778,25 @@ We are now equipped to prove \Cref{thm:chain-homology-A-map}.
 Since $\brax{\Int(U)\setbar U \in \cA}$ is an open cover of $X$, for every $\sigma :\Delta^n\to X$, there exists $m=m(\sigma)$ such that $S^{m(\sigma)}(\sigma)\in C_n^{\cA}(X)$. Now choose $m$ to be minimal.
 
 Define $D:C_n(X)\to C_{n+1}(X)$ by $D(\sigma)=D_{m(\sigma)}(\sigma)$, where $D_m:=\sum_{j=0}^{m-1}TS^j$ satisfies $\partial D_m + D_m \partial = \id - S^m$, so then we define $\rho:C_n(X) \to C_n(X)$ by the relation
-\begin{align*}
+\begin{eq}
 \partial D + D\partial = \id - \rho.
-\end{align*}
+\end{eq}
 We claim $\rho$ has all the desired properties. Namely,
 \begin{enumerate}
-    \item $\rho$ is a chain map: \begin{align*}
+    \item $\rho$ is a chain map: \begin{eq}
     \partial \rho(\sigma)= \partial (\id \sigma)-\partial \partial D\sigma - \partial D \partial \sigma = \partial \sigma -\partial D \partial \sigma = \rho(\partial \sigma)
-    \end{align*}
-    \item $\rho$ is well-defined: \begin{align*}
+    \end{eq}
+    \item $\rho$ is well-defined: \begin{eq}
     \rho(\sigma)=\sigma - \partial D \sigma - D \partial \sigma = \sigma - \partial D_{m(\sigma)}\sigma -D\partial \sigma,
-    \end{align*}
+    \end{eq}
     and $\partial D_{m(\sigma)}\sigma + D_{m(\sigma)}\partial\sigma =\sigma-S^{m(\sigma)}\sigma$, so
-    \begin{align*}
+    \begin{eq}
     \rho(\sigma)= \cdots=  S^{m(\sigma)}\sigma + D_{m(\sigma)}\partial \sigma - D\partial \sigma.
-    \end{align*}
+    \end{eq}
     Clearly $S^{m(\sigma)}\sigma \in C_n^{\cA}(X)$. Moreover 
-    \begin{align*}
+    \begin{eq}
     D_{m(\sigma)}\partial \sigma - D\partial \sigma = \sum_{i=0}^n(-1)^i\sum_{j=m(\tau_i)}^{m(\sigma)-1}TS^j(\tau_i) \in C_n^{\cA}(X),
-    \end{align*}
+    \end{eq}
     where $\tau_i:=\sigma \circ \iota_i$ is the $i$-th face of $\sigma$,
     hence $\rho (\sigma) \in C_n^{\cA}(X)$.
     \item $i\circ \rho$ is chain homotopic to the identity: $\id - i\circ \rho = \partial D + D\partial$
@@ -1807,47 +1807,47 @@ This concludes the proof.
 
 \begin{defn}
 Let $A \subset X$. The \term[]{chains in $X$ relative to $A$}, denoted \term[]{$C_n(X,A)$}, is
-\begin{align*}
+\begin{eq}
 C_n(X,A):= C_n(X)/C_n(A).
-\end{align*}
+\end{eq}
 Observe that $\partial _n:C_n(X) \to C_{n-1}(X)$ descends naturally to $\partial_n:C_n(X,A)\to C_{n-1}(X,A)$, so we denote by \term[]{$H_n(X,A)$} the homology groups of this complex. Namely, $[Z]\in C_n(X,A)$ is a \term[]{relative cycle} if $\partial Z \in C_{n-1}(A)$, and $[Z]=0$ in $H_n(X,A)$ if and only if there exists $Z_{n+1}\in C_{n+1}(X)$ such that $\partial Z_{n+1}=Z-a$ for $a \in C_n(A)$.
 \end{defn}
 
 \begin{thm}
 There exists a long exact sequence of homologies
-\begin{align*}
+\begin{eq}
 \cdots \to H_{n+1}(X,A) \to H_n(A) \to H_n(X) \to H_n(X,A) \to H_{n-1}(A) \to \cdots.
-\end{align*}
+\end{eq}
 \end{thm}
 
 \begin{proof}
 First, we clearly have
-\begin{align*}
+\begin{eq}
 0 \to C_n(A) \to C_n(X) \to C_n(X,A) \to 0.
-\end{align*}
+\end{eq}
 Moreover, for $A \subset B \subset X$ we have
-\begin{align*}
+\begin{eq}
 0 \to C_n(B,A) \to C_n(X,A) \to C_n(X,B) \to 0.
-\end{align*}
+\end{eq}
 \end{proof}
 
 % \begin{thm}
 % Suppose $A \subset X$ is closed and is a deformation retract of an open set $A \subset U \subset X$. Then
-% \begin{align*}
+% \begin{eq}
 % H_n(X,A) \arr[q_*] H_n(X/A, A/A)\simeq \tilde H_n(X/A)
-% \end{align*}
+% \end{eq}
 % is an isomorphism
 % \end{thm}
 
 
 \begin{thm}
-Suppose \begin{align*}
+Suppose \begin{eq}
 (X,p)= \bigvee_{i=1}^m(X_i,p_i),
-\end{align*}
+\end{eq}
 where each $p_i$ has an open neighborhood in $X_i$ which deformation retracts to $p_i$. Then
-\begin{align*}
+\begin{eq}
 \tilde H_n(X)= \bigoplus_{i=1}^m\tilde H_n(X_i).
-\end{align*}
+\end{eq}
 \end{thm}
 
 
@@ -1867,9 +1867,9 @@ It suffices to prove this for $m=2$. Let $U_1\subset X_2$ be an open neighborhoo
 	\arrow[from=2-5, to=2-6]
 \end{tikzcd}\]
 which therefore says
-\begin{align*}
+\begin{eq}
 \tilde H_n(X_1)\oplus \tilde H_n(X_2) \to \tilde H_n(X)
-\end{align*}
+\end{eq}
 is an isomorphism.
 \end{proof}
 
@@ -1902,17 +1902,17 @@ Exercise.
 
 \begin{thm}[V1 Excision Theorem]
 Suppose $X = \Int(A) \cup\Int (B)$. Then
-\begin{align*}
+\begin{eq}
 H_n(B, A \cap B)\arr[i_*] H_n(X,A)
-\end{align*}
+\end{eq}
 is an isomorphism.
 \end{thm}
 
 \begin{thm}[V2 Excision Theorem] \label{thm:excision}
 Suppose $A \subset X$ and $Z \subset A$ is such that $\bar Z \subset \Int(A)$. Then
-\begin{align*}
+\begin{eq}
 H_n(X\sm Z,A \sm Z)\arr[i_*] H_n(X,A)
-\end{align*}
+\end{eq}
 is an isomorphism.
 \end{thm}
 
@@ -1926,26 +1926,26 @@ If $U \subset \R^n$ and $V \subset \R^m$ are open and homeomorphic, then $m=n$.
 
 \begin{proof}
 Take $p \in U$ and by excision we see
-\begin{align*}
+\begin{eq}
 H_k(U,U\sm \{p\}) \arr[\sim] H_k(\R^n,\R^n\sm \{p\}).
-\end{align*}
+\end{eq}
 Now the long exact sequence
-\begin{align*}
+\begin{eq}
 H_k(\R^n \sm p) \to H_k (\R^n)\to H_k(\R^n,\R^n\sm p) \to H_{k-1}(\R^n\sm p) \to H_{k-1}(\R^n)
-\end{align*}
+\end{eq}
 says
-\begin{align*}
+\begin{eq}
 H_n(U,U\sm p) = \Z.
-\end{align*}
+\end{eq}
 \end{proof}
 
 \subsection{Homology of quotients}
 
 \begin{thm} \label{thm:quotient-homology-isom}
 Suppose $A \subset X$ is closed and $A$ is a deformation retract of $A \subset U \subset X$, with $U$ open. Then the quotient map
-\begin{align*}
+\begin{eq}
 q_{n*}: H_n(X,A) \to H_n(X/A, A/A) \cong \tilde H_n (X/A)
-\end{align*}
+\end{eq}
 is an isomorphism.
 \end{thm}
 
@@ -1957,37 +1957,37 @@ If $A \subset U$, and $U$ deformation retracts to $A$, then $H_n(U,A)=0$.
 
 \begin{proof}
 Since $U$ deformation retracts to $A$, the embedding $i:A \to U$ induces an isomorphism of homologies $i_{n*}:H_n(A) \to H_n(U)$. Now we have the long exact sequence
-\begin{align*}
+\begin{eq}
 H_n(A) \arr[\sim] H_n(U) \to H_n(U,A) \to H_{n-1}(A) \arr[\sim] H_{n-1}(U),
-\end{align*}
+\end{eq}
 but isomorphisms are bijective so the middle section becomes
-\begin{align*}
+\begin{eq}
 H_n(U)\arr[0]H_n(U,A)\arr[0]H_{n-1}(A).
-\end{align*}
+\end{eq}
 Now the image of the first zero map (which is just $\{0\}$) is the kernel of the second (which is everything), so it must follow that $H_n(U,A)=0$.
 \end{proof}
 
 \begin{cor} \label{cor:XA-XU-homology-isom}
 Let $A \subset U \subset X$ be such that $U$ deformation retracts to $A$. Then
-\begin{align*}
+\begin{eq}
 H_n(X,A) \to H_n(X,U)
-\end{align*}
+\end{eq}
 is an isomorphism.
 \end{cor}
 
 \begin{proof}
 We have the short exact sequence of complexes
-\begin{align*}
+\begin{eq}
 0 \to C_n(U,A) \to C_n(X,A)\to C_n(X,U)\to 0,
-\end{align*}
+\end{eq}
 which induces the long exact sequence
-\begin{align*}
+\begin{eq}
 H_n(U,A) \to H_n(X,A) \to H_n(X,U)\to H_{n-1}(U,A),
-\end{align*}
+\end{eq}
 but \Cref{lem:HnUA-zero} says that this is
-\begin{align*}
+\begin{eq}
 0 \to H_n(X,A) \to H_n(X,U) \to 0,
-\end{align*}
+\end{eq}
 hence $H_n(X,A)\arr[\sim] H_n(X,U)$.
 \end{proof}
 
@@ -1995,18 +1995,18 @@ We're now prepared to prove \Cref{thm:quotient-homology-isom}.
 
 \begin{proof}[Proof that $H_n(X,A)\cong \tilde H_n(X/A)$]
 By \Cref{cor:XA-XU-homology-isom} and \Cref{thm:excision}, we have isomorphisms
-\begin{align*}
+\begin{eq}
 H_n(X,A)\underset{\ref{cor:XA-XU-homology-isom}}{\arr[\sim]}
 H_n(X,U)\underset{\ref{thm:excision}}{\arr[\sim]} H_n(X \sm A, U \sm A).
-\end{align*}
+\end{eq}
 Next one sees
-\begin{align*}
+\begin{eq}
 H_n(X \sm A, U \sm A) \underset{p_*}{\arr[\sim]} H_n \paren{\frac{X}{A}\sm \frac{A}{A},\frac{U}{A}\sm \frac{A}{A}} \underset{\ref{thm:excision}}{\arr[\sim]} H_n\paren{\frac{X}{A},\frac{U}{A}},
-\end{align*}
+\end{eq}
 and finally
-\begin{align*}
+\begin{eq}
 H_n\paren{\frac{X}{A},\frac{U}{A}} \underset{\ref{cor:XA-XU-homology-isom}}{\arr[\sim]} H_n \paren{\frac{X}{A}, \frac{A}{A}}.
-\end{align*}
+\end{eq}
 \end{proof}
 
 \begin{que}
@@ -2015,9 +2015,9 @@ What is a generator of $H_n(S^n)$? What is a generator of $H_n(\Delta^n,\partial
 
 \begin{rmk}
 Observe that there exists $U \subset \Delta^n$ which deformation retracts to $\partial \Delta^n$, hence
-\begin{align*}
+\begin{eq}
 H_n(\Delta^n,\partial \Delta^n)\underset{\ref{thm:quotient-homology-isom}}{\arr[\sim]} \tilde H_n(\Delta^n/\partial \Delta^n) \cong \tilde H_n(S^n).
-\end{align*}
+\end{eq}
 \end{rmk}
 
 \begin{prop}
@@ -2030,19 +2030,19 @@ We induct on $n$. Let $\Lambda^{n-1}\subset \partial \Delta^n$ be the union of a
 \tikzfig{boundary-def-retract}
 
 Now we have the long exact sequence
-\begin{align*}
+\begin{eq}
 H_k(\partial \Delta^n, \Lambda^{n-1}) \arr H_k(\Delta^n,\Lambda^{n-1}) \to H_k(\Delta^n,\partial \Delta^n) \to H_{k-1}(\partial \Delta^n,\Lambda^{n-1}) \to H_{k-1}(\Delta^n,\Lambda^{n-1}).
-\end{align*}
+\end{eq}
 Now by \Cref{lem:HnUA-zero}, $H_j(\Delta^n,\Lambda^{n-1}) \cong 0$ for all $j$, hence $d:H_n(\Delta^n,\partial \Delta^n) \to H_{n-1}(\partial \Delta^n,\Lambda^{n-1})$ is an isomorphism. Now one sees that
-\begin{align*}
+\begin{eq}
 d(\id) = \braks{e_1,\dots,e_n},
-\end{align*}
+\end{eq}
 which we recall by the construction of the map $d$. So when $n=1$, $d(\id)= \pm e_1$ which is a generator of $H_0(\partial  \Delta^1,\Lambda^0)=$ ``$H_0(\cdot \: \cdot, \cdot)$''. Thus the base case holds, and we proceed by induction.
 
 Consider the linear map $T:(\Delta^{n-1},\partial \Delta^{n-1}) \to (\partial \Delta^n,\Lambda^{n-1})$ sending $e_i\mapsto e_{i+1}$, sending the faces to the lone face of $\partial \Delta^n$ which is missed by $\Lambda^{n-1}$. Now clearly
-\begin{align*}
+\begin{eq}
 T_{n-1*}\paren{[e_0,\dots,e_{n-1}]} = [e_1,\dots,e_n]
-\end{align*}
+\end{eq}
 so it suffices to show $T_{n-1*}:H_{n-1}(\Delta^{n-1},\partial \Delta^{n-1}) \to H_{n-1}(\partial \Delta^n,\Lambda^{n-1})$ is an isomorphism. Indeed, we may take quotients to see that the diagram
 % https://q.uiver.app/#q=WzAsNCxbMCwwLCJIX3tuLTF9KFxcRGVsdGFee24tMX0sXFxwYXJ0aWFsIFxcRGVsdGFee24tMX0pIl0sWzIsMCwiSF97bi0xfShcXHBhcnRpYWwgXFxEZWx0YV5uLFxcTGFtYmRhXntuLTF9KSJdLFswLDIsIkhfe24tMX0oXFxEZWx0YV57bi0xfS9cXHBhcnRpYWxcXERlbHRhXntuLTF9LFxce3BcXH0pIl0sWzIsMiwiSF97bi0xfShcXHBhcnRpYWwgXFxEZWx0YV57bn0vXFxMYW1iZGFee24tMX0sXFx7cFxcfSkiXSxbMCwxLCJUX3tuLTEqfSJdLFswLDIsIlxcdnNpbSJdLFsyLDMsImkiXSxbMSwzLCJcXHZzaW0iXV0=
 \[\begin{tikzcd}[ampersand replacement=\&]
@@ -2064,19 +2064,19 @@ Let $X$ be a (finite) $\Delta$-complex. Then the natural map $i:\Delta_n(X) \to 
 \begin{proof}
 Let $X^k$ be the $k$-skeleton of $X$. We'll prove the claim on every $k$-skeleton inductively on $k$.
 
-When $k=0$, $X^0=\{p_1,\dots,p_m\}$, and $i:\Delta_0(X^0) \to C_0(X^0)$ is an isomorphism, hence induces an isomorphism on the zeroth homology since \begin{align*}
+When $k=0$, $X^0=\{p_1,\dots,p_m\}$, and $i:\Delta_0(X^0) \to C_0(X^0)$ is an isomorphism, hence induces an isomorphism on the zeroth homology since \begin{eq}
 H_0^\Delta(X^0)&=H_0(X^0)=\brax{\sum_{i=1}^mk_ip_i \setbar k_i \in \Z} \\
 H_i^\Delta(X^0)&=H_i(X^0)=\{0\}, \quad i \ge 1.
-\end{align*}
+\end{eq}
 This completes the base case.
 
-Now assume that for $X^{k-1}$, the map $i:\Delta_n(X^{k-1}) \to C_n(X^{k-1})$ induces isomorphism on homology for all $n$. Denote \begin{align*}
+Now assume that for $X^{k-1}$, the map $i:\Delta_n(X^{k-1}) \to C_n(X^{k-1})$ induces isomorphism on homology for all $n$. Denote \begin{eq}
 \Delta_n(X^k,X^{k-1}) := \frac{\Delta_n(X^k)}{\Delta_n(X^{k-1})}
-\end{align*}
+\end{eq}
 similar to singular homology. Well in fact one sees that
-\begin{align*}
+\begin{eq}
 \Delta_n(X^k,X^{k-1}) = \case{\w{Free}(k) & n = k, \\ 0 & n \ne k,}
-\end{align*}
+\end{eq}
 where $\w{Free}(k)$ is the free abelian group on the $k$-simplices of $X$, and we have the long exact sequences
 % https://q.uiver.app/#q=WzAsMTAsWzAsMCwiSF97bisxfV5cXERlbHRhKFheayxYXntrLTF9KSJdLFsxLDAsIkhfe259XlxcRGVsdGEoWF57ay0xfSkiXSxbMiwwLCJIX25eXFxEZWx0YShYXmspIl0sWzMsMCwiSF9uXlxcRGVsdGEoWF5rLFhee2stMX0pIl0sWzQsMCwiSF97bi0xfV5cXERlbHRhKFhee2stMX0pIl0sWzAsMSwiSF97bisxfShYXmssWF57ay0xfSkiXSxbMSwxLCJIX3tufShYXntrLTF9KSJdLFsyLDEsIkhfbihYXmspIl0sWzMsMSwiSF9uKFheayxYXntrLTF9KSJdLFs0LDEsIkhfe24tMX0oWF57ay0xfSkiXSxbMCwxXSxbMSwyXSxbMiwzXSxbMyw0XSxbNSw2XSxbNiw3XSxbNyw4XSxbOCw5XSxbMCw1LCJcXGFscGhhIiwwLHsiY29sb3VyIjpbMTIwLDYwLDYwXX0sWzEyMCw2MCw2MCwxXV0sWzEsNiwiXFxiZXRhIiwwLHsiY29sb3VyIjpbMjcwLDYwLDYwXX0sWzI3MCw2MCw2MCwxXV0sWzIsNywiXFxnYW1tYSIsMCx7ImNvbG91ciI6WzAsNjAsNjBdfSxbMCw2MCw2MCwxXV0sWzQsOSwiXFxwc2kiLDAseyJjb2xvdXIiOlsyNzAsNjAsNjBdfSxbMjcwLDYwLDYwLDFdXSxbMyw4LCJcXGRlbHRhIiwwLHsiY29sb3VyIjpbMTIwLDYwLDYwXX0sWzEyMCw2MCw2MCwxXV1d
 \[\begin{tikzcd}[ampersand replacement=\&,cramped,column sep=small]
@@ -2096,12 +2096,12 @@ where $\w{Free}(k)$ is the free abelian group on the $k$-simplices of $X$, and w
 	\arrow[from=2-3, to=2-4]
 	\arrow[from=2-4, to=2-5]
 \end{tikzcd}\]
-We aim to prove the {\color{red} red arrow ($\gamma$)} is an isomorphism. By induction, we know the {\color{purple} purple arrows ($\beta,\psi$)} are isomorphisms. When $n \ne k$, we know $H_n^\Delta(X^k,X^{k-1})=0$ and \begin{align*}
+We aim to prove the {\color{red} red arrow ($\gamma$)} is an isomorphism. By induction, we know the {\color{purple} purple arrows ($\beta,\psi$)} are isomorphisms. When $n \ne k$, we know $H_n^\Delta(X^k,X^{k-1})=0$ and \begin{eq}
 H_n(X^k,X^{k-1})\cong H_n(X^k/X^{k-1},\{p\}),
-\end{align*}
-but $X^k/X^{k-1}$ is a wedge of copies of $S^k$, one for each $k$-simplex, so the homology is 0 when $n\ne k$. Hence \begin{align*}
+\end{eq}
+but $X^k/X^{k-1}$ is a wedge of copies of $S^k$, one for each $k$-simplex, so the homology is 0 when $n\ne k$. Hence \begin{eq}
 H_n^\Delta(X^k,X^{k-1}) \cong H_n (X^k,X^{k-1})
-\end{align*}
+\end{eq}
 when $n \ne k$, and one also sees (exercise) that the isomorphism holds for $n=k$. Thus the {\color{green} green arrows ($\alpha,\delta$)} are isomorphisms. We conclude that the {\color{red} red arrow ($\gamma$)} is an isomorphism by the Five Lemma (\Cref{lem:five-lemma}).
 \end{proof}
 
@@ -2109,23 +2109,23 @@ We now want to remove the finite assumption from \Cref{thm:homology-isom}. To do
 
 \begin{claim}
 Let $(X_\alpha,x_\alpha)$ be pointed spaces such that for all $\alpha$, there exists $U_\alpha \subset X_\alpha$ open which deformation retracts to $x_\alpha$. Then
-\begin{align*}
+\begin{eq}
 \tilde H_n\paren{\bigvee _{\alpha \in I} (X_\alpha,x_\alpha) }= \bigoplus \tilde H_n(X_\alpha).
-\end{align*}
+\end{eq}
 \end{claim}
 
 \begin{proof}
 Observe
-\begin{align*}
+\begin{eq}
 \bigoplus_{\alpha \in I} \tilde H_n(X_\alpha) &\cong \bigoplus_{\alpha \in I} H_n(X_\alpha,x_\alpha) \cong H_n\paren{\coprod_{\alpha \in I} X_\alpha, \coprod_{\alpha \in I} \{x_\alpha\} } \underset{p_*}{\arr[\sim]} H_n\paren{\frac{\coprod_{\alpha \in I}X_\alpha}{\coprod_{\alpha \in I}\{x_\alpha\}}, \{\w{pt}\}} \\
 &\cong \tilde H_n\paren{\bigvee (X_\alpha,x_\alpha)}.
-\end{align*}
+\end{eq}
 \end{proof}
 
 \begin{claim}
-Let $X$ be a $\Delta$-complex. Then $i:X^k \inj X$ induces isomorphism on homologies up to the $k-1$ homology: that is, for all $n \le k-1$, \begin{align*}
+Let $X$ be a $\Delta$-complex. Then $i:X^k \inj X$ induces isomorphism on homologies up to the $k-1$ homology: that is, for all $n \le k-1$, \begin{eq}
 i_{*n}:H_n(X^k) \to H_n(X)
-\end{align*} 
+\end{eq} 
 is an isomorphism.
 \end{claim}
 
@@ -2139,9 +2139,9 @@ Surjectivity is similar.
 
 \begin{rmk}
 This claim is sufficient to prove the desired isomorphism $H_n^\Delta \cong H_n$, since
-\begin{align*}
+\begin{eq}
 H_n^\Delta(X) \cong H_n^\Delta(X^{n+1}) \cong H_n(X^{n+1}) \cong H_n(X)
-\end{align*}
+\end{eq}
 \end{rmk}
 
 \section{Mapping Degrees}
@@ -2157,9 +2157,9 @@ The degree has some basic properties:
     \item $\deg (f \circ g) = \deg (f)\cdot \deg (g)$.
     \item If $f \sim g$ are homotopic, then $\deg (f)=\deg (g)$.
     \item If $f$ is not surjective, then $\deg(f)=0$.
-    \item For each $i \in \{1,\dots,n+1\}$, consider $A_i:S^n \to S^n$ defined by \begin{align*}
+    \item For each $i \in \{1,\dots,n+1\}$, consider $A_i:S^n \to S^n$ defined by \begin{eq}
     (x_1,\dots,x_i,\dots ,x_{n+1}) \maps (x_1,\dots,-x_i,\dots,x_{n+1}).
-    \end{align*}
+    \end{eq}
     Then $\deg (A_i) = -1$.
     \item The antipodal map $A:x \mapsto (-x)$ has degree $(-1)^{n+1}$. In particular, $A \sim \id$ if and only if $n$ is odd.
 \end{enumerate}
@@ -2171,18 +2171,18 @@ The degree has some basic properties:
 For (5), assume WLOG that $i=n+1$. Let $U = S^n\cap \{x_{n+1}\ge 0\}$ and $L = S^n\cap \{x_{n+1}\le 0\}$. Let $\sigma_1 : \Delta^n \to U$ be a homeomorphism such that $\partial \Delta^n$ is mapped to $U \cap \{x_{n+1}=0\}$. Then take $\sigma_2 = A_{n+1}\circ\sigma_1$, and observe $\sigma_2$ is a homeomorphism of $\Delta^n \to L$.
 
 We claim $\sigma_1 - \sigma_2$ is a generator of $H_n(S^n)$. Clearly $\partial(\sigma_1-\sigma_2)=0$ because they agree on the boundary, thus $[\sigma_1-\sigma_2] \in H_n(S^n)$. Moreover, we have
-\begin{align*}
+\begin{eq}
 H_n(S^n) &\arr[\sim] H_n(S^n,L) \\ 
 \sigma_1 -\sigma_2 &\mapsto \sigma_1
-\end{align*}
+\end{eq}
 but additionally
-\begin{align*}
+\begin{eq}
 H_n(\Delta^n,\partial\Delta^n) &\arr[\sigma_1] H_n(S^n,L) \\
 \id & \mapsto \sigma_1.
-\end{align*}
-Thus if we show that \begin{align*}
+\end{eq}
+Thus if we show that \begin{eq}
 \sigma_{1*}:H_n(\Delta^n,\partial \Delta^n) \to H_n(S^n,L)
-\end{align*}
+\end{eq}
 is an isomorphism, then we're done, because $\id$ is a generator, so $\sigma_1$ is a generator, so $\sigma_1-\sigma_2$ is a generator. Indeed, by \Cref{thm:quotient-homology-isom}, we have the diagram
 % https://q.uiver.app/#q=WzAsNCxbMCwwLCJIX24oXFxEZWx0YV5uLFxccGFydGlhbCBcXERlbHRhXm4pIl0sWzIsMCwiSF9uKFNebixMKSJdLFswLDIsIkhfbihcXERlbHRhXm4vXFxwYXJ0aWFsIFxcRGVsdGFebikiXSxbMiwyLCJIX24oU15uL0wpIl0sWzIsMywiXFxzaW0iXSxbMSwzLCJcXHZzaW0iLDJdLFswLDIsIlxcdnNpbSIsMl0sWzAsMSwiXFxzaWdtYV97MSp9Il1d
 \[\begin{tikzcd}[ampersand replacement=\&,cramped]
@@ -2207,18 +2207,18 @@ There exists a vector field $V:S^n \to \R^{n+1}$ such that for every $x \in S^n$
 
 \begin{proof}
 If $n$ is odd, then $S^n\subset \R^{n+1}=\R^{2m}$, and define 
-\begin{align*}
+\begin{eq}
 V(x_1,\dots,x_{2m}) = \paren{x_2,-x_1,x_4,-x_3,\dots,x_{2m},-x_{2m-1}},
-\end{align*}
-which one sees satisfies the non-zero and tangent condition. Converely, suppose such a $V$ exists, and assume WLOG that $\norm{V} = 1$. Consider the homotopy \begin{align*}
+\end{eq}
+which one sees satisfies the non-zero and tangent condition. Converely, suppose such a $V$ exists, and assume WLOG that $\norm{V} = 1$. Consider the homotopy \begin{eq}
 H(x,t):=\cos(t)x + \sin(t)V(x):S^n \times [0,\pi] \to S^n,
-\end{align*}
+\end{eq}
 and observe
-\begin{align*}
+\begin{eq}
 \norm{H(x,t)}^2 &= \cos^2t \norm x^2 + \sin ^2 t \norm{V(x)}
 ^2 + 2 \cos t \sin t \angles{x,V(x)} \\
 &= \cos^2 t + \sin^2 t = 1.
-\end{align*}
+\end{eq}
 It follows that $\id \sim A$, thus $n$ is odd by \Cref{prop:6-degree-props}, part $6$.
 \end{proof}
 
@@ -2228,9 +2228,9 @@ Suppose $f:S^n \to S^n$ doesn't have fixed points. Then $f$ is homotopic to $A$.
 
 \begin{proof}
 Suppose $f$ is such a function. Consider the line between $f(x)$ and $-x$, namely $t(-x) + (1-t)f(x)$, which is non-zero for all $x$ since $f(x) \ne x$. Now defining
-\begin{align*}
+\begin{eq}
 H(x,t) := \frac{(1-t)f(x)-tx}{\norm{(1-t)f(x)-tx}}
-\end{align*}
+\end{eq}
 provides a homotopy between $f$ and $A$.
 \end{proof}
 
@@ -2240,12 +2240,12 @@ Suppose $n$ is even, and a group $G$ acts freely on $S^n$. If $fx \ne x$ for all
 
 \begin{proof}
 Let $f \in G \sm \{1\}$. Then the map $x \mapsto fx:S^n \to S^n$ has no fixed points, so by \Cref{prop:no-fixed-points-homotopic-to-A}, 
-\begin{align*}
+\begin{eq}
 f \sim A &\implies \deg f = -1 \\ 
 & \implies \deg (gf)=1 \: \forall g \in G\sm \{1\} \\
 & \implies gf = \id \: \forall f,g \in G \sm \{1\} \\
 & \implies G \cong \Z/2\Z.
-\end{align*}
+\end{eq}
 \end{proof}
 
 \subsection{Local Degree}
@@ -2255,21 +2255,21 @@ We've seen the definition of a ``global'' degree of a map $f:S^n \to S^n$. In ge
 \end{notethm}
 
 Suppose $f:S^n \to S^n$ is continuous, and suppose further that $y \in S^n$ is such that $f^{-1}(y) = \brax{X_1,\dots,X_m}$, i.e. the preimage of $y$ is finite. Choose $V\ni y$ open such that
-\begin{align*}
+\begin{eq}
 f^{-1}(V) = \coprod_{i=1}^m U_i, \quad X_i \in U_i.
-\end{align*}
+\end{eq}
 Now consider the short exact sequence
-\begin{align*}
+\begin{eq}
 0 \to C_n(S^n \sm \{y\}) \to C_n(S^n) \arr[p] C_n(S^n,S^n\sm \{0\} ) \to 0,
-\end{align*}
+\end{eq}
 which induces the long exact sequence
-\begin{align*}
+\begin{eq}
 H_n(S^n \sm \{y\}) \to H_n(S^n) \arr[p_*] H_n(S^n,S^n \sm \{y\}) \to H_{n-1}(S_n\sm \{y\}),
-\end{align*}
+\end{eq}
 but $S_n \sm \{y\}$ is contractible, so we just have
-\begin{align*}
+\begin{eq}
 0 \to H_n(S^n) \arr[p_*] H_n(S^n,S^n \sm \{y\}) \to 0,
-\end{align*}
+\end{eq}
 hence $p_*$ is an isomorphism. Now we have the commutative diagram
 
 % https://q.uiver.app/#q=WzAsNyxbMCw0LCJIX24oU15uLFNebiBcXHNtIFxce1hfMSxcXGRvdHMsWF9tXFx9KSJdLFsyLDQsIkhfbihTXm4sU15uIFxcc20gXFx7eVxcfSkiXSxbMiwyLCJIX24oVixWIFxcc20gXFx7eVxcfSkiXSxbMCwyLCJIX25cXHBhcmVueyBcXGNvcHJvZCBVX2ksIFxcY29wcm9kIChVX2kgXFxzbSBcXHtYX2lcXH0pIH0iXSxbMiw2LCJIX24oU15uKSJdLFswLDYsIkhfbihTXm4pIl0sWzAsMCwiXFxiaWdvcGx1cyBIX24oVV9pLFVfaSBcXHNtIFxce1hfaVxcfSkiXSxbMCwxLCJmX3tuKn0iXSxbMiwxLCJpIiwyXSxbMiwxLCJcXHZzaW0gXFw6IFxcdGV4dHtFeGNpc2lvbn0iXSxbMywyLCJmX3tuKn0iXSxbMywwLCJcXHZzaW0iXSxbNCwxLCJwXyoiXSxbNCwxLCJcXHZzaW0iLDJdLFs1LDQsImZfe24qfSJdLFs1LDAsInBfKiJdLFs2LDMsIlxcdnNpbSJdLFs2LDJdXQ==
@@ -2295,29 +2295,29 @@ hence $p_*$ is an isomorphism. Now we have the commutative diagram
 \end{tikzcd}\]
 
 Hence $H_n(U_j,U_j \sm \{X_j\})$ is generated by
-\begin{align*}
+\begin{eq}
 \tilde p_{n*} \paren{\tilde i_{jn*}}^{-1}(\alpha)= \alpha_i,
-\end{align*}
+\end{eq}
 and $H_n(V,V \sm \{y\})$ is generated by 
-\begin{align*}
+\begin{eq}
 \tilde p_{n*} \paren{i_{n*}}^{-1}(\alpha) = \tilde \alpha,
-\end{align*}
+\end{eq}
 thus
-\begin{align*}
+\begin{eq}
 \paren{f |_{U_i} }_{n*}(\alpha_i) = m_i \tilde \alpha.
-\end{align*}
+\end{eq}
 \begin{defn}
 This $m_i$ above is called the \term[]{local degree} of $f$ at $X_i$, denoted \term[]{$\deg_{X_i}(f)$}. In other words,
-\begin{align*}
+\begin{eq}
 \deg_{X_i}(f)= \frac{f_{n*}(\alpha _i)}{\tilde \alpha_i}
-\end{align*}
+\end{eq}
 \end{defn}
 
 \begin{thm}
 For $f:S^n \to S^n$ as in the above discussion,
-\begin{align*}
+\begin{eq}
 \deg f = \sum_{i=1}^m \deg _{X_i}f.
-\end{align*}
+\end{eq}
 \end{thm}
 
 \begin{rmk}
@@ -2348,9 +2348,9 @@ Let $\sigma_j(x):= \exp\paren{\frac{2\pi i (j+x)}{k}}:[0,1] \to S^1$. Show that 
 
 We see that the local maps are orientation-preserving, so
 
-\begin{align*}
+\begin{eq}
 \deg (e^{i\theta} \mapsto e^{i \theta k}) = \sum_{j=0}^{k-1} \deg_{x_i} f_i = k
-\end{align*}
+\end{eq}
 
 \begin{thm}
 Let $X$ be a CW-complex with skeleton $X^k$. Then

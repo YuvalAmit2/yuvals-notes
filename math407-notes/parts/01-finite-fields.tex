@@ -495,24 +495,24 @@ Now, it helps to compute the Legendre symbol in special cases. In particular, we
         \item The map $\F_\ell \to \F_\ell$ given by $t \mapsto t + 1$ is a bijection, and $\F_\ell^\times$ is mapped to $\F_\ell \setminus \{1\}$.
     \end{itemize}
     Now, we want to show $y^2 = (-1)^{\veps(\ell)}\ell$. By definition,
-    \begin{align*}
+    \begin{eq}
         y^2 = y \cdot y &= \paren{\sum_{x \in \F_\ell} \leg{x}{\ell} \omega^x}\paren{\sum_{z \in \F_\ell} \leg{z}{\ell} \omega^z} \\
         &= \sum_{x,z \in \F_\ell} \leg{x}{\ell}\leg{z}{\ell} \omega^{x+z} = \sum \leg{xz}{\ell} \omega^{x+z}.
-    \end{align*}
+    \end{eq}
     For $u \in \F_\ell$, we want the coefficient of $\omega^u$, so $x + z = u$, i.e. $z = u - x$. We now have
     $$y^2 = \sum_{u \in \F_\ell} B_u \omega^u, \qquad \text{where } B_u = \sum_{t \in \F_\ell} \leg{t(u-t)}{\ell}.$$
     Now,
-    \begin{align*}
+    \begin{eq}
         B_u &= \sum_{t \in \F_\ell} \leg{t(u-t)}{\ell} = \sum_{t \in \F_\ell^\times} \leg{t(u-t)}{\ell} = \sum_{t \in \F_\ell^\times} \leg{-t^2(1-ut^{-1})}{\ell} \\
         &= \sum \leg{-1}{\ell}\leg{t^2}{\ell}\leg{1-ut^{-1}}{\ell} = \sum (-1)^{\veps(\ell)} \leg{1-ut^{-1}}{\ell} = (-1)^{\veps(\ell)} \sum_{t \in \F_\ell^\times} \leg{1-ut^{-1}}{\ell}.
-    \end{align*}
+    \end{eq}
     So, let $B_u = (-1)^{\veps(\ell)} C_u$, where $C_u = \sum_{t \in \F_\ell^\times} \leg{1-ut^{-1}}{\ell}$. For $u = 0$,
     $$C_0 = \sum_{t \in \F_\ell^\times} \leg{1}{\ell} = \ell - 1.$$
     Now, if $u \neq 0$, then $t \mapsto t^{-1} \mapsto -ut^{-1} \mapsto 1 - ut^{-1}$ is a bijection $\F_\ell^\times \to \F_\ell \setminus \{1\}$. So,
     $$C_u = \sum_{t \in \F_\ell^\times} \leg{1-ut^{-1}}{\ell} = \sum_{s \in \F_\ell \setminus \{1\}} \leg{s}{\ell} = -1 + \sum_{s \in \F_\ell} \leg{s}{\ell} = -1.$$
     Hence, using \Cref{lem:qr0},
-    \begin{align*}
+    \begin{eq}
         y^2 = \sum_{u \in \F_\ell} B_u \omega^u = (-1)^{\veps(\ell)} \sum C_u \omega^u &= (-1)^{\veps(\ell)} \paren{\ell - 1 + \paren{\sum_{u \in \F_\ell^\times} \omega^u}(-1)} \\
         &= (-1)^{\veps(\ell)}(\ell - 1 + 1) = (-1)^{\veps(\ell)}\ell.
-    \end{align*}
+    \end{eq}
 \end{proof}

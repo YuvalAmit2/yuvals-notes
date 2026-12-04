@@ -435,11 +435,11 @@ Hence, $M$ is torsion free $\iff$ $M \overset{\alpha}{\hookrightarrow} M_K$ as $
     Now, recall from last year that
     $$R/I \otimes _R R/J \cong R/(I+J)$$
     by the map $(r_1+I) \otimes (r_2 + I) \mapsto r_1r_2 + (I+J)$. So,
-    \begin{align*}
+    \begin{eq}
     \Wedge^m M_{\tors} &= \Wedge^m \paren{ \bigoplus_{j=1}^k R/\angles {d_j}}=\bigoplus_{j_1<\cdots < j_m}R/\angles{d_{j_1}}\otimes \cdots \otimes R/\angles {d_{j_m}}
     \\ &= \bigoplus _{j_1< \cdots < j_m}R/[\angles {d_{j_1}}+ \cdots + \angles {d_{j_m}}] = \bigoplus_{j_1<\cdots < j_m}R/\angles {d_{j_1}}
     \\ & \implies \Ann ( \Wedge^m M_{\tors} ) = \angles {d_{k+1-m}}
-    \end{align*}
+    \end{eq}
 \end{proof}
 
 \begin{thm}[Structure Theorem (Invariant Factor Form)]
@@ -517,9 +517,9 @@ Conversely, if $M$ is any $F[x]$-module, then $M$ is an $F$-module, i.e. an $F$-
 \end{defn}
 
 \begin{proof}
-    \begin{align*}
+    \begin{eq}
         p_{C(f)}(x) &= \det (xI_n - C(f)) = \det \matr{x + a_{n-1} & -1 \\ a_{n-2} & x-1 \\ \vdots & & \ddots \\ &&& -1 \\ a_0 & & & x} = \cdots \\ &= a_0 + x(a_1 + x(a_2 + \cdots + (a_{n-1}+x)\cdots ).
-    \end{align*}
+    \end{eq}
 \end{proof}
 
 \begin{rmk}
@@ -543,9 +543,9 @@ $$d(x) = x^r  + a_{r-1}x^{r-1}+\cdots  +a_1x + a_0,$$
 and $a_i \in F$. Choose an ordered basis
 $$(e_1,\dots,e_r) := ( \bar x^{r-1},\bar x^{r-2},\dots,\bar x,\bar 1)$$
 of $F[x] / \angles d$. Let $\varphi : F[x] /\angles d \to W$ be the respective isomorphism. Then, the operator $X$ on $F[x]/ \angles d$ has the form:
-\begin{align*}
+\begin{eq}
     &xe_1 = \bar x ^r = -a_{r-1}e_1 - \cdots - a_0e_r \\ &xe_2 = e_1 \\ &\vdots \\ &x e_r = e_{r-1}.
-\end{align*}
+\end{eq}
 If $w_i = \varphi (e_i) \in W$ for $1 \leq i \leq r$, then $W$ has an ordered basis $\mathcal B := (w_1,\dots,w_r)$ with $T(w_1) = -a_{r-1}w_1 - \cdots - a_0w_r$, and $T(w_i) = w_{i-1}$ for $i \geq 2$. Hence we have
 $$(T)_{\mc B} = \matr{-a_{r-1} & 1 \\ -a_{r-2} & 0 & 1 \\ \vdots & & 0 & \ddots \\ &&&\ddots&1 \\ -a_0 &&&& 0}=C(d).$$
 
@@ -588,10 +588,10 @@ Assume that $F$ is algebraically closed, e.g. $F=\C$. Then, the elementary divis
 
 Suppose now that $W \cong F[x]/(x-\lambda)^r$ is a $T$-invariant subspace. Then, we choose a basis $(e_1,\dots,e_r)$ for this space with
 $$e_1:=(\bar x - \lambda)^{r-1},\dots, e_{r-1}:=(\bar x - \lambda), e_r := 1.$$
-Then, \begin{align*}
+Then, \begin{eq}
    & \bar x e_1 = \lambda e_1 + (\bar x - \lambda ) ^r = \lambda e_1 \\
    & \bar x e_2 = e_1 + \lambda e_2 \\ &\bar x e_3 = e_2 + \lambda e_3 \\ & \vdots \\ & \bar x e_r = e_{r-1}+ \lambda e_r.
-\end{align*}
+\end{eq}
 So, the action of $T$ on $W$ is given by the matrix
 $$J_r(\lambda) := \matr{\lambda & 1 \\ & \lambda & 1 & 0 \\ && \ddots  & \ddots \\ &0&& \ddots & 1 \\ &&&& \lambda}$$
 
@@ -635,10 +635,10 @@ In general, one can show that the dimensions of the null spaces of the matrices 
 
 \begin{proof}
     Submodules of $M$ are given by ideals of $R/\angles a$, so they're of the form $J/I$, where $I \subset J \subset R$. Therefore, they're of the form $\angles{b'}/\angles {a}$, where $\angles a \subset\angles{b'}$, i.e. $b' \mid a$. If we then write $a = bb'$, then the map
-    \begin{align*}
+    \begin{eq}
         Rb'/Ra &\to R/Rb=R/\angles b
         \\ rb' + Rbb' &\mapsto r+Rb
-    \end{align*}
+    \end{eq}
     is an $R$-module isomorphism, so $\Ann (N) = \angles b$, and the converse also follows.
 \end{proof}
 
@@ -658,10 +658,10 @@ Moreover, if $A \in M_n(\C)$, the \textbf{adjoint matrix} is $A^* = \bar A^t$.
 
 \begin{proof}
     Since $T(b_j) = \sum_{i=1}^na_{ij}b_i$, and $\mc B$ is orthonormal, we have
-    \begin{align*}
+    \begin{eq}
         a_{ij}=\angles{T(b_j),b_i}=\angles{b_j,T^*(b_i)}=\overline{\angles{T^*b_i,b_j}}
         \\ \implies \angles{T^*(b_j),b_i}=\overline{a_{ji}}.
-    \end{align*}
+    \end{eq}
 \end{proof}
 
 \begin{rmk}
@@ -706,18 +706,18 @@ If $V$ is a real inner product space, we have $c_i \in \R$, hence $T = T^*$. If 
         \item Since $(\lambda T^n)^* = \bar \lambda (T^*)^n$, this claim follows directly from the definition of normality.
         \item
         $$||Tv||^2 = \angles{Tv,Tv}=\angles{v,T^*Tv}= \angles{v,TT^*v}=\angles{T^*v,T^*v}=||T^*v||^2$$
-        \item  \begin{align*}
+        \item  \begin{eq}
             u \in (\Img T)^\perp \iff \angles{u, Tv}=0 \:\: \forall v\in V \iff \angles{T^*u,v}=0 \\ \iff T^*u=0 \overset{(ii)}{\iff} Tu=0 \iff u \in \ker T
-        \end{align*}
+        \end{eq}
         \item
         $$T^2v = 0 \implies Tv \in \Img T \cap \ker T \overset{(iii)}{=}\{0\}$$
         \item By (i), $T-\lambda I$ is normal for all $\lambda \in \C$. Then, by (ii),
         $$||(T-\lambda I)(v)|| = 0 \iff ||(T^*-\bar \lambda I)(v)||=0,$$
         hence $v$ is an eigenvector for $T$ with eigenvalue $\lambda \in \C \iff v$ is an eigenvector for $T^*$ with eigenvalue $\bar \lambda \in \C$.
         \item Suppose $Tv = \lambda v$ and $Tv' = \mu v'$, where $v,v' \neq 0$, and $\lambda \neq \mu$. Then, we compute
-        \begin{align*}
+        \begin{eq}
             \angles{v,v'}=\angles{\frac{1}{\lambda - \mu}(T-\mu I)(v),v'}=\frac{1}{\lambda - \mu}\angles{v,(T-\mu I)^*(v')}=\frac{1}{\lambda - \mu}\angles{v,0}=0
-        \end{align*}
+        \end{eq}
         because $v'$ is an eigenvector for $T^*$ with eigenvalue $\bar \mu$, by (v).
     \end{enumerate}
 \end{proof}
@@ -785,10 +785,10 @@ If $V$ is a real inner product space, we have $c_i \in \R$, hence $T = T^*$. If 
 \end{defn}
 
 Suppose we change the basis $E$ to another basis $E' = (e_1',\dots,e_n')$, and let $P:= (\id )_{E ,E'}$ be the change of basis matrix, so that if $P = \{p_{ij}\}$, then $e_i' = \sum_{j=1}^n p_{ij}e_j$ for all $i \in \{1,\dots,n\}$. Then,
-\begin{align*}
+\begin{eq}
     B(e_i',e_j') = B\paren{\sum_kp_{ik}e_k,\sum_l
 p_{jl}e_l}= \sum_{k,l} p_{ik}B(e_k,e_l) p_{jl}.
-\end{align*}
+\end{eq}
 Hence, if $A = \{B(e_i,e_j)\}$ and $A'=\{B(e_i',e_j')\}$, then,
 $$A'=PAP^t.$$
 We therefore see that $\det (A')= (\det P)^2 \cdot \det (A)$, so the discriminant $\det A$ of $B$ is changed to $(\det P)^2 \cdot \det A$ upon changing the basis. That is, the discriminant \underline{does} depend on choice of basis.
@@ -808,9 +808,9 @@ We therefore see that $\det (A')= (\det P)^2 \cdot \det (A)$, so the discriminan
 
 \begin{proof}
     Let $e_1,\dots,e_n$ be any basis of $V$, and $A=\{B(e_i,e_j)\}$. Then, clearly
-    \begin{align*}
+    \begin{eq}
         x \in V^L \iff B(x,e_i) =0 \:\:\forall i=1,2\dots,n \\ x \in V^R \iff B(e_i,x)=0 \: \: \forall i = 1,2,\dots,n.
-    \end{align*}
+    \end{eq}
     So, if we write $x = \sum x_je_j$, then $V^L=0$ (resp. $V^R=0$) is equivalent to saying that the linear system $A^tx = 0$ (resp. $Ax=0$) has only the zero solution. These are equivalent to the condition $\det A \neq 0$.
 \end{proof}
 
@@ -856,9 +856,9 @@ Suppose $B:V \times V \to F$ is a symmetric bilinear form, and $\Char{F} \neq 2.
 By choosing a basis $E$ of $V$, we can represent $B$ by a symmetric matrix $A$ so that $B(x,y) = x^tAy$, and $Q(x) = x^tAx$.
 
 \begin{ex}
-    \begin{align*}
+    \begin{eq}
         Q(x,y,z) = x^2 + 2y^2 - z^2 + 10xy + 6xz - 4yz = \matr{x & y & z} \matr{1 & 5 & 3 \\ 5 & 2 & -2 \\ 3 & -2 & -1}\matr{x \\ y \\ z}
-    \end{align*}
+    \end{eq}
 \end{ex}
 
 \begin{defn}
@@ -873,9 +873,9 @@ By choosing a basis $E$ of $V$, we can represent $B$ by a symmetric matrix $A$ s
 To determine which property $Q$ satisfies, we can use the spectral theorem.
 
 Write $A= PDP^t$, where $P$ is orthogonal and $D=\matr{\lambda _ 1 \\ & \ddots \\ && \lambda _n}$ is diagonal. Then, we introduce new coordinates $y:=(x)_P=P^{-1}x \iff x=Py$. So,
-\begin{align*}
+\begin{eq}
     Q = x^tAx = (Py)^t A (Py) = y^t Dy
-\end{align*}
+\end{eq}
 
 \begin{ex}
     Let $A = \matr{1 & 2 \\ 2 & 1}$, so $Q_A(x_1,x_2) = x_1^2 + x_2^2 + 4x_1x_2$. We have $A=PDP^t$ with
@@ -883,10 +883,10 @@ Write $A= PDP^t$, where $P$ is orthogonal and $D=\matr{\lambda _ 1 \\ & \ddots \
     Then,
     $$y = \matr{y_1 \\ y_2}= P^t \matr{x_1 \\ x_2} = \frac{\sqrt 2}{2}\matr{x_1 + x_2 \\ x_1-x_2},$$
     so
-    \begin{align*}
+    \begin{eq}
         Q(y) &= \matr{y_1 & y_2}\matr{3 & 0 \\ 0 & -1}\matr{y_1 \\ y_2}=3 \paren{\frac{\sqrt 2}{2}(x_1+x_2)}^2 - \paren{\frac{\sqrt 2}{2}(x_1-x_2)^2}
         \\ &= \frac{1}2{(3(x_1+x_2)^2 -(x_1-x_2)^2)}.
-    \end{align*}
+    \end{eq}
     Hence, $Q$ is indefinite.
 \end{ex}
 
@@ -946,9 +946,9 @@ If $A = \{ a_{ij}\}_{1 \leq i < j \leq n}$ is skew-symmetric, then $\det A$ is a
 
 \begin{ex}
     If $n$ is odd, then $\det A=0$. We can also see this as
-    \begin{align*}
+    \begin{eq}
         \det A = \det (A^t) = \det (-A) = (-1)^n\det A
-    \end{align*}
+    \end{eq}
 \end{ex}
 
 \begin{ex}
@@ -963,12 +963,12 @@ The quotient field of $R$ is $\Q (a_{ij},i<j)$. The corollary implies $\det A = 
 \end{defn}
 
 In general,
-\begin{align*}
+\begin{eq}
     \Pf (A) = \sum \sgn (\sigma)a_{\sigma ( 1) \sigma (2)}\cdots a_{\sigma (2n-1)\sigma (2n)}
-\end{align*}
+\end{eq}
 summed over all $\sigma \in S_{2n}$ such that $\sigma (2r-1)<\sigma (2r)$ for all $r$, and $\sigma(1) < \sigma (3) < \cdots  < \sigma ( 2n-1)$. There are $(2n-1)!! = (2n-1)(2n-3)\cdots 3\cdot 1$ terms in this sum.
 
 There also exists a Laplace type expansion
-\begin{align*}
+\begin{eq}
     \Pf A = a_{12}\Pf A_{12}-a_{13}\Pf A_{13}+\cdots + (-1)^n a_{1n}\Pf A_{1n}
-\end{align*}
+\end{eq}

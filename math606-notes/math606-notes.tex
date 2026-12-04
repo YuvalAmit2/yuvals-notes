@@ -504,7 +504,7 @@ This means we cannot just choose any set of zeros/poles, and assume an elliptic 
     $$\norm{\frac{1}{(z-\omega)^N}}_k \leq 2^N \frac{1}{|\omega|^N}, \quad \forall \omega \in \Omega'.$$
     Hence, if $N \geq 3$, then by the previous lemma,
     $$\sum_{\omega \in \Omega}\norm{\frac{1}{(z-\omega)^N}}_k \text{ converges,}$$
-    so $F_N(z)$ converges to a meromorphic function with a pole of order $N$ at each $\omega \in \Omega$, while $F_N|_{\C\setminus \Omega}$ is holomorphic. Since the series converges absolutely, it can be rearrared, so if $\omega_0 \in \Omega$,
+    so $F_N(z)$ converges to a meromorphic function with a pole of order $N$ at each $\omega \in \Omega$, while $F_N|_{\C\setminus \Omega}$ is holomorphic. Since the series converges absolutely, it can be rearranged, so if $\omega_0 \in \Omega$,
     $$F_n(z+\omega_0) = \sum_{\omega \in \Omega}\frac{1}{(z+\omega_0-\omega)^N}=\sum_{\omega' \in \Omega}\frac{1}{(z-\omega')^N}=F_N(z)$$
     and we're done.
 \end{proof}
@@ -617,11 +617,11 @@ We've shown that $\mc M(\Omega) = \C(\wp, \wp')$. This is not to say that $\wp$ 
     for $z \in D$. Expanding, we get
     $$\wp(z) = -\zeta'(z) = \frac{1}{z^2} + 3G_4z^2 + 5G_6z^4 + \cdots,$$
     hence
-    \begin{align*}
+    \begin{eq}
         \wp'(z) &= -\frac{2}{z^3}+6G_4z + 20 G_6z^3 + \cdots 
         \\ \wp'(z)^2 &= \frac{4}{z^6}-\frac{24 G_4}{z^2}-80G_6 + z^2 \varphi_1(z)
         \\ 4\wp(z)^3 &= \frac{4}{z^6}+\frac{36 G_4}{z^2}+60G_6 + z^2 \varphi_2(z) \\ 60 G_4\wp(z) &= \frac{60G_4}{z^2} + z^2 \varphi_3(z)
-    \end{align*}
+    \end{eq}
     for $\varphi_1,\varphi_2,\varphi_3 \in \mc O(0)$. We deduce that
     \begin{align} \label{eq:weirdiffeq}
         \wp'(z)^2 - 4\wp(z)^3 + 60 G_4 \wp(z) + 140G_6 = z^2 \varphi(z),
@@ -629,13 +629,13 @@ We've shown that $\mc M(\Omega) = \C(\wp, \wp')$. This is not to say that $\wp$ 
     where $\varphi(z) = \varphi_1(z) - \varphi_2(z) + \varphi_3(z)$ converges in $D$. Since $\wp',\wp \in \mc M (\Omega),$ the LHS in \eqref{eq:weirdiffeq} is elliptic, and equals $z^2 \varphi(z)$ on $D$. Hence, the LHS has no poles, so is constant. This constant is zero since $z^2 \varphi(z)|_{z=0}=0$.
     \begin{thm}
         The Weierstrass $\wp$ function satisfies the differential equation
-        \begin{align*}
+        \begin{eq}
             \wp'(z)^2 = 4\wp(z)^3 -60G_4\wp(z) - 140G_6.
-        \end{align*}
+        \end{eq}
         Then, writing $g_2:=60G_4=60\sum_{\omega \neq 0}\frac{1}{\omega^4}$, and $g_3:= 140G_6=140\sum_{\omega \neq 0}\frac{1}{\omega^6}$, we have
-        \begin{align*}
+        \begin{eq}
             \wp'(z)^2 = 4\wp(z)^3 - g_2\wp(z) - g_3.
-        \end{align*}
+        \end{eq}
         Thus, the points $(\wp(z),\wp'(z))$ lie in the algebraic curve with equation
         $$y^2 = 4x^3 - g_2x -g_3,$$
         called an \term{elliptic curve}. The RHS is a cubic with discriminant $\Delta = 16(g_2^3-27g_3^2)$.
@@ -715,10 +715,10 @@ We extend our definition of convergence to mean $\prod_{n=1}^\infty b_n$ converg
     Let $K \subset \C$ be any compact set, and for $\omega \neq 0$ 
     $$g_\omega(z) :=\paren{1 - \frac zw}\exp\paren{\frac{z}{\omega} + \frac{z^2}{2\omega^2} }.$$
     Then, as $|\omega| \to \infty$, we have $g_\omega(z) \to 1$ converges uniformly on $K$. Now, for $|\omega|$ large --- say $|\omega| > 2|z|$ for $z \in K$ --- we have
-    \begin{align*}
+    \begin{eq}
         \abs{\Log g_\omega(z)} &= \abs{\Log\paren{1-\frac{z}{\omega}}+\frac{z}{\omega}+\frac{z^2}{2\omega^2}}=\abs{\frac{1}{3}\frac{z^3}{\omega^3} +\frac{1}{4}\frac{z^4}{\omega^4}+\cdots}
         \\ & \leq \frac{1}{3}\abs{\frac{z}{\omega}}^3 \paren{1+ 1/2 + 1/4 + \cdots} \leq \abs{\frac{z}{\omega}}^3
-    \end{align*}
+    \end{eq}
     for all $z \in K$. Then, since $\sum_{\omega \neq 0}\frac{1}{|\omega|^3}<\infty$, we see that 
     $$z\prod_{\omega \neq 0}g_\omega(z)$$
     converges uniformly on compact subsets of $\C$ to $\sigma(z)$.
@@ -743,9 +743,9 @@ We extend our definition of convergence to mean $\prod_{n=1}^\infty b_n$ converg
         \int_{\partial P}\zeta(z) \d z = 2\pi i.
     \end{align}
     Break $\partial P$ into the four sides $\gamma_1,\dots,\gamma_4$. Then, observe
-    \begin{align*}
+    \begin{eq}
         \int_{\gamma_3}\zeta(z)\d z = -\int_{\gamma_1} \zeta(z+\omega_w)\d z = -\int_{\gamma_1}\braks{\zeta(z) + \eta_2}\d z,
-    \end{align*}
+    \end{eq}
     hence
     $$\int_{\gamma_1}\zeta + \int_{\gamma_3}\zeta = -\int_{\gamma_1}\eta_2\d z = -\eta_2\omega_1.$$
     Similarly,
@@ -764,25 +764,25 @@ where $c$ depends only on $\omega$. Hence,
     \frac{\sigma(z+\omega)}{\sigma(z)}=e^{\eta(\omega)z + c.}
 \end{align}
 Now evaluating $c$: assume that $\omega/2 \not \in \Omega$, so $\sigma(\omega/2) \neq 0$. Put $z:= -\omega/2$ in \eqref{eq:sigma_frac}, and we use the fact that $\sigma$ is odd to obtain
-\begin{align*}
+\begin{eq}
     \sigma(\omega/2) = -\sigma(\omega/2)e^{-\frac{1}{2}\eta\omega + c}\implies e^c = -e^{\frac{1}{2}\eta\omega},
-\end{align*}
+\end{eq}
 where $\eta:= \eta(\omega)$. Hence, if $\omega/2 \not \in \Omega$, we have
 $$\frac{\sigma(z+\omega)}{\sigma(z)}=-e^{\eta (z+\omega/2)}.$$
 On the other hand, for any $\omega \in \Omega$, let
 $$\veps (\omega):= \frac{\sigma(z+\omega)}{\sigma(z)}e^{-\eta(z+\omega/2)}$$
 so that $\veps(\omega)=-1$ if $\omega/2 \not \in \Omega$. Then,
-\begin{align*}
+\begin{eq}
     \frac{\sigma(z+2\omega)}{\sigma(z)}=\frac{\sigma(z+2\omega)}{\sigma (z+\omega)}\frac{\sigma(z+\omega)}{\sigma(z)} \implies \veps(2\omega) = \veps(\omega)^2
-\end{align*}
+\end{eq}
 for all $\omega \in \Omega$. Therefore, if $\omega/2 \in \Omega$, then
 $$\veps(\omega) = \veps(\omega/2)^2 =\veps(\omega/4)^4 = \cdots = (-1)^{2n}=1.$$
 
 \begin{thm}
     We have
-    \begin{align*}
+    \begin{eq}
         \frac{\sigma(z+\omega)}{\sigma(z)}=\veps(\omega) \exp\paren{\eta (\omega)\cdot (z+\frac{\omega}{2})},
-    \end{align*}
+    \end{eq}
     where
     $$\veps(\omega) := \case{1 & \omega/2 \in \Omega \\ -1 & \omega/2 \not \in \Omega.}$$
     Moreover, if $\omega = m\omega_1 + n\omega_2$, then
@@ -808,16 +808,16 @@ We return to the problem of finding $f \in \mc M(\Omega)$ with $[a_1],\dots,[a_r
     Let $n = \sum_{j=1}^rk_j=\sum_{i=1}^s\ell_i$. Write $u_1,\dots,u_n$ for the classes $[a_1],\dots,[a_r]$, with $a_i$ taken $k_i$ times, and similarly write $v_1,\dots,v_n$ for $[b_1],\dots,[b_s]$. Then, condition (iii) says
     $$\sum_{j=1}^n(u_j-v_j) = \omega \in \Omega,$$
     so we may replace $u_1$ by $u_1+\omega$, so that
-    \begin{align*}
+    \begin{eq}
         \sum_{j=1}^nu_j=\sum_{j=1}^nv_j.
-    \end{align*}
+    \end{eq}
     Let
     $$f(z) := \frac{\sigma(z-u_1)\cdots \sigma(z-u_n)}{\sigma(z-v_1)\cdots \sigma(z-v_n)},$$
     where $\sigma$ is the $\sigma$-function associated to the lattice $\Omega$. Note that $f$ is meromorphic on $\C$. Now, since $\omega_1/2 \not \in \Omega$, we know
-    \begin{align*}
+    \begin{eq}
        \sigma(z-u_j+\omega_1) &= -\sigma(z-u_j)\exp\paren{ \eta_1\cdot (z-u_j+\omega_1/2 )}
        \\ \sigma(z-v_j+\omega_1) &= -\sigma(z-v_j)\exp\paren{ \eta_1\cdot (z-v_j+\omega_1/2 )}
-    \end{align*}
+    \end{eq}
     for all $j=1,\dots,n$, and similarly for $\omega_2$. Therefore, for $i=1,2$,
     $$f(z+\omega_i) = f(z)\exp \paren{\eta_i \sum_{j=1}^n(v_j-u_j)}=f(z),$$
     and so $f(z) \in \mc M(\Omega).$
@@ -870,9 +870,9 @@ where $\alpha! = \alpha_1!\cdots \alpha_n!$, and $D^\alpha =\frac{\partial^{|\al
     is contained in $\Omega$. For $w_1 \in D(a_1,r)$ and $z_2,\dots,z_n$ fixed, Cauchy's formula gives
     $$f(w_1,z_2,\dots,z_n) = \frac{1}{2\pi i}\int_{C_1}\frac{f(z_1,\dots,z_n)}{z_1-w_1}\d z_1,$$
     where $C_1$ is the circle $t \mapsto a_1 +re^{2\pi i t}$, $t \in [0,1]$. Let $C_j$ be the circle $t \mapsto a_j +re^{2\pi it}$, and iterate Cauchy's formula to get
-    \begin{align*}
+    \begin{eq}
         f(w_1,\dots,w_n) = \frac{1}{(2\pi i )^n}\int_{C_1}\cdots \int_{C_n}\frac{f(z_1,\dots,z_n)}{\prod_{j=1}^n(z_j-w_j)}\d z_n \cdots dz_1
-    \end{align*}
+    \end{eq}
     for $|w_j-a_j|<r$, $1 \leq j \leq n$. Since $f$ is continuous, $f$ is bounded on $\bar P(a,r)$. We may expand for each $j$, and see that
     $$-\frac{1}{z_j-w_j}=\frac{1}{(z_j-a_j)-(w_j-a_j)}=\sum_{m=0}^\infty \frac{(w_j-a_j)^m}{(z_j-a_j)^{m+1}},$$
     which converges uniformly on compact subsets of $D(a_j,r)$. Hence, $f(w) = \sum_{\alpha}c_\alpha(w-a)^{\alpha}$ with
@@ -942,10 +942,10 @@ Intuitively, the equation $P(x,y)=0$ defines an algebraic function $y=y(x)$. We 
     Set $Q:=\partder{P}{y}$. By Euclidean division, there exists $k_0 \geq 1$ so that if $b_0(x)=a_0(x)^{k_0}$, we have
     $$b_0(x)P=h_0(x,y)Q+Q_1,$$
     where $\deg_yQ_1 < \deg _yQ = n-1$. Similarly, there exists polynomials $b_j(x)$ such that
-    \begin{align*}
+    \begin{eq}
         b_1(x)Q &= h_1(x,y)Q_1 + Q_2, \quad \deg_yQ_2 < \deg_yQ_1,\dots
         \\ b_r(x)Q_{r-1} &=h_r(x,y) Q_r + Q_{r+1} \quad \deg_y Q_{r+1}< \deg _yQ_r.
-    \end{align*}
+    \end{eq}
     We may assume $\deg_y Q_{r+1}=0$, otherwise we continue the division process.
     \begin{claim}
         $Q_r+1 \not \equiv 0$.
@@ -960,11 +960,11 @@ Intuitively, the equation $P(x,y)=0$ defines an algebraic function $y=y(x)$. We 
 
 \begin{defn}
     We write,
-    \begin{align*}
+    \begin{eq}
         S_0 &:=\{ x \in \C \mid a_0(x)=0\},
         \\ S_1 &:= \brax{x \in \C \mid \exists y \in \C, P(x,y)=\partder{P}{y}(x,y)=0},
         \\ S &:= S_0\cup S_1 \cup \{\infty\}.
-    \end{align*}
+    \end{eq}
     Then, $S \subset \P^1$ is called the set of \term[critical point]{critical points} of $x$. Note that $S$ is finite by \Cref{prop:simsolutions}.
 \end{defn}
 
@@ -1137,11 +1137,11 @@ Let $R$ be a closed rectangle in $\C$, and $f \in C^{\infty}(R)$ (that is, $f$ i
 
 \begin{proof}
     Suppose $R=[a,b]\times [c,d]$, and parametrize the four sides of $\partial R$ by $\gamma_1,\gamma_2,\gamma_3,\gamma_4$. Then,
-    \begin{align*}
+    \begin{eq}
         \iint_R \partder{f}{\bar z}\d z \land d \bar z &=-i \int_{c}^d\int_a^b\paren{\partder{f}{x}+i\partder{f}{y}}dxdy
         \\ &= -i\int_c^d \braks{f(b,y)-f(a,y)}dy
         \\ &=-\int_{\gamma_2}f\d z -\int_{\gamma_4}f\d z.
-    \end{align*}
+    \end{eq}
     The rest is an exercise.
 \end{proof}
 
@@ -1173,12 +1173,12 @@ Next, let $R'$ and $R$ be closed rectangles with $R' \subset \Int(R)$. Choose $f
     We claim $I = 2\pi i f(w)$.
 
     Indeed, fix $w$, and choose a closed rectangle $R$ such that $\supp(z \mapsto f(z+w)) \subset \Int (R)$ and $0 \in R$. Let $R_\veps$ be a small square centered at $0$ with side length $\veps$, and $R_\veps \subset R$. Using Lebesgue's dominated convergence theorem, we have
-    \begin{align*}
+    \begin{eq}
         \iint_\C \partder{f}{\bar z}(z+w) \frac{\d z \land d \bar z}{z}&=\iint_\C \partder{}{\bar z} \paren{\frac{f(z+w)}{z}}\d z \land d \bar z
         \\ &= \lim_{\veps \to 0}\iint_{R \setminus \Int (R_\veps)}\partder{}{\bar z}\paren{\frac{f(z+w)}{z}}\d z \land d\bar z
         \\ &= \lim_{\veps \to 0}\int_{\partial R_\veps}\frac{f(z+w)}{z}\d z
         \\ &= 2\pi if(w) + \lim_{\veps \to 0}\int_{\partial R_\veps}\frac{f(z+w)-f(w)}{z}\d z.
-    \end{align*}
+    \end{eq}
     Then, since $f \in C_0^\infty (\C)$, there exists $M>0$ such that $|f(z+w)-f(w)| \leq M|z|$ for $|z|$ small, hence
     $$\abs{\int_{\partial R_\veps}\frac{f(z+w)-f(w)}{z}\d z}\leq M\cdot 4\veps \to 0,$$
     proving the claim.
@@ -1268,11 +1268,11 @@ for all $n \geq 1$. Now, define $u$ on $K_n$ by
     u:=u_{n+1}+\sum_{\ell = n}^\infty (u_{\ell+1}-u_{\ell}-h_{\ell})-h_1-h_2-\cdots- h_{n-1},
 \end{align}
 and observe that the series converges uniformly on $K_n$. Moreover, $u$ is well defined on $\Omega$, since
-\begin{align*}
+\begin{eq}
     u&=u_k + \sum_{\ell \geq k}(u_{\ell+1}-u_{\ell}-h_\ell)-\sum_{j<k}h_j
     \\ &= u_k+(u_{k+1}-u_k-h_k)+\sum_{\ell \geq k+1}(u_{\ell+1}-u_{\ell}-h_{\ell})-\sum_{j < k}h_k
     \\ &= u_{k+1}+\sum_{\ell \geq k+1}(u_{\ell+1}-u_\ell -h_\ell) - \sum_{j < k+1}h_j,
-\end{align*}
+\end{eq}
 i.e. $u$ is independent of the choice of $n$ for $K_n$. Since the series converges uniformly on $K_n$, we have
 $$u-u_{n+1}\in \mc O(K_n)$$
 and therefore
@@ -1377,10 +1377,10 @@ A \termnt{section} of $|\mc F|$ over $U$ is a continuous map $s:U \to |\mc F|$ s
 Let $\mc F$ be a sheaf on the topological space $X$, and $\mc U:= \{U_i\}_{i \in I}$ be an open cover of $X$.
 \begin{defn}
     Define \term[cochain group]{cochain groups} to be 
-    \begin{align*}
+    \begin{eq}
         C^0(\mc U,\mc F) &:= \prod_{i \in I}\mc F(U_i) = \brax{ (f_i)_{i \in I} \setbar f_i \in \mc F(U_i), \: \forall i \in I} \\
         C^1 (\mc U,\mc F) &:= \prod_{(i,j)}\mc F(U_i \cap U_j)=\brax{ (f_{ij}) \setbar f_{ij} \in \mc F (U_i \cap U_j), \forall i,j \in I}
-    \end{align*}
+    \end{eq}
     Let $Z^1(\mc U,\mc F) \subset C^1(\mc U, \mc F)$ be the subgroup of \term[cocycle,cocycles,1-cocycle]{1-cocycles}, consisting of families $(f_{ij})$ for which
     \begin{align} \label{eq:cechcochain}
         f_{ij}+f_{jk}=f_{ik} \quad \text{on } U_i \cap U_j \cap U_k, \: \forall i,j,k \in I
@@ -1443,9 +1443,9 @@ Let $\mc F$ be a sheaf on the topological space $X$, and $\mc U:= \{U_i\}_{i \in
     f_j := \sum_{i \in I}\varphi_i f_{ij} \in \mc A(U_j).
     \]
     Then, for $j,k \in I$, we have on $U_j \cap U_k$ that
-    \begin{align*}
+    \begin{eq}
         f_k-f_j = \sum_{i} \varphi_i(f_{ik}-f_{ij}) = \sum_{i}\varphi_i (f_{ji} + f_{ik})=f_{jk}\sum_i \varphi_i = f_{jk}.
-    \end{align*}
+    \end{eq}
     Hence, $\delta (f_i) = (f_{ij})$.
 \end{proof}
 
@@ -1691,10 +1691,10 @@ where the RHS is singular cohomology.
 
 \begin{rmk}
     See the textbook for a definition of higher cohomology groups $H^k(X,\mc F)$ for any $k \geq 0$. One can show that the long exact sequence of cohomology groups extends further:
-\begin{align*}
+\begin{eq}
     0 \to \mc F(X) \to \mc G(X) \to \mc H(X) \to H^1(X, \mc F) \to H^1 (X,\mc G) \to H^1(X, \mc H)
     \\ \to H^2(X,\mc F) \to H^2(X,\mc G) \to H^2(X,\mc H) \to H^3(X,\mc F)\to \cdots.
-\end{align*}
+\end{eq}
 \end{rmk}
 
 \chapter{Bundles}
@@ -1895,9 +1895,9 @@ Suppose now that $s$ is a meromorphic section of a holomorphic vector bundle $E$
         \item If $s$ is a meromorphic section of a vector bundle $E \to X$, $s \not \equiv 0$, then $s$ is holomorphic if and only if $\div(s)$ is effective (so $s$ may have zeros, but no poles).
         \item If $D$ is a divisor on $X$, and $U \subset X$ is open, we obtain a sheaf structure \term{$\cO_D$} on $X$ by defining \[
         \mc O_D(U):=\brax{ f \text{ meromorphic on } U \setbar \div(f) \geq -D   }
-        \] Moreover, if $\Gamma(U,L(D))$ denotes the vector space of holomorphic sections of $L(D)$ over $U$, and $s_D$ is the standard section of $L(D)$ with $\div(s_D)=D$, then the map \begin{align*}
+        \] Moreover, if $\Gamma(U,L(D))$ denotes the vector space of holomorphic sections of $L(D)$ over $U$, and $s_D$ is the standard section of $L(D)$ with $\div(s_D)=D$, then the map \begin{eq}
             \mc O_D(U) &\to \Gamma(U,L(D)) \\ f &\mapsto fs_D
-        \end{align*}
+        \end{eq}
         is an isomorphism. Hence the sheaf of holomorphic sections of $L(D)$ can be canonically identified with $\mc O_D$.
         \item If $L \to X$ is any holomorphic line bundle, and $s_0,s_1$ are two meromorphic sections of $L$, $s_0 \not \equiv 0$, then there exists a meromorphic function $f$ on $X$ with $s_1 =f s_0$. Indeed, $s_1/s_0$ is well-defined independent of any local trivialization, since $f_i^1 = g_{ij}f_j^1$ and $f_i^0=g_{ij}f_{j}^0$ on $U_i \cap U_j$, so $f_i^1/f_j^1 = f_i^0/f_j^0$.
     \end{enumerate}
@@ -1958,9 +1958,9 @@ Linear operations on vector spaces/matrices can by bundle-ized, provided that th
 
 \begin{rmk}
 For divisors $D,D'$, we have
-\begin{align*}
+\begin{eq}
     L(D)\otimes L(D') &\simeq L(D+D'), \\ L(D)^* &\equiv L(-D).
-\end{align*}
+\end{eq}
 \end{rmk}
 
 \begin{lem}
@@ -1997,17 +1997,17 @@ If $L \to X$ is any line bundle, then $L \otimes L^*$ is a trivial line bundle o
 
 \begin{rmk}[Homework exercise]
     There is a natural isomorphism
-    \begin{align*}
+    \begin{eq}
         \Pic(X) &\arr[\sim] H^1(X, \cO^*) \\ [L] & \mapsto \{g_{ij}\}
-    \end{align*}
+    \end{eq}
     where $\{g_{ij}\}$ are the transition functions of $L$ with respect to a trivializing open cover of $X$.
 \end{rmk}
 
 \begin{rmk}
     There is a morphism 
-    \begin{align*}
+    \begin{eq}
         \varphi: Z^1(X) & \to \Pic(X) \\ D & \mapsto [L(D)].
-    \end{align*}
+    \end{eq}
     This passes to linear equivalence, so we get an induced map
     \[
     \tilde \varphi :A^1(X) \to \Pic(X).
@@ -2094,10 +2094,10 @@ is a finite dimensional $\C$-vector space.
     \norm{s}_U \leq C\norm{s}_V \leq \frac{C}{2^k}\norm{s}_U.
     \]
     Thus, if $2^k>C$, we deduce that $s=0$. Now, let $\cO_{a_i}$ denote the ring of germs of holomorphic functions at $a_i$, and let $\mf m_i^k$ be the principal ideal in $\cO_{a_i}$ generated by $z_i^k$. Then $\cO_{a_i}/\mf m_i^k$ is a $\C$-vector space of dimension $k$. If $2^k>C$, the map
-    \begin{align*}
+    \begin{eq}
         H^0(X,E) &\arr[\varphi]\bigoplus_{i=1}^N \C^n \otimes \paren{\cO_{a_i}/\mf m_i^k}
         \\ s &\mapsto \bigoplus _i \paren{f_i \mod z_i^k}
-    \end{align*}
+    \end{eq}
     is injective, since
     \[
     \ker \varphi = \brax{s \setbar \ord_{a_i}(s) \ge k, \forall \: i \in \{1,\dots,N\} }.
@@ -2130,15 +2130,15 @@ is a finite dimensional $\C$-vector space.
         \item if $U_i(t):= z_i^{-1}(D(0,t))$, then $\bigcup_{i=1}^NU_i(1/2)=X$.
     \end{enumerate}
     For each $t \in [1/2,2]$, let $\mc U(t)$ denote the open cover $\{U_i(t)\}_{1 \leq i \leq N}$ of $X$. For every $x \in W_j$ and $v \in E_x:=\pi^{-1}(x)$, define $\abs{\varphi_j(v)}:=\abs{w}$ where $\varphi_j(v)=(x,w)$ with $w \in \C^n$. We now define the bounded cocycles/coboundaries as follows:
-    \begin{align*}
+    \begin{eq}
             Z_b^1(t) &:=\brax{ \xi \in Z^1\paren{ \mc U(t), E } \setbar f_{ij}\in E_b \paren{ U_i(t) \cap U_j(t) }, \forall i,j}.
             \\ C_b^0(t) &:= \brax{ \eta \in C^0\paren{\mc U(t),E} \setbar \text{ if } \eta = (c_i), \text{ then } c_i \in E_b(U_i(t)), \forall i }
-    \end{align*}
+    \end{eq}
     Introduce norms $\norm{\cdot}_t$ on $Z_b^1(t)$ and $C_b^0(t)$ by 
-    \begin{align*}
+    \begin{eq}
         \norm{\xi}_t &:= \max_{i,j}\sup_{x \in U_i(t)\cap U_j(t)}\abs{ \varphi_i(f_{ij}(x)) }, \quad \text{ for } \xi=(f_{ij})\in Z_b^1(t),
         \\ \norm{\eta}_t &:= \max_{i} \sup_{x \in U_i(t)}\abs{\varphi_i(c_i(x))}, \quad \text{ for } \eta=(c_i)\in C_b^0(t).
-    \end{align*}
+    \end{eq}
     With these normals, $Z_b^1(t)$ and $C_b^0(t)$ are Banach spaces. Let $\frac{1}{2} \leq \rho \leq t < 1$.
     \begin{claim}[][label=claim:2nd-finite-claim-2]
         If $\eta \in C^0(\mc U(t),E)$ and $\delta_\eta \in Z^1_b(t)$, then $\eta \in C_b^0(t)$. Moreover, there exists a constant $C>0$, depending only on $\brax{W_i,z_i,\varphi_i}$ such that
@@ -2284,9 +2284,9 @@ Let $X$ be a compact Riemann surface, and suppose $\pi:L \to X$ is a holomorphic
 Choose $a \in X$, and $(U,z)$ a coordinate neighborhood of $a$ with $z(a)=0$, such that we have a holomorphic local trivialization $\varphi:\pi^{-1}(U) \to U \times \C$ of $L$. Let $k \geq 1$ and $s_k$ be the meromorphic section of $L$ over $U$ for which $\varphi(s_k(x))= (x,1/z(x)^k)$, $x \in U \setminus \{a\}$. 
 
 Consider the open cover $\cU := \{U, X\setminus \{a\}\}$, and set
-\begin{align*}
+\begin{eq}
     f_{12}^{(k)}:= s_k|_{U \setminus \{a\}}, \qquad f_{21}^{(k)}=-f_{12}^{(k)}, \qquad f_{ij}^{(k)}=f_{ji}^{(k)}=0.
-\end{align*}
+\end{eq}
 This defines a cocycle $f^{(k)} \in Z^1(\cU,L)$. Since $H^1(X,L)$ is finite dimensional and $H^1(\cU,L)\hookrightarrow H^1(X,L)$ is injective, then for $d:= \dim_\C H^1(X,L)$ there exists constants $c_1,\dots,c_{d+1}$ not all zero such that 
 \[
 c_1f^{(1)}+\cdots +c_{d+1}f^{(d+1)}\in B^1(\cU,L),
@@ -2452,10 +2452,10 @@ f = \sum_{n \geq -D(a)}c_nz^n,
 where $z$ is a local coordinate function near $a$ with $z(a)=0$. If $D_1,D_2$ are divisors with $D_1 \leq D_2$, then $-D_1 \geq -D_2$, and so clearly $\cO_{D_1}(U) \subset \cO_{D_2}(U)$, for all $U \subset X$ open. Hence, we get an injective map of sheaves $\cO_{D_1} \hookrightarrow \cO_{D_2}$. 
 
 In terms of line bundles $L(D_1)$ and $L(D_2)$, the map is given by 
-\begin{align*}
+\begin{eq}
     \Gamma(U, L(D_1)) &\to \Gamma(U, L(D_2))
     \\ f & \mapsto f \otimes s_{D_2-D_1},
-\end{align*}
+\end{eq}
 where $s_{D_2-D_1}$ is the standard section of $L(D_2 - D_1)$ with $\div s = D_2-D_1$. This is because $L(D_2) \simeq L(D_1) \otimes L(D_2 - D_1)$.
 
 In the following, \textbf{$X$ will always be a compact Riemann surface}.
@@ -2530,14 +2530,14 @@ If $D_1$ and $D_2$ are divisors, then
     0 \to \cO_{D_1}(X) \to \cO_{D_1 + P}(X) \to \C \to H_1(X, \cO_{D_1}) \to H^1(X, \cO_{D_2}) \to 0
     \]
     can be split into two short exact sequence as follows: set $V := \Img (\cO_{D_1 +P}(X) \to \C)$, and $W:= \C /V$. Then $$\dim V + \dim W = \dim \C = 1 = \deg D_2 - \deg D_1,$$ and the sequences
-    \begin{align*}
+    \begin{eq}
         &0 \to \cO_{D_1}(X) \to \cO_{D_1 +P}(X) \to V \to 0, \\ &0 \to W \to H^1(X,\cO_{D_1}) \to H^1(X,\cO_{D_2}) \to 0
-    \end{align*}
+    \end{eq}
     are exact. Since all the vector spaces are finite dimensional, we get 
-    \begin{align*}
+    \begin{eq}
         h^0(D_2) &= h^0(D_1)+ \dim V, \\
         h^1 ( D_1) &= h^1(D_2)+ \dim W.
-    \end{align*}
+    \end{eq}
     Adding yields $\chi (D_2)=\chi(D_1)+1=\chi(D_1)+\deg D_2 - \deg D_1.$ Iterating this calculation shows that this assertion holds whenever $D_1 \leq D_2$. Finally, if $D_1$ and $D_2$ are arbitrary, find a $D$ such that $D \leq D_1$ and $D \leq D_2$. Then,
     \[
     \chi(D_i)-\deg D_i = \chi(D)-\deg D, \quad i =1,2,
@@ -2640,10 +2640,10 @@ For $f \in \mc A(U)=\C^\infty (U)$, the \term{exterior derivative} $df$ has a un
 
 \begin{rmk}
 Let $\mc A^k(U)$ denote smooth $k$-forms on $U$. Just as $d$ extends to a map $\mc A^k(U) \to \mc A^{k+1}(U)$, so do $\partial$ and $\bar \partial$. For $\alpha \in \mc A^{1,0}(U)$, $\partial \alpha =0$ and $\bar \partial \alpha = d\alpha$. Similarly for $\beta \in \mc A^{0,1}(U)$, $\partial b = d \beta$ and $\bar \partial \beta =0$. In local coordinates, if $\alpha = f\d z$ and $\beta = g d \bar z$,
-\begin{align*}
+\begin{eq}
     \bar \partial \alpha &= \partder[]{f}{\bar z}d \bar z \land d z = -\partder[]{f}{\bar z}\d z \land d \bar z, \\
     \partial \beta &= \partder[]{g}{z}\d z \land d \bar z.
-\end{align*} 
+\end{eq} 
 \end{rmk}
 
 \section{\texorpdfstring{The Canonical Bundle $K_X$}{The Canonical Bundle KX}}
@@ -2681,10 +2681,10 @@ Let $E \arr[\pi]X$ be a holomorphic vector bundle on the Riemann surface $X$. Th
 \end{defn}
 \begin{rmk}
 If $E|_U$ is trivial, then the map
-\begin{align*}
+\begin{eq}
     \mc E(U) \otimes_{\mc O(U)} \mc A(U) &\to \mc A_E(U) \\
     s \otimes f & \maps fs
-\end{align*}
+\end{eq}
 is an isomorphism. Set \term[$\cA_E^{0,1}$]{$\cA_E^{0,1}(W)$} $:= \mc A_E(W)\otimes _{\mc A(W)}\mc A^{0,1}(W)$, for $W$ open in $X$. If $E|_W$ is trivial, then $\mc A_E^{0,1}(W) = \mc E(W) \otimes _{\mc O (W)} \mc A^{0,1}(W)$. It follows that there exists a unique $\mc O(W)$-linear map
 \[
 \bar \partial_{E,W}: \mc A_E(W) \to \mc A_E^{0,1}(W)
@@ -2698,9 +2698,9 @@ This map is well defined since $\bar \partial$ is $\mc O(W)$-linear.
 
 \begin{defn}
  The map \eqref{eq:big-tensor-stuff} extends to a map
-\begin{align*}
+\begin{eq}
     \bar \partial_E : \mc A_E \to \mc A_E^{0,1}.
-\end{align*}
+\end{eq}
 \end{defn}
 
 \begin{defn}
@@ -2891,10 +2891,10 @@ Let $(U,z)$ be a coordinate neighborhood on $X$ such that there exists a holomor
 h_u(v)=\paren{x,(u_1,\dots,u_n)}, \quad h_u^*(v^*)\paren{x,(u_1',\dots,u_n')},
 \]
 we have $v^*(v)= \sum _{i=1}^nu_iu_i'$. If $s \in H^0(X,E^* \otimes K_X)$ and $\varphi \in \cA_E^{0,1}(X)$ with $\supp(\varphi) \subset U$, write
-\begin{align*}
+\begin{eq}
     s|_U = \lambda \otimes \d z, &\qquad h_u^*(\lambda(x))  = \paren{x,\lambda_1(x),\dots,\lambda_n(x)}, \\
     \varphi|_U = \alpha \otimes d \bar z, &\qquad h_u(\alpha (x)) = \paren{x, \alpha_1(x),\dots,\alpha_n(x)}.
-\end{align*}
+\end{eq}
 Then
 \[
 \angles{s, \varphi}=\int_U \paren{\sum_{k=1}^n \lambda _k(z)\alpha_k(z)}\d z \land d \bar z.
@@ -2939,10 +2939,10 @@ is continuous, and vanishes on $\bar \partial \cA_E(X)$. By Weyl's Lemma, there 
 T([ \varphi]) =F_T(\vphi) =\angles {s,\vphi} =: \angles{s,[\vphi]}_E,
 \]
 for all $\vphi \in \cA_E^{0,1}(X)$. Hence the induced map
-\begin{align*}
+\begin{eq}
     H^0(X,E^*\otimes K_X) &\arr[\Delta_E] H^1(X,E)^* \\
     s & \mapsto (\xi \maps \angles{s,\xi}_E)
-\end{align*}
+\end{eq}
 is surjective. To prove $\Delta_E$ is injective, we need to show that if $s \in H^0(X,E^*\otimes K_X)$ satisfies $\angles{s, \vphi}=0$ for all $\vphi \in \cA_{E}^{0,1}(X)$, then $s=0$. This is easy: just consider a bump function $\varphi$ with $\supp (\varphi) \subset U$ for a small neighborhood $U$ of a point where $s(a)\neq 0$. This leads to a contradiction, so $s$ must be $0$.
 \end{proof}
 
@@ -3027,15 +3027,15 @@ for $z \in U$.
 
 \begin{proof}
 Fix $z \in U$, and let $\Delta_\delta$ be a small disk of radius $\delta >0$ around $z$. Then
-\begin{align*}
+\begin{eq}
     \partder[]{\tilde \alpha}{\bar z} &= \frac{1}{2\pi i }\int_\C \partder[]{\alpha}{\bar z}(z+w)\frac{\varphi (w)}{w}dw \land d \bar w \\
     &= \lim_{\delta \to 0}\frac{1}{2\pi i }\int_{\C \sm \Delta_\delta} \partder[]{\alpha}{\bar z}(z+w)\frac{\vphi (w)}w{dw \land d \bar w}.
-\end{align*}
+\end{eq}
 Moreover, we may replace $\partder[]{\alpha}{\bar z}$ with $\partder[]{\alpha}{\bar w}$ by linearity. Then for a fixed $\delta >0$ we have
-\begin{align*}
+\begin{eq}
     &\int_{\C \sm \Delta_\delta}\partder[]{\alpha}{\bar w}(z+w)\frac{\varphi(w)}{w}dw \land d \bar w  \\&= -\int_{\C \sm \Delta_\delta} d\paren{ \alpha(z+w)\frac{\vphi(w)}w}-\int_{\C \sm \Delta _\delta} \alpha (z+w)\partder[]{}{\bar w}\paren{\frac{\varphi(w)}{w}}dw \land d \bar w \\
     &= \int_{|w| = \delta}\frac{\alpha(z+w)\vphi(w)}w{dw - \int_{\C \sm \Delta_\delta}}\alpha (z+w)f(w)dw \land d \bar w.
-\end{align*}
+\end{eq}
 Now we let $\delta \to 0$. The first term converges to $2\pi i \alpha(z)\varphi (0)=2\pi i\alpha(z)$, by continuity at $0$ of $\alpha$ and $\vphi$. This yields \eqref{eq:alpha-is-integral}.
 \end{proof}
 We can also rewrite \eqref{eq:alpha-is-integral} as
@@ -3091,9 +3091,9 @@ For $X$ a compact Riemann and $D$ a divisor on $X$,
 \dim_\C H^0(X,\cO_D)-\dim_\C H^0(X,\Omega_{-D}) = 1-g+\deg D.
 \]
 Equivalently,
-\begin{align*}
+\begin{eq}
 h^0(D)-h^0(K-D)=1-g+\deg D.
-\end{align*}
+\end{eq}
 where $K$ is a canonical divisor.
 \end{thm}
 
@@ -3156,10 +3156,10 @@ near $a$, so \[
 \ord_a(\omega_0)=n \ord_b(\omega)+n-1,
 \]
 where $n = v(f,a)$. Now we sum this relation, first over $a \in f^{-1}(b)$, and then over $b \in Y$:
-\begin{align*}
+\begin{eq}
     \deg (\omega _0) &= \sum_{a \in X}\ord_a(\omega_0) \\ &=\sum_{b \in Y}\paren{\sum_{a \in f^{-1}(b)}v(f,a)}\ord_b(\omega ) + \sum_{b \in Y}\sum_{a \in f^{-1}(b)}(v(f,a)-1) \\
     &= d \cdot \deg (\omega) + \mb b,
-\end{align*}
+\end{eq}
 and substituting \eqref{eq:deg-w0-w} yields the desired result.
 \end{proof}
 
@@ -3345,9 +3345,9 @@ Let \term[]{$\Omega_m$} denote the sheaf of meromorphic 1-forms on $X$.
 
 \begin{cor}[of Vanishing Theorem]
 For $X$ a compact Riemann surface,
-\begin{align*}
+\begin{eq}
 H^1(X,\cM)=H^1(X,\Omega_m)=0.
-\end{align*}
+\end{eq}
 \end{cor}
 
 \begin{proof}
@@ -3363,47 +3363,47 @@ The proof for $\Omega_m$ is similar.
 \section{The Residue Form of Serre Duality}
 
 We want to give another interpretation of the duality pairing
-\begin{align*}
+\begin{eq}
 H^0(X,\Omega_{-D}) \otimes H^1(X,\cO_D) \to \C.
-\end{align*}
+\end{eq}
 For this, we need a notion of a residue map from $H^1(X,\Omega)\to \C$. We define it as follows.
 
 Let $\{\omega_{ij}\} \in Z^1(\mc U,\Omega)$. Since $H^1(\cU,\Omega_m)=0$, we can find 1-forms $\omega _i$ on $U_i$ such that $\omega_i-\omega_j = \omega_{ij}$ on $U_i \cap U_j$.  Set $\tilde \omega := \{\omega_i\} \in C^0(\cU,\Omega_m)$. For $a \in X$ with $a \in U_i$, set $\res_a(\tilde \omega):=\res_a(\omega_i)$, and note that this is independent of the choice of $i$. 
 
 Now recall that we have a Dolbeault isomorphism
-\begin{align*}
+\begin{eq}
 D: H^1 (X,\Omega) = H^1(X,K_X) \to \frac{\cA^{0,1}_{K_X}(X)}{\bar \partial \cA_{K_X}(X)}.
-\end{align*}
+\end{eq}
 To obtain $D(\{w_{ij}\})$, find $C^\infty$-forms $\alpha_i$ on $U_i$ of type (1,0) such that $\omega_{ij}=\alpha_i - \alpha_j$ on $U_i \cap U_j$. Then the 2-form $\varphi$ on $X$ defined by $\varphi|_{U_i}= \bar \partial \alpha _i = d\alpha _i$ represents the class $D(\{w_{ij}\})$.
 
 \begin{lem}
-We have \begin{align*}
+We have \begin{eq}
 \int_X D(\{w_{ij}\}) = 2\pi i \sum_{a \in X}\res_a(\tilde \omega).
-\end{align*}
+\end{eq}
 \end{lem}
 
 \begin{proof}
 Set $\beta = \omega_i - \alpha_i$ on $U_i$, for all $i \in I$. Then $\beta$ is a $C^\infty$-form on $X \sm S$, where $S := \{a_1,\dots,a_m\}$ is the set of poles of $\tilde \omega$ (so $S\cap U_i$ is the st of poles of $\omega_i$, for all $i \in I$). Since $d\omega_i =0$ on $U_i \sm S$, we have $d \beta = -d\alpha_i$, hence
-\begin{align*}
+\begin{eq}
 \varphi = D(\{w_{ij}\}) = - d\beta \quad \text{on } X \sm S.
-\end{align*}
+\end{eq}
 For $1 \leq k \leq m$, let $\Delta_k(\veps)$ be a small disk of radius $\veps>0$ around $a_k$. Then
-\begin{align*}
+\begin{eq}
 \int_X \vphi &= -\lim_{\veps \to 0}\int _{X \sm \bigcup_k \Delta_k(\veps)}d\beta \\
 &= \lim_{\veps \to 0}\sum_{k=1}^m \int_{\partial \Delta_k(\veps)}\beta,
-\end{align*}
+\end{eq}
 while on $U_i$, $\beta = \omega_i - \alpha_i$. If $\veps >0$ is small and $i$ is such that $a_k \in U_i$, then
-\begin{align*}
+\begin{eq}
 \int_{\partial \Delta_k(\veps)} \omega_i = 2\pi i \res_{a_k}(\omega_i)=2\pi i \res_{a_k}(\tilde \omega)
-\end{align*}
+\end{eq}
 and
-\begin{align*}
+\begin{eq}
 \lim_{\veps \to 0}\int_{\partial \Delta_k(\veps)}\alpha_i =0,
-\end{align*}
+\end{eq}
 since $\alpha_i$ is smooth. We conclude that
-\begin{align*}
+\begin{eq}
 \int_X D(\{\omega_{ij}\}) = \int_X \varphi = 2 \pi i \sum_{k=1}^m \res_{a_k}(\tilde \omega)
-\end{align*}
+\end{eq}
 as desired.
 \end{proof}
 
@@ -3411,20 +3411,20 @@ In particular, the lemma shows that $\sum_k \res_{a_k}(\tilde \omega)$ depends o
 
 \begin{defn}
 The \term[]{residue map}, denoted \term[]{$\Res$} $:H^1(X,\Omega)\to \C$, is the sum
-\begin{align*}
+\begin{eq}
 \Res(\xi):= \sum_{k}\res_{a_k}(\tilde \omega)
-\end{align*}
+\end{eq}
 as above.
 \end{defn}
 
 Now Serre duality implies
-\begin{align*}
+\begin{eq}
 H^1(X,\Omega)=H^1(X,K_X)\simeq H^0\paren{X, K_X^*\otimes K_X}^* = H^0(X,\cO)^* \simeq \C,
-\end{align*}
+\end{eq}
 with the pairing for $K_X$ given by
-\begin{align*}
+\begin{eq}
 (\lambda,\{\omega_{ij}\}) \mapsto \int _X \lambda D(\{w_{ij}\}), \quad \lambda \in \C.
-\end{align*}
+\end{eq}
 This yields the following proposition.
 \begin{prop}
 The residue map $\Res:H^1(X,\Omega) \to \C$ is an isomorphism.
@@ -3432,16 +3432,16 @@ The residue map $\Res:H^1(X,\Omega) \to \C$ is an isomorphism.
 
 \begin{thm}[Residue Version of Serre Duality for Line Bundles]
 Let $D$ be a divisor on a compact Riemann surface $X$. We have a natural pairing 
-\begin{align*}
+\begin{eq}
 (,)_D:H^0(X,\Omega_{-D})\otimes H^1(X,\cO_D) &\to H^1(X, \Omega) \\
 (\omega, \{f_{ij}\}) & \maps \brax{f_{ij}\omega},
-\end{align*}
+\end{eq}
 where $\omega$ is a meromorphic 1-form with $\div(\omega)\geq -D$, while $f_{ij} \in \cM(U_i \cap U_j)$ with $\div(f_{ij}) \geq -D$, so $f_{ij}\omega \in \Omega(U_i \cap U_j)$. 
 
 Moreover, the duality pairing $\angles, _D$ in Serre duality (\Cref{thm:serre-duality}) for $L(D)$ equals $2\pi i \Res(,)_D$, hence the bilinear form
-\begin{align*}
+\begin{eq}
 H^0(X,\Omega_{-D}) \otimes H^1(X,\cO_D) & \to \C \\ (\omega,\xi) & \maps \Res\paren{(\omega,\xi)_D}
-\end{align*}
+\end{eq}
 is non-degenerate.
 \end{thm}
 
@@ -3473,34 +3473,34 @@ Let $P$ be a point on $X$, and $(U,z)$ a coordinate at $P$ with $z(P)=0$. We cal
 
 \begin{rmk}
 By Mittag-Leffler for functions (\Cref{thm:mittag-leffler-functions}), $P$ is a Weierstrass point if and only if there exist constants $c_0,\dots,c_{g-1}$ not all zero such that
-\begin{align*}
+\begin{eq}
 \res_P\paren{\sum_{\nu=0}^{g-1}\frac{c_\nu}{z^{\nu+1}}\omega}=0, \quad \forall \omega \in H^0(X,\Omega).
-\end{align*}
+\end{eq}
 \end{rmk}
 
 Let $\omega_1,\dots,\omega_g$ be a basis of $\Omega(X)$, and let $\omega_k =f_kdz$ on $U$, where $f_k \in \cO(U)$. Now if
 $f_k =\sum_{n=0}^\infty f_{k,n}z^n$, then $f_{k,n}=\frac{1}{n!}f_k^{(n)}(0)$ and
-\begin{align*}
+\begin{eq}
 \res_P\paren{\sum_{\nu=0}^{g-1} \frac{c_\nu}{z^{\nu+1}}\omega_k} = c_0f_{k,0} + c_1f_{k,1}+ \cdots + c_{g-1}f_{k,g-1} = \sum_{\nu=0}^{g-1}\frac{c_\nu}{\nu!} f_k^{(\nu)}(0).
-\end{align*}
+\end{eq}
 This gives us the following proposition.
 \begin{prop}
 $P$ is a Weierstrass point if and only if the system of $g$ linear equations
-\begin{align*}
+\begin{eq}
 \sum_{\nu=0}^{g-1} c_\nu f_k^{(\nu)}(0)=0, \quad k=1,2,\dots,g
-\end{align*}
+\end{eq}
 has a non-trivial solution. This is the case if and only if
-\begin{align*}
+\begin{eq}
 \det \brax{f_k^{(\nu)}(0)}_{\substack{1 \leq k \leq g \\ 0 \leq \nu \leq g-1}} = 0.
-\end{align*}
+\end{eq}
 This kind of determinant is known as a Wronskian.
 \end{prop}
 
 \begin{defn}
 Let $U \subset \C$ be a connected open set, and $f_1,\dots,f_n \in \cO(U)$. The \term[]{Wronskian} of $f_1,\dots,f_n$, denoted \term[]{$W(f_1,\dots,f_n)$}, is
-\begin{align*}
+\begin{eq}
 W(f_1,\dots f_n) := \det \brax{f_k^{(\nu)}(z)}_{\substack{1 \leq k \leq n \\ 0 \leq \nu \leq n-1}}.
-\end{align*}
+\end{eq}
 \end{defn}
 
 \begin{prop} \label{prop:wronskian-zero-dependent}
@@ -3509,30 +3509,30 @@ $f_1,\dots,f_n$ are linearly dependent over $\C$ if and only if $W(f_1,\dots,f_n
 
 \begin{proof}
 Suppose $W(f_1,\dots,f_n)=0$. Observe that if $\vphi \in \cO(U)$, $\vphi \not \equiv 0$, and $g_k :=\vphi f_k$ for $1 \leq k \leq n$, then
-\begin{align*}
+\begin{eq}
 g_k^{(\nu)}= \vphi f_k^{(\nu)}+ \sum_{\mu < \nu}\binom{\nu}{\mu} \vphi^{(\nu-\mu)}f_k^{(\mu)}.
-\end{align*}
+\end{eq}
 Since the transition matrix from $\{f_k^{(\nu)}\}$ to $\{g_k^{(\nu)}\}$ is lower triangular with $\vphi I_n$ on the diagonal, we get
-\begin{align*}
+\begin{eq}
 \deg \paren{g_k^{(\nu)}} = \vphi ^n \det \paren{f_k^{(\nu)}} \iff W(g_1,\dots,g_n) = \vphi^n W(f_1,\dots,f_n).
-\end{align*}
+\end{eq}
 We prove this by induction on $n$. The base case $n=1$ is trivial. If $f_1 \not \equiv 0$ and $V := U \sm \{f_1=0\}$, it is enough to show that $1,f_2/f_1,\dots,f_n/f_1$ are linearly independent on $V$ over $\C$. Note that
-\begin{align*}
+\begin{eq}
 W\paren{1,\frac{f_2}{f_1},\dots,\frac{f_n}{f_1}} = f_1^{-n}W(f_1,\dots,f_n)=0,
-\end{align*}
+\end{eq}
 so if $g_k:= f_k/f_1$, $k=2,\dots,n$, then
-\begin{align*}
+\begin{eq}
 W(1,g_2,\dots,g_n)=W\paren{ \frac{dg_2}{dz},\dots,\frac{dg_n}{dz}}=0.
-\end{align*}
+\end{eq}
 By induction, there exists constants $c_2,\dots,c_n$ not all zero so that
 $\sum_{k=2}^nc_k g_k'(z)=0$
 on $V$, and so $\sum_{k=2}^nc_kg_k(z)$ is a constant. We conclude that $1,g_2,\dots,g_n$ are linearly dependent over $\C$.
 \end{proof}
 
 We now return to Weierstrass points. Let $\omega_1,\dots,\omega_g$ be a basis of $\Omega (X)$ as before, and $(U,z)$ a local coordinate chart. Set
-\begin{align*}
+\begin{eq}
 W(\omega_1,\dots,\omega_g):=W(f_1,\dots,f_g),
-\end{align*} 
+\end{eq} 
 where $\omega_k = f_k\d z$ on $U$. Then, since the 1-forms $\omega_1,\dots,\omega_g$ are $\C$-linearly independent, it follows by \Cref{prop:wronskian-zero-dependent} that $W(\omega_1,\dots,\omega_g) \not \equiv 0$ on $U$. We deduce that the Weierstrass points are isolated.
 \begin{prop}
 There are only finitely many Weierstrass points on a compact Riemann surface $X$.
@@ -3542,27 +3542,27 @@ The Weierstrass points are isolated by the discussion above, and finiteness foll
 \end{proof}
 
 Let $z$ and $w(z)$ be two coordinates on $U$. Then
-\begin{align*}
+\begin{eq}
 w_k=f_kdz = g_k(w)\d w\qquad f_k = g_k(w(z))\frac{dw}{dz}.
-\end{align*}
+\end{eq}
 It follows that
-\begin{align*}
+\begin{eq}
 f_k^{(\nu)} = \paren{\frac{dw}{dz}}^{\nu+1}g_k^{(\nu)}(w(z))+ \sum_{\mu < \nu} \lambda_\mu^\nu g_k^{(\mu)}(w(z)),
-\end{align*}
+\end{eq}
 where the $\lambda_\mu^k$ are independent of $k$. Hence
-\begin{align*}
+\begin{eq}
 W(f_1,\dots,f_n)=\paren{\frac{dw}{dz}}^{1+2+\cdots + n}W(g_1,\dots,g_n)
-\end{align*}
+\end{eq}
 for all $n \leq g(z)$.
 
 Now let $\brax{(U_i,z_i)}_{i \in I}$ be a covering of $X$ by charts. The transition functions $g_{ij}:= \frac{dz_j}{dz_i}$ define the canonical bundle $K_X$. If $w_k = f_{k,i}\d z_i$ on $U_i$, then the assignment
-\begin{align*}
+\begin{eq}
 i \maps W_i := W(f_{1,i},\dots,f_{g,i})
-\end{align*}
+\end{eq}
 shows
-\begin{align*}
+\begin{eq}
 W_i = g_{ij}^NW_j \quad \text{on } U_i \cap U_j,
-\end{align*}
+\end{eq}
 where $N:=1+2+\cdots + g = \binom{g+1}{2}$. Hence the $W_i$ define a holomorphic section of $K_X^{\otimes N}$, such that the zeros of $W$ are exactly the Weierstrass points of $X$.
 
 \begin{thm}
@@ -3571,9 +3571,9 @@ There is a Wronskian $W$ whose zeros are exactly the Weierstrass points of $X$. 
 
 \begin{rmk} \label{rmk:g-more-1-implies-wp}
 We have
-\begin{align*}
+\begin{eq}
 \deg (\div W)=N\deg K_X = N(2g-2) = (g-1)g(g+1).
-\end{align*}
+\end{eq}
 Hence there are at most $(g-1)g(g+1)$ Weierstrass points. If $g>1$, then $W$ must have some zeros, so there exist Weierstrass points on $X$.
 \end{rmk}
 
@@ -3628,9 +3628,9 @@ Let $X$ be hyperelliptic and $A$ the set of critical points of $f$, as above. We
 \end{defn}
 
 Let $g = \genus(X)$, and note that $\genus(\P^1)=0$ and $d=2$. Thus the Riemann--Hurwitz formula (\Cref{thm:riemann-hurwitz}) gives
-\begin{align*}
+\begin{eq}
 2g-2 = -4 + \sum_{a \in A}(\ord_af - 1)=-4 + |A|.
-\end{align*}
+\end{eq}
 Hence number of branch points $|A|$ of $f$ equals $2g+2$, and each of these is a Weierstrass point of $f$.
 \begin{prop}
 The number of branch points $|A|$ of $f$ is $2g+2$, and each of these is a Weierstrass point of $f$.
@@ -3646,17 +3646,17 @@ Prove the $u$ described above exists.
 \end{exercise}
 
 For all $z$ near $f(x)$, $u(x_1) \neq u(x_2)$ if $f^{-1}(z)=\{x_1,x_2\}$. Write $z$ for $f(x)$. Then size $\deg f =2$, we have an equation
-\begin{align*}
+\begin{eq}
 u^2(x)=2a_1(z)u(x)+ a_2(z)=0
-\end{align*}
+\end{eq}
 for some $a_i \in \C(z)$. Completing the square gives
-\begin{align*}
+\begin{eq}
 (u(x)+a_1(z))^2 = a_1^2(z)-a_2(z)=:\frac{p(z)}{q(z)}
-\end{align*}
+\end{eq}
 for $p,q \in \C[z]$. Now write $p/q =pq/q^2$, and $pq = PQ^2$, where $P,Q \in \C[z]$, with $P$ have no multiple roots. Then
-\begin{align*}
+\begin{eq}
 (u+a_1)^2 =\frac{PQ^2}{q^2}\implies w^2=P(z)
-\end{align*}
+\end{eq}
 where $w:=(u_1+a_1)q/Q$. Also, there exists an open set of values of $z$ such that if $f^{-1}(z)=\{x_1,x_2\}$, then $w(x_1)\neq w(x_2)$. Let $Y$ be the compact Riemann surfaces of the algebraic function $w^2 = P(z)$. It looks like:
 
 \tikzfig{hyperelliptic-surface}
@@ -3687,20 +3687,20 @@ Show that if follows that $\pi$ is a biholomorphism, making the diagram \Cref{fi
 
 \begin{rmk}
 Since $f:X \to \P^1$ is unbranched over $\infty$, and the number of branch points is $2g+2$, we have
-\begin{align*}
+\begin{eq}
 P(z)=c(z-z_1)\cdots (z-z_{2g+2})
-\end{align*}
+\end{eq}
 for some $c \in \C^*$ and $z_1,\dots,z_{2g+2}$ distinct points in $\C$. We may assume $c=1$.
 \end{rmk}
 
 Now recall $Y \subset \C^2 \cup \{$extra points$\}$ is the Riemann surface of $w^2=P(z)$. Consider the 1-forms $\omega_j :=\frac{z^j}{w}dz$ on $Y$ for $j = 1,\dots,g$. Now
-\begin{align*}
+\begin{eq}
 w^2 = P(z) &\implies 2w\d w = P'(z) \d z \\ &\implies \omega_j = \frac{2z^{j-1}}{P'(z)}dw. \label{eq:wj-formula}
-\end{align*}
+\end{eq}
 As $P'(z)\neq 0$ at the branch points $z_1,\dots,z_{2g+2}$, we see \eqref{eq:wj-formula} is holomorphic at the points of $Y$ near $\P^1 \sm \{\infty\} = \C$. Near $z=\infty$, we have
-\begin{align*}
+\begin{eq}
 w = \pm z^{g+1} \paren{1 + O(1/z)} \implies \omega_j = \pm z^{j-g-2}\paren{1+O(1/z)},
-\end{align*}
+\end{eq}
 which is holomorphic at $\infty$. Hence $\omega_1,\dots,\omega_g$ form a basis of $\Omega(Y)$. 
 
 Now we've therefore shown that each branch point of $f$ is a Weierstrass point of $Y$.
@@ -3711,14 +3711,14 @@ Conversely, any Weierstrass point on the hyperelliptic Riemann surface $X$ is a 
 
 \begin{proof}
 Identify $X$ with the Riemann surface $Y$ of the algebraic function $w^2=P(z)$ as above. For $w \ne 0$ (thus $P(z) \ne 0$), we compute the Wronskian
-\begin{align*}
+\begin{eq}
 W\paren{\frac{1}{w},\frac{z}{w},\dots,\frac{z^{g-1}}{w}}=\frac{1}{w^g}\det \matr{ 1 & z & z^2 & \cdots & z^{g-1} \\ 0 & 1 & 2z & \cdots & (g-1)z^{g-1} \\ 0 & 0 & 2! \\ \vdots & 0 & \ddots & \ddots \\ 0 & \cdots & &0 & (g-1)! }=\frac{c_g}{w^g}
-\end{align*}
+\end{eq}
 where $c_g = 1!\cdot 2! \cdots (g-1)!$. For $z = \infty$, we have
-\begin{align*}
+\begin{eq}
 \omega_j
  = \pm z ^{j - g-2}\paren{1+O\paren{\frac{1}{z}}}dz = \mp \paren{\frac{1}{z}}^{g-j}\paren{1+O\paren{\frac{1}{z}}}d \paren{\frac{1}{z}},
-\end{align*}
+\end{eq}
 and the Wronskian at $\infty$ is again a determinant of a triangular matrix with non-zero diagonal elements. Hence the points with $P(z)\ne 0$ and the points over $z=\infty$ are not Weierstrass points. This proves the claim.
 \end{proof}
 
@@ -3734,9 +3734,9 @@ As usual, these can be specified by a single open cover of $X$.
 
 \begin{defn}
 We define holomorphic functions $f:X \to \C$ and holomorphic maps $F : X \to Y$ over complex manifolds as usual. The \term[]{structure sheaf} $\cO_X$ of $X$ is the sheaf of holomorphic functions on $X$. Namely, for $U \subset X$ open, we have
-\begin{align*}
+\begin{eq}
 \cO_X(U):=\Gamma(U,\cO_X):= \brax{f:U \to C \text{ holomorphic}}.
-\end{align*}
+\end{eq}
 For each point $x \in X$, the stalk $\cO_{X,x}$ is a local ring isomorphic to $\cO_{\C^n,0}$.
 \end{defn}
 
@@ -3756,24 +3756,24 @@ Precisely, let $U \subset \C^2$ be open with $U \supset \partial P$, and $U \cap
 
 \begin{proof}
 Note first that 
-\begin{align*}
+\begin{eq}
 \partial P = \brax{|z_1|=1,|z_2| \le 1} \cup \brax{|z_1| \leq 1,|z_2|=1}
-\end{align*}
+\end{eq}
 is connected. If $U$ is an open neighborhood of $\partial P$, then there exists $\veps >0$ such that
-\begin{align*}
+\begin{eq}
 U \supset \brax{1 - \veps < |z_1| < 1, |z_1|<1}\cup \brax{|z_1|<1, 1-\veps < |z_2| < 1}:= A_1 \cup A_2.
-\end{align*}
+\end{eq}
 The picture of $A_1 \cup A_2$ in absolute space $\R_{\ge 0}\times \R_{\ge 0}$ is:
 
 \tikzfig{eps-nbhd-abs-space}
 
 Now expand $f(z_1,z_2)$ by a Laurent series in the annulus $A_1$:
-\begin{align*}
+\begin{eq}
 f(z_1,z_2) = \sum_{\nu = -\infty}^\infty f_\nu(z_2)z_1^\nu.
-\end{align*}
-Fix $z_2$ with $1-\veps < |z_2| < 1$. For such $z_2$ we we see that $f_\nu(z_2) =0$ for $\nu < 0$. Thus by analytic continuous (using the fact that $U \cap P$ is connected), $f_\nu (z_2)=0$ when $|z_2|<1$ and $\nu <0$. Therefore \begin{align*}
+\end{eq}
+Fix $z_2$ with $1-\veps < |z_2| < 1$. For such $z_2$ we we see that $f_\nu(z_2) =0$ for $\nu < 0$. Thus by analytic continuous (using the fact that $U \cap P$ is connected), $f_\nu (z_2)=0$ when $|z_2|<1$ and $\nu <0$. Therefore \begin{eq}
 f = \sum_{\nu = 0}^\infty f_\nu(z_2)z_1^\nu
-\end{align*}
+\end{eq}
 converges on $P$.
 \end{proof}
 
@@ -3799,38 +3799,38 @@ We define \term[]{projective space} \term[]{$\P^n$} in 3 ways.
 \begin{enumerate}
     \item Set theoretically, $\P^n$ consists of all 1-dimensional linear subspaces of $\C^{n+1}$.
     \item Let $S^{2n+1}\subset \C^{n+1}$ be the unit $2n+1$-sphere in $\R^{2n+2}\equiv \C^{n+1}$. Then there is a natural projection map $\pi : S^{2n+1}\to \P^n$ with $\pi(z):=\C z$. Then we have $\pi(z)=\pi(w) \iff $ there exists $\lambda \in \C$ such that $z=\lambda w$. For instance, $\pi^{-1}(x)$ is a circle $S^1$, for all $x \in \P^1$, so $\pi$ is a fiber bundle with fiber $S^1$. Now $\P^n$ becomes a topological space with the quotient topology, and $\P^n$ is compact. This $\pi$ is called the \term[]{Hopf fibration} of $S^{2n+1}$.
-    \item We define an equivalence relation $\sim$ on $\C^{n+1}\sm \{0\}$ by $z \sim w \iff$ there exists $\lambda \in \C^*$ such that $z = \lambda w$.  Then $\P^n := (\C^{n+1}\sm \{0\})/\sim$. If $z=(z_0,\dots,z_n) \in \C^{n+1}\sm \{0\}$, we denote the equivalence class of $z$ in $\P^n$ by \begin{align*}
+    \item We define an equivalence relation $\sim$ on $\C^{n+1}\sm \{0\}$ by $z \sim w \iff$ there exists $\lambda \in \C^*$ such that $z = \lambda w$.  Then $\P^n := (\C^{n+1}\sm \{0\})/\sim$. If $z=(z_0,\dots,z_n) \in \C^{n+1}\sm \{0\}$, we denote the equivalence class of $z$ in $\P^n$ by \begin{eq}
     [z]:= [z_0:z_1 : \cdots : z_n].
-    \end{align*}
+    \end{eq}
     These $z_i$'s are called \term[]{homogeneous coordinates} on $\P^n$.
 \end{enumerate}
 \end{defn}
 
 Define an open set $U_0 \subset \P^n$ by
-\begin{align*}
+\begin{eq}
 U_0 := \brax{[z]\in \P^n \setbar z_0 \ne 0}.
-\end{align*}
-Then there's a homeomorphism $\vphi_0:U_0 \to \C^n$ sending \begin{align*}
+\end{eq}
+Then there's a homeomorphism $\vphi_0:U_0 \to \C^n$ sending \begin{eq}
 [z]\mapsto \paren{\frac{z_1}{z_0},\dots,\frac{z_n}{z_0}}.
-\end{align*}
+\end{eq}
 Now we also notice that the compliment identifies as
-\begin{align*}
+\begin{eq}
 \P^n \sm U_0 = \brax{[z] \in \P^n \setbar z_0 = 0} = \brax{[0:z_1:\cdots:z_n] \setbar \sum |z_i| \ne 0} \simeq \P^{n-1}.
-\end{align*}
+\end{eq}
 Thus we have a decomposition
-\begin{align*}
+\begin{eq}
 \P^n = \C^n \sqcup \P^{n-1}.
-\end{align*}
+\end{eq}
 We see that $\P^n$ compactifies affine $n$-space $\C^n$ by adding a projective $(n-1)$-space ``at infinity''.
 
 More generally, for each $i \in [0,n]$, we have an affine open set $U_i$ on $\P^n$ defined by
-\begin{align*}
+\begin{eq}
 U_i := \brax{ [z] \in \P^n \setbar z_i \ne 0 }
-\end{align*}
+\end{eq}
 and a corresponding homeomorphism $\vphi:U_i \to \C^n$ in a similar way. These $U_i$'s give an open cover of $\P^n$, and one checks that
-\begin{align*}
+\begin{eq}
 \vphi _i \circ \varphi_j^{-1} :\vphi_j(U_i \cap U_j) \to \vphi_i (U_i \cap U_j)
-\end{align*}
+\end{eq}
 is holomorphic for all $i,j$.
 \begin{prop}
 $\P^n$ is a complex manifold of dimension $n$.
@@ -3855,24 +3855,24 @@ The projective plane $\P^2 = \C^2 \sqcup \P^1$ compactifies $\C^2$ by adding a p
 
 \begin{defn}
 An \term[]{affine algebraic set} $V \subset \C^n$, sometimes called an \term[]{algebraic set}, is defined as the locus of zeros of a finite set of polynomials in $\C[z_1,\dots,z_n]$. That is, for some $f_1,\dots,f_k \in \C[z_1,\dots,z_n]$, we have
-\begin{align*}
+\begin{eq}
 V:= V(f_1,\dots,f_k):= \brax{z \in \C^n \setbar f_i(z)=0, \: \forall \: 1 \le i \le k}.
-\end{align*}
+\end{eq}
 \end{defn}
 
 \begin{rmk}
 It's a fact that $V$ is determined by its \term[]{ideals} \term[]{$I(V)$}, defined by
-\begin{align*}
+\begin{eq}
 I(V):= \brax{f \in \C[z_1,\dots,z_n] \setbar f(x)=0, \: \forall x \in V}.
-\end{align*}
+\end{eq}
 The quotient ring $\Gamma(V):=\C[z_1,\dots,z_n]/I(V)$, called the \term[]{coordinate ring} of $V$, may be identified with the ring of polynomial functions on $V$.
 \end{rmk}
 
 \begin{defn}
 Algebraic sets in projective space $\P^n$ are defined similarly, but using \term[homogeneous polynomial]{homogeneous polynomials} $f_1,\dots,f_k$, which are defined by the property
-\begin{align*}
+\begin{eq}
 f(\lambda(z_1,\dots,z_n))=\lambda^n f(z_1,\dots,z_n).
-\end{align*}
+\end{eq}
 In this context, $I(V)$ is a \term[]{homogeneous ideal}, meaning it's generated by homogeneous elements.
 \end{defn}
 
@@ -3901,9 +3901,9 @@ Consider $\P^2$ with coordinates $x,y,z$, and the plane conic curve $C:=V(xy-z^2
 
 \begin{defn}
 The \term[]{tautological line bundle} on $\P^n$ is a holomorphic line bundle $L \to \P^n$ such that the fiber of $L$ over a point $[z] \in \P^n$ is $z$ itself, thought of as a complex line in $\C^{n+1}$. The total space of $L$ is
-\begin{align*}
+\begin{eq}
 L:= \brax{([z],w)\in \P^n \times \C^{n+1}\setbar w \in \Span(z)} \subset \P^n \times \C^{n+1},
-\end{align*}
+\end{eq}
 which exhibits projections $\proj_1$ to $\P^n$ and $\proj_2$ to $\C^{n+1}$. Let $\pi:L \to\P^n$ be the restriction of the first projection map $\proj_1:\P^n\times \C^{n+1} \to \P^n$ to $L$.
 \end{defn}
 
@@ -3912,17 +3912,17 @@ What are the transition functions $g_{ij}$ for $L$?
 \end{que}
 
 Recall $U_i := \brax{[z] \setbar z_i \ne 0}$. Define a local trivialization $\vphi_i:\pi^{-1}(U_i) \to U_i \times \C$ for $L$ by
-\begin{align*}
+\begin{eq}
 \vphi_i \paren{[z], \lambda \paren{\frac{z_0}{z_i},\dots,1,\dots,\frac{z_n}{z_i}} } = ([z],\lambda)
-\end{align*}
+\end{eq}
 for $\lambda \in \C$. Now the find the transition functions $g_{ij}$, we compute
-\begin{align*}
+\begin{eq}
 ([z],\lambda)\maps[\vphi_j^{-1}] \paren{[z],\lambda \paren{\frac{z_0}{z_j},\dots,\overbrace{1}^j,\dots,\frac{z_n}{z_j}}} \maps[\vphi_i]\paren{[z],\frac{z_i}{z_j}\lambda},
-\end{align*}
+\end{eq}
 so
-\begin{align*}
+\begin{eq}
 g_{ij}([z])=\frac{z_i}{z_j}
-\end{align*}
+\end{eq}
 on $U_i \cap U_j$.
 
 \begin{defn}
@@ -3941,34 +3941,34 @@ For any $d \ge 0$, the space $H^0(\P^n,\cO(d))$ of holomorphic sections of $\cO(
 
 \begin{proof}
 Any section of $\cO(d)$ is given by a family $\{f_i\}$ of holomorphic functions $f_i$ on $U_i$ such that
-\begin{align*}
+\begin{eq}
 f_i=(z_j/z_i)^d f_j \quad \text{on } U_i \cap U_j. \label{eq:hol-sec-cond-Od}
-\end{align*}
-Given any homogeneous polynomial $F \in \C[z_0,\dots,z_n]_d$, define $f_i$ on $U_i$ by \begin{align*}
+\end{eq}
+Given any homogeneous polynomial $F \in \C[z_0,\dots,z_n]_d$, define $f_i$ on $U_i$ by \begin{eq}
 f_i([z]) = \frac{F}{z_i^d}=F \paren{\frac{z_0}{z_i},\dots,1,\dots,\frac{z_n}{z_i}}.
-\end{align*}
+\end{eq}
 Clearly the family of $\{f_i\}$ defined satisfies \eqref{eq:hol-sec-cond-Od}, and hence defines a holomorphic section of $\cO(d)$.
 
 Conversely, given a family $\{f_i\}$ of holomorphic functions satisfying \eqref{eq:hol-sec-cond-Od}, define a function $F:\C^{n+1}\sm \{0\} \to \C$ by
-\begin{align*} \label{eq:od-converse-section}
+\begin{eq} \label{eq:od-converse-section}
 F(z_0,\dots,z_n) := z_i^d f_i\paren{\frac{z_0}{z_i},\dots,1,\dots,\frac{z_n}{z_i}}
-\end{align*}
+\end{eq}
 wherever $z_i \ne 0$. Then \eqref{eq:hol-sec-cond-Od} ensures that $F$ is well defined, and holomorphic on $\C^{n+1}\sm \{0\}$. By Hartog's theorem, $F$ extends to a holomorphic function on $\C^{n+1}$, and \eqref{eq:od-converse-section} implies
-\begin{align*}
+\begin{eq}
 F(\lambda z) = \lambda^d F(z) \label{eq:F-is-homo}
-\end{align*}
+\end{eq}
 for all $\lambda \ne 0$. Now $F$ has a power series expansion at $0$, written as
-\begin{align*}
+\begin{eq}
 F(z)=\sum_{\alpha \ge 0}c_\alpha z_1^{\alpha_1}\cdots z_n^{\alpha_n}, \quad c_\alpha \in \C,
-\end{align*}
+\end{eq}
 but then condition \eqref{eq:F-is-homo} requires $F \in \C[z_0,\dots,z_n]_d$ (Exercise).
 \end{proof} 
 
 \begin{cor}
 On the canonical line bundle,
-\begin{align*}
+\begin{eq}
 H^0(\P^n,\cO(1)) = \C z_0 \oplus \cdots \oplus \C z_n.
-\end{align*}
+\end{eq}
 \end{cor}
 
 \begin{exercise}[]
@@ -3986,31 +3986,31 @@ Suppose that $L \to X$ is a holomorphic line bundle on a compact complex manifol
 
 \begin{defn}
 We say that a subspace $V \subset H^0(X,L)$ \term[]{has no base points} if for every $x \in X$, there exists $s \in V$ such that $s(x) \ne 0$. If this is the case, then for any $x \in X$, the $\C$-vector space \term[]{$\hat H_x$} defined by
-\begin{align*}
+\begin{eq}
 \hat H_x := \brax{s \in V \setbar s(x) = 0}
-\end{align*}
+\end{eq}
 is a hyperplane in $V$, since
-\begin{align*}
+\begin{eq}
 \hat H_x = \ker \brax{\ev _x:V \to L_x \simeq \C}.
-\end{align*}
+\end{eq}
 \end{defn}
 Equivalently, $\hat H_x$ is a line $H_x$ in $V^*$. We thus get a map
-\begin{align*}
+\begin{eq}
 \vphi_V : X &\to P(V^*) \\
 x & \maps H_x.
-\end{align*}
+\end{eq}
 We can describe $\vphi_V$ more explicitly by choosing a basis $s_0,\dots,s_n$ for $V$. Suppose $x \in U \subset X$, and $h$ is a trivialization of $L|_U$. Clearly the point
-\begin{align*}
+\begin{eq}
 \braks{h s_0(x):\cdots : hs_n(x)} \in \P^n
-\end{align*}
+\end{eq}
 is independent of the trivialization $h$ chosen, hence we denote this point by $[s_0(x):\cdots :s_n(x)]$. Now we have 
-\begin{align*}
+\begin{eq}
 \vphi_V(x) = \braks{s_0(x):\cdots : s_n(x)},
-\end{align*}
+\end{eq}
 using the identification $P(V^*)\simeq \P^n$ corresponding to the choice of basis $s_0,\dots,s_n$ of $V$. From this representation, it's clear that $\vphi_V$ is a holomorphic map. Observe that the morphism $\vphi_V$ induces an isomorphism $L \simeq \vphi_V^* \cO(1)$ with $s_0,\dots,s_n$ as pullbacks of the global sections $z_0,\dots,z_n$ of $\cO(1)$. Conversely, any holomorphic map $\vphi:X \to \P^n$ defines a holomorphic line bundle $\vphi^* \cO(1)$ on $X$ with no base points since $\vphi^*(z_0),\dots,\vphi^*(z_n)$ generate the fiber at each point $x\in X$. We thus have a dictionary:
-\begin{align*}
+\begin{eq}
 \brax{\text{Morphisms } \vphi:X \to \P^n \atop \text{ modulo projective transformations} } \leftrightarrow \brax{\text{Line bundles } L\to X \text{ with } V \subset H^0(X,L) \atop \text{such that } V \text{ has no base points} },
-\end{align*}
+\end{eq}
 and a choice of homogeneous coordinates on $\P^n$ corresponds to a choice of basis $s_0,\dots,s_n$ for $V$. 
 \begin{defn}
 When $V = H^0(X,L)$, we write \term[]{$\vphi_L$} instead of $\vphi_{H^0(X,L)}$.
@@ -4026,21 +4026,21 @@ We say that a line bundle $L \to X$ is \term[]{very ample} if $H^0(X,L)$ gives a
 
 \begin{ex}[The Veronese embedding]
 Consider a line bundle $\cO(d)\to \P^n$. When $d>0$, we've seen that the global holomorphic sections of $\cO(d)$ correspond to homogeneous degree $d$ polynomials in $\C[z_0,\dots,z_n]$. We can thus use the basis
-\begin{align*}
+\begin{eq}
 \brax{ z^\alpha = z_0^{\alpha_0}\cdots z_n^{\alpha_n}\setbar \alpha_i \ge 0, \sum \alpha _i=d }
-\end{align*}
+\end{eq}
 of $\C[z_0,\dots,z_n]_d$ to get a map
-\begin{align*}
+\begin{eq}
 V_d := \vphi_{\cO(d)}: \P^n &\inj \P^N \qquad N = \binom{n+d}{d}-1 \\ [z_0:\cdots :z_n] & \maps \braks{\cdots : z^\alpha:\cdots }_{\alpha \ge 0 \atop |\alpha| = d}.
-\end{align*}
+\end{eq}
 We can verify that \term[]{$V_d$} is an embedding (see below) called the \term[]{Veronese embedding} (or \term[]{$d$-tuple embedding})
 \end{ex}
 
 \begin{rmk}
 A \term[]{hypersurface of degree $d$} in $\P^n$ is the set
-\begin{align*}
+\begin{eq}
 V(f) = \brax{[z] \in \P^n \setbar f(z)=0 , \text{ for some } f \in \C[z_0,\dots,z_n]_d\sm \{0\} }.
-\end{align*}
+\end{eq}
 Note that every hypersurface of degree $d$ in $\P^n$ becomes a hyperplane section of $V_d(\P^n)$ in $\P^n$.
 
 \tikzfig{hypersurface-embedding}
@@ -4048,15 +4048,15 @@ Note that every hypersurface of degree $d$ in $\P^n$ becomes a hyperplane sectio
 
 \begin{rmk}[Special cases of the Veronese map]
 The Veronese map $V_d:\P^1 \to \P^d$ is given, in terms of the affine coordinate $t:=z_1/z_0$ on $\P^1$, by 
-\begin{align*}
+\begin{eq}
 t \maps  \braks{1:t:t^2:\cdots:t^d}.
-\end{align*}
+\end{eq}
 Its image in $\P^d$ is a curve (Riemann surface) of degree $d$ called the \term[]{rational normal curve}.
 
 The Veronese map $V_2 :\P^2 \inj \P^5$ is given, in terms of the affine coordinates $s:=z_1/z_0$ and $t:=z_2/z_0$ on $\P^2$, by
-\begin{align*}
+\begin{eq}
 (s,t) \maps \braks{1:s:t:s^2:st:t^2}.
-\end{align*}
+\end{eq}
 The image $S := V_2(\P^2)$ is a surface in $\P^5$ called the \term[]{Veronese surface}.
 \end{rmk}
 
@@ -4066,26 +4066,26 @@ Clearly, these two maps above are embeddings.
 
 \begin{ex}[The Segre embedding]
 Consider the two projections $\proj_1,\proj_2$ from $\P^m \times \P^n$ onto $\P^m$ and $\P^n$ respectively, and the line bundle
-\begin{align*}
+\begin{eq}
 L := \proj_1^*\cO_{\P^m}(1) \otimes \proj_2^* \cO_{\P^n}(1).
-\end{align*}
+\end{eq}
 The \term[]{Segre embedding} is defined to be the morphism $\vphi_L$. If $[x_0:\cdots :x_m]$ and $[y_0:\cdots :y_n]$ are homogeneous coordinates on $\P^m$ and $\P^n$, then a basis of $H^0(\P^m\otimes \P^n,L)$ is given by
-\begin{align*}
+\begin{eq}
 \brax{x_iy_j \setbar 0 \le i \le m ,0 \le j \le n}.
-\end{align*}
+\end{eq}
 Now the Segre map is the morphism
-\begin{align*}
+\begin{eq}
 S:\P^m \times \P^n & \inj \P^{mn+m+n} \\
 ([x],[y]) & \maps \braks{\cdots : x_iy_j : \cdots}_{\substack{0 \le i \le m \\ 0 \le j \le n}}.
-\end{align*}
+\end{eq}
 \end{ex}
 
 \begin{rmk}[An intrinsic description of $S$]
 Let $E_1$ and $E-2$ be vector spaces of dimension $m+1$ and $n+1$ respectively. Then $S$ is the map
-\begin{align*}
+\begin{eq}
 S: P(E_1)\times P(E_2) &\inj P(E_1 \otimes E_2) \\ 
 (\angles v, \angles w) \mapsto \angles{v \otimes w}.
-\end{align*}
+\end{eq}
 \end{rmk}
 
 \begin{que}
@@ -4094,22 +4094,22 @@ Is there an intrinsic description of $V_d$?
 
 \begin{ex}
 When $m=n=1$, the Segre embedding $S:\P^1 \times \P^1 \to \P^3$ becomes
-\begin{align*}
+\begin{eq}
 S\paren{[x_0:y_0],[x_1:y_1]} := \braks{x_0y_0:x_0y_1:x_1y_0:x_1y_1}=:\braks{X:Y:Z:W}.
-\end{align*}
+\end{eq}
 Observe that $\Img(S) \subset V(XW-YZ)$, which is a quadric hypersurface in $\P^3$. The images of the curves $\{*\} \times \P^1$ and $\P^1 \times \{*\}$ are lines in $\P^3$, and give the two ``rulings'' of the quadric, which can be visualize in affine 3-space, where it becomes the hyperbolic paraboloid $XY=Z$.
 \end{ex}
 
 \section{The Embedding Theorem}
 
 Let $L \to X$ be a holomorphic line bundle on a Riemann surface. Suppose $s_0,\dots,s_n$ is a basis of $H^0(X,L)$ such that the $s_i$ have no common zeros on $X$. Then we get a map $\vphi_L:X \to \P^n$ sending
-\begin{align*}
+\begin{eq}
 x \mapsto \braks{s_0(x):s_1(x):\cdots : s_n(x)}.
-\end{align*}
+\end{eq}
 We claim that, in fact, this map always exists as long as $H^0(X,L) \ne 0$. To see this, let 
-\begin{align*}
+\begin{eq}
 A:= \brax{a \in X \setbar s_j(a) = 0, \forall j \in [0,n]},
-\end{align*}
+\end{eq}
 and then $\vphi_L$ is defined on $X \sm A$. For $a \in A$, find $(U,z)$ a small coordinate chart at $a$ with $z(a) = 0$, and note that $\vphi_L|_{U \sm \{a\}}$ is given by $[f_0:\cdots :f_n]$, where $f_i \in \cO_*(U)$ and non-zero on $U \sm \{a\}$. We can write $f_j:=z^kg_j$, where $k :=\min_j \ord_a(f_j)$. Then $g_k(a)\ne 0$, so $\vphi_L|_U=[g_0,\dots,g_n] \in \P^n$.
 
 \begin{rmk}
@@ -4129,14 +4129,14 @@ If $D\in \Div(X)$ and $\deg D > 2g-1$, then for all $P \in X$, there exists $s \
 
 \begin{proof}
 Let $s_P$ be the standard section of $L(P)$ with $\div s_P=[P]$. Consider the map
-\begin{align*}
+\begin{eq}
 \alpha : H^0(X,L(D-P)) &\to H^0(X,L(D)) \\
 f & \mapsto f \otimes s_P,
-\end{align*}
+\end{eq}
 and observe that $\Img(\alpha)$ is precisely the sections of $L(D)$ which vanish at $P$. But since $\deg (D-P)=\deg (D)-1>2g-2$, we have by the vanishing theorem (\Cref{thm:vanishing-thm}) that
-\begin{align*}
+\begin{eq}
 h^0(D-P) = 1-g + \deg(D-P) < 1-g + \deg D = h^0(D).
-\end{align*}
+\end{eq}
 Hence $\alpha$ is not surjective, which proves the claim.
 \end{proof}
 
@@ -4159,13 +4159,13 @@ Consider the line bundle $L \otimes L(-P)$. Recall there exists some divisor $D$
 We can now prove the embedding theorem. To show that $\vphi_L$ is an embedding, we must check that both $\vphi_L$ and $d\vphi_L$ are injective. Indeed, for $P \neq Q$ points of $X$, choose $s \in H^0(X,L)$ such that $s(P)=0 \ne s(Q)$, which exists by \Cref{prop:embedding-prop-2} (a). We have our basis $s_0,\dots,s_n$ of $H^0(X,L)$, so write $s = \sum \lambda _j s_j$ for some $\lambda _j \in \C$. Then $\vphi_L(P) \in \P^n$ lies on the hyperplane with equation $\sum \lambda _jz_j =0$, and $\vphi_L(Q)$ is not on this hyperplane. Hence $\vphi_L$ is injective.
 
 Now given $P \in X$, by \Cref{prop:embedding-prop-2} (b), there exists $s \in H^0(X,L)$ such that $\ord_P(S) = 1$, and $k \in [0.n]$ so that $s_K(P) \ne 0$. Write
-\begin{align*}
+\begin{eq}
 s = \sum \lambda _js_j \implies \frac{s}{s_k}=\lambda_k +\sum_{j \ne k} \lambda _j \paren{\frac{s_j}{s_k}}. \label{eq:s-as-sum-with-lambdas}
-\end{align*}
+\end{eq}
 The functions $f_j := s_j/s_k$ for $j \ne k$ above give the homogeneous coordinates of $\vphi_L$ near $P$, so
-\begin{align*}
+\begin{eq}
 \vphi_L(x) = \paren{f_0(x),\dots, \hat 1,\dots,f_n(x)} \in \C^n.
-\end{align*}
+\end{eq}
 Now since $\ord_p(s/s_k)=1$, \eqref{eq:s-as-sum-with-lambdas} implies $df_j(P)\ne 0$ for at least one $j \ne k$. Hence $d\vphi_L(P)$ is injective.
 \end{proof}
 
@@ -4177,9 +4177,9 @@ Now since $\ord_p(s/s_k)=1$, \eqref{eq:s-as-sum-with-lambdas} implies $df_j(P)\n
 ($\impliedby$) If $\deg L >0$, then $\deg L^{\otimes m}>2g$ for some $m>0$, hence $L$ is ample by the embedding theorem.
 
 ($\implies$) If $L$ is ample, then $L^{\otimes m}$ is very ample for some $m>0$, hence $L^{\otimes m}\simeq L(D)$ for some effective divisor $D$, since $L^{\otimes m}$ must have at least one non-identically zero holomorphic section. Now $D \ge 0$, but also $D \ne 0$ since trivial line bundles do not embed $X$. Hence
-\begin{align*}
+\begin{eq}
 m \deg L = \deg(L^{\otimes m}) = \deg D >0.
-\end{align*}
+\end{eq}
 \end{proof}
 
 \begin{rmk}
@@ -4207,9 +4207,9 @@ Let $z = (z_0,\dots,z_n)$ and $w=[w_0:\cdots :w_n]$ be the coordinates on $\C^{n
 
 \begin{claim}
 $L$ is the subvariety of $\C^{n+1}\times \P^n$ defined by the equations
-\begin{align*} \label{eq:zw-coordinate-relation}
+\begin{eq} \label{eq:zw-coordinate-relation}
 z_iw_j-z_jw_i=0 \quad \forall i,j \in \{0,\dots,n\}
-\end{align*}
+\end{eq}
 \end{claim}
 
 \begin{proof}
@@ -4236,9 +4236,9 @@ Now we consider what happens to varieties:
 
 \begin{defn}
 If $X \subset \C^{n+1}$ is a closed subvariety pushed through the origin, we define the \term[]{blow-up} of $X$ at $0$ 
-\begin{align*}
+\begin{eq}
 \Bl_0(X) = \bar{\pi_1^{-1}(X \sm \{0\})}
-\end{align*}
+\end{eq}
 
 
 We denote by $\pi_1:\w{Bl}_0X \to X$ the map obtained by restricting $\pi_1:\C^{n+1}\times \P^n \to \C^{n+1}$ to $\w{Bl}_0 X$. To blow-up $X$ at any other points of $\C^{n+1}$, do an affine change of coordinates sending $P$ to $0$.
@@ -4252,11 +4252,11 @@ Take coordinates $(x,y)$ in $\C^2$ and $[s:t]$ in $\P^1$. Consider the plane cub
 \tikzfig{cubic-drawing}
 
 The equations for $\Bl_0 X$ are $y^2=x^2(x+1)$ and $ys=xt$ in $\C^2 \times \P^1$. Set $s=1$ on the affine chart $U_s$ of $\P^1$, so we have the equations
-\begin{align*}
+\begin{eq}
 \begin{cases}
 y^2 = x^2(x+1) \\ y = xt
 \end{cases} \implies x^2t^2 = x^2(x+1) \implies x=0 \text{ or } t^2=x+1.
-\end{align*}
+\end{eq}
 We hence get two irreducible components, one defined by $x=y=0$ and $t \in \C$, which is $E$, and the other by $t^2=x+1$ and $y=xt$, which is $\Bl_0X$. Now $\Bl_0X$ meets $E$ at the two points $t = \pm 1$, i.e $[1:1]$ and $[1:-1]$, and these points correspond to the slopes of the two branches of the nodal curve at $0$.
 \end{ex}
 
@@ -4269,27 +4269,27 @@ For a complex algebraic variety $X$, a \term[]{resolution of singularities} is a
 The existence was shown by Hironaka in all dimensions (1964) by repeatedly blowing up $X$ along non-singular subvarieties. The blow-up construction generalizes as follows.
 
 Let $X \subset \C^n$ be an (affine) algebraic variety, and let $f_0,\dots,f_k \in \C[z_1,\dots,z_n]$ be polynomials which don't vanish identically on $X$. Set
-\begin{align*}
+\begin{eq}
 Y:= X \cap V(f_0,\dots,f_k)= \brax{x \in X \setbar f_0(x)=\cdots = f_k(x)=0} \subset X
-\end{align*}
+\end{eq}
 and $U:= X \sm Y$, a Zariski open set of $X$. We have a well defined map
-\begin{align*}
+\begin{eq}
 f:U &\to \P^k \\
 x & \mapsto [f_0(x):\cdots f_k(x)].
-\end{align*}
+\end{eq}
 Now consider the graph of $f$
-\begin{align*}
+\begin{eq}
 \Gamma(f) := \brax{(x,f(x))\setbar x \in U} \subset X \times \P^k.
-\end{align*}
+\end{eq}
 The blow-up of $X$ in $(f_0,\dots,f_k)$, denoted $\tilde X$, is the closure of $\Gamma(f)$ in in $X \times \P^k$. Then $\tilde X$ is a closed algebraic subset of $X \times \P^k$, with projection $\pi := \proj_1 |_{\tilde X}:\tilde X \to X$. We write $\Bl_YX$ for $\tilde X$, and one can show that $\tilde X$ only depends on the ideal $J= (f_0,\dots,f_k)$ of $\Gamma( X) := \C[z_1,\dots,z_n]/I(X)$, known as the \term[]{coordinate ring of $X$}. Note that $f:U \to \P^k$ extends to the map $\tilde f :=\proj_2|_{\tilde X} :\tilde X \to \P^k$. We see that blowing up can be used to extend maps past their indeterminacy locus.
 
 
 \begin{lem}
 \begin{enumerate}[(a)]
 \item The blowup $\tilde X$ is contained in the set 
-\begin{align*}
+\begin{eq}
 \brax{ \paren{P,[z_0,\dots,z_k]} \setbar z_if_j(p)=z_jf_i(p), 0 \le i,j \le k } \subset X \times \P^k.
-\end{align*}
+\end{eq}
 \item The inverse image $\pi^{-1}(Y)$ is of pure dimension $\dim X - 1$, meaning all its irreducible components have dimension $\dim X -1$. It is called the \term[]{exceptional hypersurface}, contained in $Y \times \P^k$.
 \item If $Y$ is an algebraic variety (so it's irreducible) and has dimension $\dim X - k -1$, then the exceptional divisor must be all of $Y \times \P^k$ for dimension reasons.
 \item In general, one can define $\Bl_YX$ where $X$ is a smooth algebraic variety and $Y$ is a smooth algebraic subvariety. In this case, the \term[]{normal bundle} is \term[]{$N_{X/Y}$} $:= TX|_Y/TY$, and the exceptional hypersurface is $\P(N_{X/Y})$, the projectivized normal bundle of $Y$ in $X$.
@@ -4309,65 +4309,65 @@ If $a_1$ and $a_1'$ are the directed line segments $\bar{pq}$ and $\bar{p'q'}$, 
 The curves $\{a_j,b_j\}$ form a basis of $H_1(X,\Z)$ over $\Z$, with intersection numbers $a_ia_j = b_ib_j=0$, and $a_ib_j=\delta_{ij}=-b_ja_i$. Conversely, if we cut a sphere with $g$ handles along curves $a_i$ and $b_i$ as shown, we obtain a simply connected polygon $\Delta$ with $4g$ sides.
 
 Now let $X$ be a compact Riemann surface of genus $g$, and fix an orientation preserving diffeomorphism of $X$ with a surfaced obtained from a $4g$-gon $\Delta$. For any $C^\infty$ 1-form $\vphi$ defined in a neighborhood of the curves $a_j$ and $b_j$, set 
-\begin{align*}
+\begin{eq}
 A_k(\vphi) := \int_{a_k}\vphi, \qquad B_k(\vphi):= \int_{b_k}\vphi
-\end{align*}
+\end{eq}
 and call these the $a$- and $b$-periods of $\vphi$. Let $\alpha$ be a $C^\infty$ closed 1-form on $X$, and $\vphi$ a $C^\infty$ closed $1$-form defined in a neighborhood of $\bigcup a_j \cup \bigcup b_i$. Identify $\alpha$ and $\vphi$ with $1$-forms on $\Delta$ and on a neighborhood of $\partial \Delta$, respectively. Fix $P_0 \in \mathring{\Delta}$, and for $P \in \Delta$, set
-\begin{align*}
+\begin{eq}
 h(P) := \int_{P_0}^P \alpha,
-\end{align*}
+\end{eq}
 which is dell-defined since $\Delta$ is simply connected.
 
 \begin{lem} \label{lem:integral-is-sum-delta}
-\begin{align*}
+\begin{eq}
 \int_{\partial \Delta}h\vphi = \sum_{k=1}^g\paren{A_k(\alpha)B_k(\vphi)-B_k(\alpha)A_k(\vphi)}
-\end{align*}
+\end{eq}
 \end{lem}
 
 \begin{proof}
 Let $P \in a_k$ and $P' \in a_k'$ be the corresponding point. Let $\gamma$ be a curve connection $P'$ and $P$ as shown below. Then $h(P)-h(P') = \int \alpha$. Since $\Img \gamma \subset X$ is a closed curve homologous to $b_k^{-1}$ and $\alpha$ is closed, we have $h(P)-h(P') = \int_{b_{k}^{-1}}\alpha = -B_k(\alpha)$. Similarly, if $Q \in b_k$ and $Q' \in b_k'$ is the corresponding point on $b_k'$, we obtain
-\begin{align*}
+\begin{eq}
 h(Q)-h(Q')=\int_{a_k}\alpha = A_k(\alpha).
-\end{align*}
+\end{eq}
 
 \tikzfig{integral-proof-drawing}
 
 Finally, we compute
-\begin{align*}
+\begin{eq}
 \int _{\partial \Delta}h \vphi &= \sum_{k=1}^g \paren{\int _{a_k}+\int_{a_k'} + \int_{b_k}+ \int_{b_k'}}h\vphi = \\
 &= \sum_{k=1}^g
  \int _{a_k} \paren{h(P)-h(P')}\vphi(P) + \sum_{k=1}^g \int_{b_k}\paren{h(Q)-h(Q')}\vphi(Q) \\
 &=  \sum_{k=1}^g \paren{-B_k(\alpha) \int _{a_k} \vphi + A_k(\alpha)\int _{b_k}\vphi } \\
 &= \sum_{k=1}^g \paren{-B_k(\alpha)A_k(\vphi) + A_k(\alpha) B_k)(\vphi)},
- \end{align*}
+ \end{eq}
  as desired.
 \end{proof}
 
 \begin{prop} \label{prop:Im-sum-bar}
 If $X$ has genus $g$ and $\omega \in \Omega(X)$ with $\omega \ne 0$, then
-\begin{align*}
+\begin{eq}
 \Im \sum _{k=1}^g A_k(\omega)\bar{B_k(\omega)} < 0.
-\end{align*}
+\end{eq}
 In particular, if all $a$-periods of $\omega$ vanish, then $\omega =0$.
 \end{prop}
 
 \begin{proof}
 Apply \Cref{lem:integral-is-sum-delta} to $\alpha = \omega$ and $\vphi = \bar \omega$, which are both closed 1-forms. By Stokes' theorem and the fundamental theorem of calculus, we have
-\begin{align*}
+\begin{eq}
 \int_{\partial \Delta}h \bar \omega = \int_\Delta dh \land \bar \omega =\int _X \omega \land \bar \omega.
-\end{align*}
+\end{eq}
 If $(U,z)$ is a local coordinate in $X$ and $z= x+iy$, $\omega = f\d z$ on $U$, $f \in \cO(U)$, then
-\begin{align*}
+\begin{eq}
 \int_U \omega \land \bar \omega = \int_U f\d z \land \bar f \d \bar z = \int_U \abs{f}^2 \d z \land d\bar z = -2i \int_U \abs{f}^2 \d x \land dy.
-\end{align*}
+\end{eq}
 Hence
-\begin{align*}
+\begin{eq}
 \frac{1}{2i}\int_X \omega \land \bar \omega < 0,
-\end{align*}
+\end{eq}
 unless $\omega \equiv 0$. Now \Cref{lem:integral-is-sum-delta} implies
-\begin{align*}
+\begin{eq}
 \frac{1}{2i}\int \omega \land \bar \omega = \frac{1}{2i} \sum_{k=1}^g \paren{A_k(\omega)\bar B_k(\omega) - B_k(\omega) \bar{A_k(\omega)}}=\Im \sum_{k=1}^g A_k(\omega) \bar{B_k(\omega)},
-\end{align*}
+\end{eq}
 proving the claim.
 \end{proof}
 
@@ -4377,50 +4377,50 @@ Let $\omega_1,\dots,\omega_g$ be a basis of $\Omega(X)$. Let $A_{jk}:=\int _{a_k
 
 \begin{proof}
 If $A_{j}$ is the $j\th$ row, namely
-\begin{align*}
+\begin{eq}
 A_j := \paren{\int_{a_1}\omega_j,\dots,\int _{a_g}\omega _j},
-\end{align*}
+\end{eq}
 then $\sum_{j=1}^g c_jA_j=0$ implies the $a$-periods of $\sum c_j\omega_j$ are all zero. Now since $\omega_1,\dots,\omega_g$ are linearly independent over $\C$, it follows that $c_1=\cdots = c_g=0$, proving the claim.
 \end{proof}
 
 \begin{rmk}
 This result implies that we can choose a basis $\omega_1,\dots,\omega_g$ of holomorphic 1-forms on $X$ such that 
-\begin{align*}
+\begin{eq}
 \int_{a_k}\omega _j = \delta_{kj} = \case{1 & k=j \\ 0 & k \neq j}
-\end{align*}
+\end{eq}
 for all $k,j$. That is, the matrix $\{A_{jk}\}$ is the identity. We call this a \term[]{normalized basis} of $\Omega(X)$, relative to the chosen basis of $a_j$'s and $b_j's$ of $H_1(X,\Z)$.
 \end{rmk}
 
 \begin{thm}[Riemann's Bilinear Relations Theorem]
 Let $\omega_1,\dots,\omega_g$ be a normalized basis of $\Omega(X)$, so $\int_{a_k}\omega _j = \delta_{kj}$ for all $k,j$. Let
-\begin{align*}
+\begin{eq}
 B:= \brax{B_{jk}}_{1\leq j,k \le g} \qquad B_{jk}= \int_{b_k}\omega _j
-\end{align*}
+\end{eq}
 be the matrix of $b$-periods. Then $B^t =B$, and $\Im(B)$ is positive definite.
 \end{thm}
 
 \begin{proof}
 Set $h_j(P) := \int_{P_0}^P \omega _j$ as before. By Stokes' theorem,
-\begin{align*}
+\begin{eq}
 \int_{\partial \Delta} h_j\omega_k = \int_X \omega_j \land \omega _k = 0,
-\end{align*}
+\end{eq}
 because locally $\omega_j = f_j\d z$ and $\omega_k=f_k\d z$, so $dz \land dz =0$.
 
 Observe \Cref{lem:integral-is-sum-delta} gives
-\begin{align*}
+\begin{eq}
 \int_{\partial \Delta}h_j \omega _k &= \sum_{\nu=1}^g \paren{A_\nu(\omega_j)B_\nu (\omega_k) -B_\nu(\omega_j) A_\nu(\omega_k)} \\
 &= B_j(\omega _k)-B_k(\omega_j),
-\end{align*}
+\end{eq}
 hence $B=B^t$.
 
 Now fix $c_1,\dots,c_g \in \R$, not all zero, and set $\omega := \sum_{k=1}^g c_k\omega_k$. Then \Cref{prop:Im-sum-bar} implies
-\begin{align*}
+\begin{eq}
 \Im \paren{ \sum_{\nu=1}^g A_\nu\paren{\sum c_k\omega_k} \bar{B_\nu \paren{\sum c_k\omega _k}} } < 0,
-\end{align*}
+\end{eq}
 thus
-\begin{align*}
+\begin{eq}
 \Im \paren{ \sum_{\nu, k} c_\nu c_k \bar{B_{\nu k}} } < 0 \implies \Im\paren{\sum_{\nu,k}c_\nu c_k B_{\nu k}} > 0
-\end{align*}
+\end{eq}
 as desired.
 \end{proof}
 
@@ -4430,9 +4430,9 @@ as desired.
 \term[]{Abelian differential} is an old term for meromorphic 1-forms on $X$.
 \begin{itemize}
 \item An abelian differential of the \term[]{first kind} is just a holomorphic 1-form.
-\item Given $P \in X$, an integer $n \ge 1$, and a coordinate chart $(U,z)$ at $P$ with $z(P)=0$, there exists a unique meromorphic 1-form $\omega_P^{(n)}$ on $X$, holomorphic on $X \sm \{p \}$ such that \begin{align*}
+\item Given $P \in X$, an integer $n \ge 1$, and a coordinate chart $(U,z)$ at $P$ with $z(P)=0$, there exists a unique meromorphic 1-form $\omega_P^{(n)}$ on $X$, holomorphic on $X \sm \{p \}$ such that \begin{eq}
 \omega_P^{(n)} - \frac{dz}{z^{n+1}}
-\end{align*}
+\end{eq}
 is holomorphic, and the $a$-periods of $\omega_P^{(n)}$ are zero. We call $\omega_{P}^{(n)}$ a normalized abelian differential of the \term[]{second kind}.
 \item Given distinct points $P,Q$ on $X$,there exists a meromorphic 1-form $\vphi$ on $X$ with simple poles at $P$ and $Q$, where $\res_P(\vphi)=1$ and $\res_P(\vphi)=-1$. This follows by Mittag-Leffler for 1-forms (\Cref{thm:mittag-leffler-forms}). Now by \Cref{cor:matrix-of-a-periods-is-invertible}, there exists $\vphi' \in \Omega(X)$ such that the $a$-periods of $\omega_{PQ} :=\vphi + \vphi'$ are all zero. The resulting form $\omega_{PQ}$ is uniquely determined, and is called a normalized abelian differential of the \term[]{third kind}.
 \end{itemize}
@@ -4444,30 +4444,30 @@ Any meromorphic 1-form on $X$ is a linear combination of abelian differentials o
 Let $\{\omega_j\}$, $j=1,\dots,g$ be a normalized basis of $\Omega(X)$, and let $\omega_P^{(n)}$ and $\omega_{PQ}$ be normalized abelian differentials of the second and third kind respectively. Then,
 \begin{enumerate}[(1)]
  
-\item We have \begin{align*}
+\item We have \begin{eq}
 \int_{b_k}\omega_{PQ}=2\pi i \int_Q^P \omega_k,
-\end{align*} where the integral is taken along a curve joining $P$ to $Q$ in $X \sm \bigcup (a_j\cup b_j)$.
-\item If $(U,z)$ is the coordinate chart at $P$ used to define $\omega_P^{(n)}$, and $\omega_k = f_k \d z$, we have \begin{align*}
+\end{eq} where the integral is taken along a curve joining $P$ to $Q$ in $X \sm \bigcup (a_j\cup b_j)$.
+\item If $(U,z)$ is the coordinate chart at $P$ used to define $\omega_P^{(n)}$, and $\omega_k = f_k \d z$, we have \begin{eq}
 \int_{b_k}\omega_P^{(n)} = \frac{2\pi i }{n!} f_k^{(n-1)} (P)
-\end{align*}
+\end{eq}
 \end{enumerate}
 \end{thm}
 
 \begin{proof}
-We identify $X \sm (a_j \cup b_j)$ with a convex polygon $\Delta$ as before, and set $h_k(x) = \int_{P_0}^x \omega _k$, where $P_0$ is a fixed point in $\mathring \Delta$, and the integral is taken along any path in $\Delta$. Now \Cref{lem:integral-is-sum-delta} implies \begin{align*}
+We identify $X \sm (a_j \cup b_j)$ with a convex polygon $\Delta$ as before, and set $h_k(x) = \int_{P_0}^x \omega _k$, where $P_0$ is a fixed point in $\mathring \Delta$, and the integral is taken along any path in $\Delta$. Now \Cref{lem:integral-is-sum-delta} implies \begin{eq}
 \int_{\partial \Delta} h_k\omega_{PQ} &= \sum_{\nu} \paren{A_{\nu}(\omega_k)B_\nu (\omega_{PQ}) -B_{\nu} (\omega_k) A_\nu (\omega_{PQ}) } \\
 &= B_k(\omega_{PQ}) = \int_{b_k}\omega_{PQ}.
-\end{align*}
-On the other hand, since $\Delta$ is simply connected and $\omega_{PQ}$ has residue $1$ at $P$ and $-1$ at $Q$, the residue theorem yields \begin{align*}
+\end{eq}
+On the other hand, since $\Delta$ is simply connected and $\omega_{PQ}$ has residue $1$ at $P$ and $-1$ at $Q$, the residue theorem yields \begin{eq}
 \int_{\partial \Delta} h_k \omega_{PQ} = 2\pi i \paren{h_k(P)-h_k(Q)} = 2\pi i \int_Q^P \omega_k.
-\end{align*}
+\end{eq}
 This proves (1). The prove of (2) is similar:
-\begin{align*}
+\begin{eq}
 \int_{b_k}\omega_P^{(n)} &= \int_{\partial \Delta}h_k\omega_P^{(n)} = 2\pi i \Res_P \paren{h_k\omega_P^{(n)}} \\
 &= 2\pi i \Res_P \paren{ h_k(z) \frac{dz}{z^{n+1}} } \\
 &= 2\pi i \frac{1}{n!} \paren{\frac{d}{dz}}^n h_k(z)\biggl |_{z=P} \\
 &= \frac{2\pi i }{n!}f_k^{(n-1)}(P)
-\end{align*}
+\end{eq}
 since $dh_k/dz = f_k$ near $P$.
 \end{proof}
 
@@ -4483,17 +4483,17 @@ Now we want to generalize this for $g>1$. Observe in particular that the second 
 
 Let $X$ be a compact Riemann surface of genus $g \ge 1$, and let $\omega_1,\dots,\omega_g$ be a normalized basis of $\Omega(X)$. Define $\Lambda \le \C^g$ to be the subgroup of all vectors $\lambda_\gamma := \paren{ \int_\gamma \omega_1,\dots,\int_\gamma \omega _g}$ for $\gamma \in H_1(X,\Z)$. We claim $\Lambda$ is a lattice in $\C^g$.
 
-Note that $\lambda_{a_k}=e_k = \paren{0,\dots,0,1_k,0\dots,0}$ and \begin{align*}
+Note that $\lambda_{a_k}=e_k = \paren{0,\dots,0,1_k,0\dots,0}$ and \begin{eq}
 \lambda_{b_k}=\paren{\int_{b_k}\omega _1 ,\dots ,\int_{b_k} \omega_g}= B_k
-\end{align*}
+\end{eq}
 are the columns of the matrix $B = (B_{jk})$ with $B_{jk}:= \int_{b_k}\omega _j$. Since $\Im B$ is positive definite, we deduce that the vectors $\brax{e_1,\dots,e_g,B_1,\dots,B_g}$ are linearly independent over $\R$. Since $\{a_k,b_k\}_k$ generate $H_1(X,\Z)$, we have $\Lambda = \Z e_1 +\cdots + \Z e_g +\Z B_1 + \cdots + \Z B_g$. Hence $\Lambda$ is a lattice in $\C^g$, so $\C^g/\Lambda$ is compact.
 
 \begin{defn}
 The \term[]{Jacobian} \term[]{$\Jac(X)$} of $X$ is the torus quotient $\C^g /\Lambda$.
 
-There is also, as always, a more intrinsic definition: \begin{align*}
+There is also, as always, a more intrinsic definition: \begin{eq}
 \Jac(X) := \frac{H^0(X,\Omega)^*}{\Im H_1(X,\Z)}.
-\end{align*}
+\end{eq}
 \end{defn}
 
 
@@ -4501,9 +4501,9 @@ We see this as follows; $H^0(X,\Omega)^* \simeq H^1(X,\cO)$ by Serre duality \Cr
 
 \begin{defn}
 Fix a base point $p_0 \in X$. The \term[]{Abel-Jacobi} map $A:X \to \Jac(X)$ is defined by
-\begin{align*}
+\begin{eq}
 A(P) := \paren{\int_{P_0}^P\omega_1,\dots,\int_{P_0}^P \omega_g} \mod \Lambda,
-\end{align*}
+\end{eq}
 where the integrals are taken with respect to a chosen curve from $P_0$ to $P$. 
 \end{defn}
 
@@ -4524,19 +4524,22 @@ Suppose $D \in \Div(X)$ with $\deg D = 0$. Then $D$ is linearly equivalent to ze
 \end{thm}
 
 Let $\Div^0(X)$ denote the set of divisors of degree zero on $X$, and $\Pic^0(X)= \Div^0(X)/P(X)$, where $P(X)$ is the subgroup of degree zero divisors $D \sim 0$. Then Abel's Theorem states that the homomorphism $A:\Div^0(X) \to \Jac(X)$ has kernel $P(X)$. Hence the induced map $A:\Pic^0(X) \to \Jac(X)$ is injective. Later, we will prove this $A$ is surjective, so we have the short exact sequence
-\begin{align*}
+\begin{eq}
 0 \to \Pic^0(X) \to \Div^0(X) \to \Jac(X) \to 0.
-\end{align*}
+\end{eq}
 
 \begin{notethm*}[Recall]
 $\Pic(X)=\Div(X)/ \sim$ is isomorphic to the group of line bundles $L \to X$, up to isomorphism. Hence $\Pic^0(X)$ is equivalent to the set of isomorphism classes of line bundles of degree $0$. In other words, we have
-\begin{align*}
+\begin{eq}
 0 \to \Pic^0(X) \to \Pic(X) \to \Z \to 0,
-\end{align*}
+\end{eq}
 and
-\begin{align*}
+\begin{eq}
 \Pic(X) \equiv \coprod_{d \in \Z} \Pic^d(X).
-\end{align*}
+\end{eq}
 \end{notethm*}
+
+
+
 
 \end{document}
