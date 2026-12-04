@@ -2365,6 +2365,182 @@ Let $X$ be a CW-complex with skeleton $X^k$. Then
 Prove this.
 \end{exercise}
 
+Observe that we have the following maps:
+% https://q.uiver.app/#q=WzAsNSxbMCwxLCJIX2soWF5rLFhee2stMX0pIl0sWzEsMCwiSF97ay0xfShYXntrLTF9KSJdLFsyLDEsIkhfe2stMX0oWF57ay0xfSxYXntrLTJ9KSJdLFszLDIsIkhfe2stMn0oWF57ay0yfSkiXSxbNCwxLCJIX2soWF57ay0yfSxYXntrLTN9KSJdLFswLDEsImRfayJdLFsxLDIsInBfe2stMX0iXSxbMiwzLCJkX3trLTJ9Il0sWzMsNCwicF9rIl1d
+\[\begin{tikzcd}[ampersand replacement=\&,cramped]
+	\& {H_{k-1}(X^{k-1})} \&\&\& \\
+	{H_k(X^k,X^{k-1})} \&\& {H_{k-1}(X^{k-1},X^{k-2})} \&\& {H_k(X^{k-2},X^{k-3})} \\
+	\&\&\& {H_{k-2}(X^{k-2})}
+	\arrow["{p_{k-1}}", from=1-2, to=2-3]
+	\arrow["{d_k}", from=2-1, to=1-2]
+	\arrow["{d_{k-2}}", from=2-3, to=3-4]
+	\arrow["{p_k}", from=3-4, to=2-5]
+\end{tikzcd}\]
+So we may define the composed maps
+% https://q.uiver.app/#q=WzAsNSxbMCwxLCJIX2soWF5rLFhee2stMX0pIl0sWzEsMCwiSF97ay0xfShYXntrLTF9KSJdLFsyLDEsIkhfe2stMX0oWF57ay0xfSxYXntrLTJ9KSJdLFszLDIsIkhfe2stMn0oWF57ay0yfSkiXSxbNCwxLCJIX2soWF57ay0yfSxYXntrLTN9KSJdLFswLDEsImRfayJdLFsxLDIsInBfe2stMX0iXSxbMiwzLCJkX3trLTJ9Il0sWzMsNCwicF9rIl0sWzAsMiwiXFxwYXJ0aWFsX3trfSIsMCx7ImNvbG91ciI6WzI0MCw2MCw2MF19LFsyNDAsNjAsNjAsMV1dLFsyLDQsIlxccGFydGlhbF97ay0xfSIsMCx7ImNvbG91ciI6WzI0MCw2MCw2MF19LFsyNDAsNjAsNjAsMV1dXQ==
+\[\begin{tikzcd}[ampersand replacement=\&,cramped]
+	\& {H_{k-1}(X^{k-1})} \&\&\& \\
+	{H_k(X^k,X^{k-1})} \&\& {H_{k-1}(X^{k-1},X^{k-2})} \&\& {H_k(X^{k-2},X^{k-3})} \\
+	\&\&\& {H_{k-2}(X^{k-2})}
+	\arrow["{p_{k-1}}", from=1-2, to=2-3]
+	\arrow["{d_k}", from=2-1, to=1-2]
+	\arrow["{\partial_{k}}", color={rgb,255:red,92;green,92;blue,214}, from=2-1, to=2-3]
+	\arrow["{\partial_{k-1}}", color={rgb,255:red,92;green,92;blue,214}, from=2-3, to=2-5]
+	\arrow["{d_{k-2}}", from=2-3, to=3-4]
+	\arrow["{p_k}", from=3-4, to=2-5]
+\end{tikzcd}\]
+
+\begin{rmk}
+With $ \partial_k $ defined as above, we have
+\begin{eq}
+\partial _{k-1} \circ \partial _k = 0
+\end{eq}
+\end{rmk}
+
+\begin{proof}
+The $ p_{k-1} $ and $ d_{k-1} $ are in a long exact sequence, hence $ p_{k-1} \circ d_{k-1}=0 $.
+\end{proof}
+
+\begin{defn}
+The cellular chain complex of a CW complex $ X $ with skeleton $ X^k $ is
+\begin{eq}
+\brax{ \{ H_k( X^k,X^{k-1} ) \}, \{ \partial_k \} }
+\end{eq}
+defined above. The \term[]{cellular homology group} of $ X $ is
+\begin{eq}
+H_k^{\CW}( X ) := \frac{\ker \partial_k}{\Img \partial_{k+1}}
+\end{eq}
+\end{defn}
+
+\begin{thm}
+\begin{eq}
+H_k^{\CW}( X ) \simeq H_k( X )
+\end{eq}
+\end{thm}
+
+\begin{proof}
+We expand the diagram from above:
+% https://q.uiver.app/#q=WzAsNyxbMCwzLCJIX2soWF5rLFhee2stMX0pIl0sWzEsMiwiSF97ay0xfShYXntrLTF9KSJdLFsyLDMsIkhfe2stMX0oWF57ay0xfSxYXntrLTJ9KSJdLFszLDQsIkhfe2stMn0oWF57ay0yfSkiXSxbNCwzLCJIX2soWF57ay0yfSxYXntrLTN9KSJdLFsyLDEsIlxcb3ZyYnJ7SF97ay0xfShYXmspfXtIX3trLTF9KFgpfSJdLFszLDAsIlxcb3ZyYnJ7SF97ay0xfShYXmssWF57ay0xfSl9ezB9Il0sWzAsMSwiZF9rIl0sWzEsMiwicF97ay0xfSJdLFsyLDMsImRfe2stMn0iXSxbMyw0LCJwX2siXSxbMCwyLCJcXHBhcnRpYWxfe2t9IiwwLHsiY29sb3VyIjpbMjQwLDYwLDYwXX0sWzI0MCw2MCw2MCwxXV0sWzIsNCwiXFxwYXJ0aWFsX3trLTF9IiwwLHsiY29sb3VyIjpbMjQwLDYwLDYwXX0sWzI0MCw2MCw2MCwxXV0sWzEsNSwiaV97ay0xfSJdLFs1LDZdXQ==
+\[\begin{tikzcd}[ampersand replacement=\&,cramped,column sep=small,row sep=scriptsize]
+	\&\&\& {\ovrbr{H_{k-1}(X^k,X^{k-1})}{0}} \& \\
+	\&\& {\ovrbr{H_{k-1}(X^k)}{H_{k-1}(X)}} \\
+	\& {H_{k-1}(X^{k-1})} \\
+	{H_k(X^k,X^{k-1})} \&\& {H_{k-1}(X^{k-1},X^{k-2})} \&\& {H_k(X^{k-2},X^{k-3})} \\
+	\&\&\& {H_{k-2}(X^{k-2})}
+	\arrow[from=2-3, to=1-4]
+	\arrow["{i_{k-1}}", from=3-2, to=2-3]
+	\arrow["{p_{k-1}}", from=3-2, to=4-3]
+	\arrow["{d_k}", from=4-1, to=3-2]
+	\arrow["{\partial_{k}}", color={rgb,255:red,92;green,92;blue,214}, from=4-1, to=4-3]
+	\arrow["{\partial_{k-1}}", color={rgb,255:red,92;green,92;blue,214}, from=4-3, to=4-5]
+	\arrow["{d_{k-2}}", from=4-3, to=5-4]
+	\arrow["{p_k}", from=5-4, to=4-5]
+\end{tikzcd}\]
+It follows that
+\begin{eq}
+H_{k-1}( X ) \simeq \frac{H_{k-1}( X_{k-1} )}{\ker ( i_{k-1} )} = \frac{H_{k-1}( X_{k-1} )}{\Img(d_k)}.
+\end{eq}
+Now observe
+% https://q.uiver.app/#q=WzAsOCxbMCwzLCJIX2soWF5rLFhee2stMX0pIl0sWzEsMiwiSF97ay0xfShYXntrLTF9KSJdLFsyLDMsIkhfe2stMX0oWF57ay0xfSxYXntrLTJ9KSJdLFszLDQsIkhfe2stMn0oWF57ay0yfSkiXSxbNCwzLCJIX2soWF57ay0yfSxYXntrLTN9KSJdLFsyLDEsIntIX3trLTF9KFgpfSJdLFszLDAsInswfSJdLFswLDEsIlxcb3ZyYnJ7SF97ay0xfShYXntrLTJ9KX17MH0iLFsyNDAsNjAsNjAsMV1dLFswLDEsImRfayJdLFsxLDIsInBfe2stMX0iLDAseyJjb2xvdXIiOlsyNDAsNjAsNjBdLCJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJob29rIiwic2lkZSI6InRvcCJ9fX0sWzI0MCw2MCw2MCwxXV0sWzIsMywiZF97ay0yfSJdLFszLDQsInBfayJdLFswLDIsIlxccGFydGlhbF97a30iXSxbMiw0LCJcXHBhcnRpYWxfe2stMX0iXSxbMSw1LCJpX3trLTF9Il0sWzUsNl0sWzcsMSwiIiwwLHsiY29sb3VyIjpbMjQwLDYwLDYwXX1dXQ==
+\[\begin{tikzcd}[ampersand replacement=\&,cramped,column sep=small,row sep=scriptsize]
+	\&\&\& {{0}} \& \\
+	\textcolor{rgb,255:red,92;green,92;blue,214}{{\ovrbr{H_{k-1}(X^{k-2})}{0}}} \&\& {{H_{k-1}(X)}} \\
+	\& {H_{k-1}(X^{k-1})} \\
+	{H_k(X^k,X^{k-1})} \&\& {H_{k-1}(X^{k-1},X^{k-2})} \&\& {H_k(X^{k-2},X^{k-3})} \\
+	\&\&\& {H_{k-2}(X^{k-2})}
+	\arrow[color={rgb,255:red,92;green,92;blue,214}, from=2-1, to=3-2]
+	\arrow[from=2-3, to=1-4]
+	\arrow["{i_{k-1}}", from=3-2, to=2-3]
+	\arrow["{p_{k-1}}", color={rgb,255:red,92;green,92;blue,214}, hook, from=3-2, to=4-3]
+	\arrow["{d_k}", from=4-1, to=3-2]
+	\arrow["{\partial_{k}}", from=4-1, to=4-3]
+	\arrow["{\partial_{k-1}}", from=4-3, to=4-5]
+	\arrow["{d_{k-2}}", from=4-3, to=5-4]
+	\arrow["{p_k}", from=5-4, to=4-5]
+\end{tikzcd}\]
+
+so $ p_{k-1} $ is injective, and
+\begin{eq}
+\frac{H_{k-1}( X_{k-1} )}{\Img(d_k)} \simeq \frac{\Img(p_{k-1})}{\Img(\partial _k)} \simeq \frac{\ker(d_{k-1})}{\Img(\partial _k)}.
+\end{eq}
+Next,
+% https://q.uiver.app/#q=WzAsOSxbMCwzLCJIX2soWF5rLFhee2stMX0pIl0sWzEsMiwiSF97ay0xfShYXntrLTF9KSJdLFsyLDMsIkhfe2stMX0oWF57ay0xfSxYXntrLTJ9KSJdLFszLDQsIkhfe2stMn0oWF57ay0yfSkiXSxbNCwzLCJIX2soWF57ay0yfSxYXntrLTN9KSJdLFsyLDEsIntIX3trLTF9KFgpfSJdLFszLDAsInswfSJdLFswLDEsIjAiXSxbMiw1LCJcXHVuZGJye0hfe2stMn0oWF57ay0zfSl9ezB9IixbMjQwLDYwLDYwLDFdXSxbMCwxLCJkX2siXSxbMSwyLCJwX3trLTF9IiwwLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiaG9vayIsInNpZGUiOiJ0b3AifX19XSxbMiwzLCJkX3trLTJ9Il0sWzMsNCwicF97ay0yfSJdLFswLDIsIlxccGFydGlhbF97a30iXSxbMiw0LCJcXHBhcnRpYWxfe2stMX0iXSxbMSw1LCJpX3trLTF9Il0sWzUsNl0sWzcsMV0sWzgsMywiIiwwLHsiY29sb3VyIjpbMjQwLDYwLDYwXX1dXQ==
+\[\begin{tikzcd}[ampersand replacement=\&,cramped,column sep=small,row sep=scriptsize]
+	\&\&\& {{0}} \& \\
+	0 \&\& {{H_{k-1}(X)}} \\
+	\& {H_{k-1}(X^{k-1})} \\
+	{H_k(X^k,X^{k-1})} \&\& {H_{k-1}(X^{k-1},X^{k-2})} \&\& {H_k(X^{k-2},X^{k-3})} \\
+	\&\&\& {H_{k-2}(X^{k-2})} \\
+	\&\& \textcolor{rgb,255:red,92;green,92;blue,214}{{\undbr{H_{k-2}(X^{k-3})}{0}}}
+	\arrow[from=2-1, to=3-2]
+	\arrow[from=2-3, to=1-4]
+	\arrow["{i_{k-1}}", from=3-2, to=2-3]
+	\arrow["{p_{k-1}}", hook, from=3-2, to=4-3]
+	\arrow["{d_k}", from=4-1, to=3-2]
+	\arrow["{\partial_{k}}", from=4-1, to=4-3]
+	\arrow["{\partial_{k-1}}", from=4-3, to=4-5]
+	\arrow["{d_{k-2}}", from=4-3, to=5-4]
+	\arrow["{p_{k-2}}", from=5-4, to=4-5]
+	\arrow[color={rgb,255:red,92;green,92;blue,214}, from=6-3, to=5-4]
+\end{tikzcd}\]
+so we conclude that
+\begin{eq}
+\cdots \simeq \frac{\ker ( \partial_{k-1} )}{ \Img(\partial_k) } = H_{k-1}^{\CW} 
+\end{eq}
+as desired
+\end{proof}
+
+\begin{cor}
+Suppose $ X $ is a CW complex with no cells in neighboring dimensions. Then $ H_n( X ) $ is the free abelian group over the $ n $-cells for all $ n $. In particular,
+\begin{eq}
+H_k( \C\P^n ) =
+\begin{cases}
+\Z & k \text{ even}, k \le 2n, \\ 0 & \otherwise.
+\end{cases}
+\end{eq}
+\end{cor}
+
+\begin{cor}
+If $ X $ has at most $ n( k ) < \infty $ $ k $-cells, then $ H_k( X^k ) $ is generated by at most $ n( k ) $ elements.
+\end{cor}
+
+\begin{defn}
+Let $ X $ be a finite CW complex with skelton $ X^k $. Denote by $ n( k ) $ the number of $ k $-cells. The \term[]{Euler characteristic} of $ X $ is 
+\begin{eq}
+\chi(X) = \sum_{k=0}^\infty ( -1 )^k n( k ).
+\end{eq}
+\end{defn}
+
+\begin{thm}[The Topological Invariance of the Euler Characteristic]
+\begin{eq}
+\chi(X) = \sum_{k=0}^\infty ( -1 )^k \rank(H_k( X )).
+\end{eq}
+\end{thm}
+
+\begin{proof}
+This is a direct application of the following lemma.
+\begin{lem}
+Let
+\begin{eq}
+C_n \arr[\partial_n] C_{n-1} \arr[\partial_{n-1}] \arr \cdots
+\end{eq}
+be a chain complex with $ C_1 $ a finitely generated abelian group. Then
+\begin{eq}
+\sum ( -1 )^k \rank(C_k) = \sum ( -1)^k \rank ( H_n( C_k ) ). \label{eq:rank-sum-equivalence-lemma}
+\end{eq}
+\end{lem}
+\begin{proof}
+We have $ Z_k:= \ker \partial _k \subset C_k$ and $ B_k := \Img(\partial_k) \subset C_{k-1} $, and $ H_k = Z_k/B_{k+1} $. Then
+\begin{eq}
+\rank(H_k) = \rank(Z_k)-\rank(B_{k+1}), \label{eq:rank-hk}
+\end{eq}
+but also
+\begin{eq}
+B_k \simeq \frac{C_k}{\ker \partial_k} = \frac{C_k}{Z_k}. \label{eq:rank-bk}
+\end{eq}
+Substituting \eqref{eq:rank-hk} and \eqref{eq:rank-bk} into \eqref{eq:rank-sum-equivalence-lemma} proves it. 
+\end{proof}
+\end{proof}
 
 
 \end{document}
