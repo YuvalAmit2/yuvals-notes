@@ -1,0 +1,15 @@
+% Made with TikZ Editor. Insert with \tikzfig{name} (tikzfig.sty).
+% Reopen this file in TikZ Editor to change it; edits made here by hand are not read back.
+%tikz-editor-scene {"version":1,"objects":[{"id":"mxdjk3pz-2a9srw","type":"path","style":{"stroke":"black","width":0.6,"dash":"solid","fill":null,"arrowStart":false,"arrowEnd":false},"closed":true,"pts":[{"x":-2,"y":2},{"x":2,"y":2},{"x":2,"y":-1},{"x":-2,"y":-1}],"parts":[{"at":2.5,"style":{"mid":-1}},{"at":0.5,"style":{"mid":1}},{"at":1.5,"style":{"mid":-1}},{"at":3.5,"style":{"mid":1}}],"cuts":[0,1,2,3]},{"id":"mxdjl0ma-2dg014","type":"label","style":{"stroke":"black","width":0.6,"dash":"solid","fill":null,"arrowStart":false,"arrowEnd":false},"p":{"x":2.5,"y":0.5},"text":"a","textMode":false,"anchor":"center","font":"","inkAt":{"x":2.5,"y":0.5}},{"id":"mxdjl2gy-2egk49","type":"label","style":{"stroke":"black","width":0.6,"dash":"solid","fill":null,"arrowStart":false,"arrowEnd":false},"p":{"x":-2.5,"y":0.5},"text":"a","textMode":false,"anchor":"center","font":"","inkAt":{"x":-2.5,"y":0.5}},{"id":"mxdjl4z7-2ffif0","type":"label","style":{"stroke":"black","width":0.6,"dash":"solid","fill":null,"arrowStart":false,"arrowEnd":false},"p":{"x":0,"y":-1.5},"text":"b","textMode":false,"anchor":"center","font":"","inkAt":{"x":0,"y":-1.5}},{"id":"mxdjl6km-2g4149","type":"label","style":{"stroke":"black","width":0.6,"dash":"solid","fill":null,"arrowStart":false,"arrowEnd":false},"p":{"x":0,"y":2.5},"text":"b","textMode":false,"anchor":"center","font":"","inkAt":{"x":0,"y":2.5}},{"id":"mxdjls7b-2h94gg","type":"label","style":{"stroke":"black","width":0.6,"dash":"solid","fill":null,"arrowStart":false,"arrowEnd":false},"p":{"x":0,"y":0.5},"text":"e","textMode":false,"anchor":"center","font":"","inkAt":{"x":0,"y":0.5}}]}
+\begin{tikzfigure}{4}{3}
+\path[draw,line width=0.6pt] (-2,2) -- (2,2) -- (2,-1) -- (-2,-1) -- (-2,2);
+\path[draw,line width=0.6pt,->] (-0.05,2) -- (0,2);
+\path[draw,line width=0.6pt,->] (2,0.45) -- (2,0.5);
+\path[draw,line width=0.6pt,->] (-0.05,-1) -- (0,-1);
+\path[draw,line width=0.6pt,->] (-2,0.45) -- (-2,0.5);
+\node[anchor=center,outer sep=0pt,align=center] at (2.5,0.5) {$a$};
+\node[anchor=center,outer sep=0pt,align=center] at (-2.5,0.5) {$a$};
+\node[anchor=center,outer sep=0pt,align=center] at (0,-1.5) {$b$};
+\node[anchor=center,outer sep=0pt,align=center] at (0,2.5) {$b$};
+\node[anchor=center,outer sep=0pt,align=center] at (0,0.5) {$e$};
+\end{tikzfigure}

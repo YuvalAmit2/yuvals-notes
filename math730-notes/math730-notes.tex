@@ -6,6 +6,8 @@
 \author{Notes by Yuval Amit}
 \date{Instructor: Or Hershkovitz \\ Fall 2026}
 
+\numberwithin{equation}{chapter}
+
 \begin{document}
 \maketitle
 
@@ -2365,6 +2367,8 @@ Let $X$ be a CW-complex with skeleton $X^k$. Then
 Prove this.
 \end{exercise}
 
+\section{Cellular Homology}
+
 Observe that we have the following maps:
 % https://q.uiver.app/#q=WzAsNSxbMCwxLCJIX2soWF5rLFhee2stMX0pIl0sWzEsMCwiSF97ay0xfShYXntrLTF9KSJdLFsyLDEsIkhfe2stMX0oWF57ay0xfSxYXntrLTJ9KSJdLFszLDIsIkhfe2stMn0oWF57ay0yfSkiXSxbNCwxLCJIX2soWF57ay0yfSxYXntrLTN9KSJdLFswLDEsImRfayJdLFsxLDIsInBfe2stMX0iXSxbMiwzLCJkX3trLTJ9Il0sWzMsNCwicF9rIl1d
 \[\begin{tikzcd}[ampersand replacement=\&,cramped]
@@ -2519,10 +2523,13 @@ Let $ X $ be a finite CW complex with skelton $ X^k $. Denote by $ n( k ) $ the 
 
 \begin{proof}
 This is a direct application of the following lemma.
+\end{proof}
+
+
 \begin{lem}
 Let
 \begin{eq}
-C_n \arr[\partial_n] C_{n-1} \arr[\partial_{n-1}] \arr \cdots
+C_n \arr[\partial_n] C_{n-1} \arr[\partial_{n-1}] \cdots
 \end{eq}
 be a chain complex with $ C_1 $ a finitely generated abelian group. Then
 \begin{eq}
@@ -2540,7 +2547,40 @@ B_k \simeq \frac{C_k}{\ker \partial_k} = \frac{C_k}{Z_k}. \label{eq:rank-bk}
 \end{eq}
 Substituting \eqref{eq:rank-hk} and \eqref{eq:rank-bk} into \eqref{eq:rank-sum-equivalence-lemma} proves it. 
 \end{proof}
-\end{proof}
+
+
+\begin{thm}
+Let $X$ be a CW complex with an $n$-cell $e_{\alpha}^{n}$ and, for any $(n-1)$-cell $e_{\beta}^{n-1}$ consider the composition
+\begin{eq}
+S_{\alpha}^{n-1} \to X^{n-1} \to S_{\beta}^{n-1}
+\end{eq}
+of the attatching map of $e_{\alpha}^{n}$ with the quotient map collapsing $X^{n-1}\sm e_{\beta}^{n-1}$ to a point. Let $d_{\alpha \beta}$ be the degree of this composed map. Then
+\begin{eq}
+d_{n}(e_{\alpha}^{n}) = \sum_{\beta} d_{\alpha\beta}e_{\beta}^{n-1}.
+\end{eq}
+\end{thm}
+
+\begin{ex}
+Consider the torus.
+
+\tikzfig{figure-01}
+
+Not sure about this example either. Will fix!
+\end{ex}
+
+\begin{ex}
+We compute the homologies of $\R\P^{n}$, which has a $1$-cell in each dimension, and a $k$-skeleton $\R\P^{k}$.
+
+\tikzfig{figure-02}
+
+We claim that when $k$ is even, $\partial_{k}(e_{k})=2e_{k-1}$. When $k$ is odd, $\partial_{k}(e_{k})=0$. If $N$ is the north pole of $e_{k-1}$, then
+\begin{eq}
+\paren{\vphi^{k}}^{-1}(\{N\}) = \{x,y\}
+\end{eq}
+Let $V$ be a neighborhood of $N$, and $U_{x}$, $U_{y}$ distinct neighborhoods of $x,y$ such that $U_{x}\to V$ and $U_{y}\to V$ are homeomorphisms. Then $\deg \vphi = \deg_{x}\vphi + \deg_{y}\vphi$
+
+
+\end{ex}
 
 
 
