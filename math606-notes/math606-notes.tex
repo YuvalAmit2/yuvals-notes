@@ -4704,6 +4704,23 @@ Then $(B(X),\norm{\cdot})$ is again a Banach space such that $\norm{ST}\le \norm
 In one complex variable, locally at $0$, any $f \in \cO_{\C,0}$ satisfies $f(z)= z^k h(z)$, where $h \in \cO_{\C,0}$, $h(0)\ne 0$ and $k:=\ord_0 f$. We need an analogue of this in more than one complex variable.
 \end{notethm}
 
+Consider $\C^n$ with coordinates $z_1,\dots,z_n$, and $\cO_{\C^n}$ is the sheaf of holomorphic functions on $\C^n$. The stalk $\cO_{\C^n,0}$ is the ring of germs of holomorphic functions at $0$, a \term[]{local ring}. A holomorphic germ $u$ at $0$ is a \term[]{unit} in $\cO_{\C^n,0} \iff$ there exists a germ $v$ at $0$ such that $uv = 1$. This is equivalent to $u(0) \ne 0$. Let $z'=(z_1,\dots,z_{n-1})$. 
+
+\begin{defn}
+A \term[]{Weierstrass polynomial} (in $z_n$) is a polynomial in $z_n$ of the form
+\begin{eq}
+P(z',z_n):= z_n^p + a_1(z')z_n^{p-1}+\cdots + a_p(z'),
+\end{eq}
+where $a_\nu (0) = 0$, and the coefficients $a_\nu (z')$ are holomorphic on a small disk around $0$ in $\C^{n-1}$.  
+\end{defn}
+
+\begin{thm}[Weierstrass Preparation Theorem]
+Let
+\begin{eq}
+D(0,\veps) := \prod_{i=1}^n D(0,\veps_i)
+\end{eq}
+be a polydisk around $0$ of polyradius $\veps = (\veps_1,\dots,\veps_n)$ in $\C^n$. Let $f:D(0,\veps) \to \C$ be holomorphic. Assume that $f$ is \term[]{regular} in $z_n$, means $f(0,\dots,0,z_n) \not \equiv 0$. Then there exists a unique $u(z)$ at $0$ (i.e a holomorphic germ at $0$) and a Weierstrass polynomial $P(z',z_n)$ in $z_n$ such that $f=uP$. Moreover, the unit $u$ and the Weierstrass polynomial $P$ are unique, and the integer $p$ is the order of the zero of $z_n \maps f(0,z_n)$ at $z_n =0$.
+\end{thm}
 
 
 
