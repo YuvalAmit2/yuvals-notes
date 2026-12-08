@@ -133,6 +133,15 @@ jobs:
             cp -r "$out" "_site/$course/html"
             rm -f "_site/$course/html/.yalatex-html"
           done
+          # visit counting, in the HTML versions only
+          node -e '
+            const fs = require("fs")
+            const snippet = fs.readFileSync(".github/analytics.html", "utf8")
+            for (const f of fs.globSync("_site/*/html/**/*.html")) {
+              const html = fs.readFileSync(f, "utf8")
+              fs.writeFileSync(f, html.replace("</head>", () => snippet + "</head>"))
+            }
+          '
           du -sh _site
 
       - uses: actions/upload-pages-artifact@v5
