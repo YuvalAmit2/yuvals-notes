@@ -4648,6 +4648,62 @@ A(ND) = \xi.
 \section{The Weierstrass Preparation and Division Theorems}
 
 
+We begin with some preliminaries
+\begin{thm}[Weierstrass' Theorem for $\C^n$]
+Let $\Omega \subset \C^n$ be open and $\{f_\nu\}$ be a sequence of holomorphic functions on $\Omega$ which converges uniformly on compact subsets of $\Omega$ to $f:\Omega \to \C$. Then $f$ is holomorphic on $\Omega$ and for every $\alpha = (\alpha_1,\dots,\alpha_n)\in \Z^n_{\ge 0}$, $D^\alpha f_\nu$ converges to $D^\alpha f$ as $\nu \to \infty$ uniformly on compact subsets of $\Omega$.
+\end{thm}
+
+\begin{proof}
+Fix $a \in \Omega$ and $\rho =(\rho_1,\dots,\rho_n)$ so that the closed polydisk
+\begin{eq}
+\bar D(a,\rho):= \prod_{i=1}^n \bar D (a_i,\rho_i)\subset \Omega,
+\end{eq}
+and let $|z_j-a_j| \le \frac{1}{2}\rho_j$ for $j \in \{1,\dots,n\}$. Now
+\begin{eq}
+f(z) = \lim_{\nu \to \infty} f_\nu(z) &= \lim_{\nu}\frac{1}{(2\pi i)^n} \int_{ \abs{\zeta_1-a_1}=\rho_1}\cdots \int _ {  \abs{\zeta_n-a_n}=\rho_n } \frac{f_\nu(\zeta)}{\prod_{j=1}^n (\zeta_j - z_j) }\d \zeta_1 \cdots d\zeta_n. \\
+&= \frac{1}{(2\pi i)^n} {\int\cdots \int}_{ \abs{\zeta_j-a_j}=\rho_j} \frac{f(\zeta)}{\prod_{j=1}^n \paren{\zeta_j - z_j} }\d \zeta_1\cdots d\zeta_n.
+\end{eq}
+This implies, by writing
+\begin{eq}
+\prod (\zeta_j - z_j)^{-1} = \sum_{\alpha \ge 0} \prod_{j=1}^n \frac{(z_j-a_j)^{\alpha_j}}{(\zeta_j - a_j)^{\alpha_j + 1}},
+\end{eq}
+that
+\begin{eq}
+f(z) = \sum_{\alpha \ge 0} c_\alpha (z-a)^\alpha
+\end{eq}
+in a neighborhood of $a$, where
+\begin{eq}
+c_\alpha := \frac{1}{(2\pi i )^n}\int \cdots \int \frac{f(\zeta)}{\prod(\zeta_j - a_j)^{\alpha_j+1}}\d \zeta_1\cdots \zeta_n,
+\end{eq}
+and hence $f$ is holomorphic. Moreover, for $\abs{z_j - a_j}\le \frac{1}{2}\rho _j$, 
+\begin{eq}
+\frac{1}{\alpha!} D^\alpha f(z) &= \frac{1}{(2\pi i )^n} \int \cdots \int \frac{f(\zeta)}{\prod (\zeta_j-z_j)^{\alpha _j + 1}} \d \zeta_1 \cdots d \zeta_n \\
+&= \lim_\nu \frac{1}{(2\pi i)^n} \int \cdots \int \frac{f_\nu (\zeta)}{\prod(\zeta_j-a_j)^{\alpha_j+1}}\d \zeta_1\cdots d\zeta_n\\
+&= \lim _\nu \frac{1}{\alpha!} D^\alpha f_\nu ( z ).
+\end{eq}
+\end{proof}
+
+\begin{defn}
+Recall that if $(X,\norm{\cdot})$ is a Banach space, a linear operator $T:X \to X$ is \term[]{bounded} if there exists an $M>0$ such that
+\begin{eq} \label{eq:bounded-banach-operator}
+\norm{T(x)} \le M\cdot \norm x,\quad \forall x \in X.
+\end{eq}
+
+Observe that \eqref{eq:bounded-banach-operator} holds if and only if $T : X \to X$ is continuous. The infimum of those valid constants $M$ is called the \term[]{norm} of $T$ denoted $\norm T$, and
+\begin{eq}
+\norm{T(x)} \le \norm{T}\cdot \norm{x}
+\end{eq}
+for all $x$. Write \term[]{$B(X)$} as
+\begin{eq}
+B(X):= \brax{T:X \to X \text{ bounded linear operators}}.
+\end{eq}
+Then $(B(X),\norm{\cdot})$ is again a Banach space such that $\norm{ST}\le \norm{S}\cdot \norm{T}$.
+\end{defn}
+
+\begin{notethm}[Motivation]
+In one complex variable, locally at $0$, any $f \in \cO_{\C,0}$ satisfies $f(z)= z^k h(z)$, where $h \in \cO_{\C,0}$, $h(0)\ne 0$ and $k:=\ord_0 f$. We need an analogue of this in more than one complex variable.
+\end{notethm}
+
 
 
 
