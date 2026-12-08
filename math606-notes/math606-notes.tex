@@ -4539,6 +4539,116 @@ and
 \end{eq}
 \end{notethm*}
 
+\begin{proof}[Proof of Abel's Theorem]
+The theorem states that if $P_{1},\dots,P_{r},Q_{1},\dots,Q_{r}$ are points on $X$ such that $P_{i} \neq Q_{j}$ for all $i,j$, then the necessary and sufficient condition that there exists a meromorphic function $f$ with $\sum P_{i}$ its divisor of zeros and $\sum Q_{i}$ its divisor of poles is that
+\begin{eq}
+\sum_{k=1}^{r}\int_{P_{0}}^{P} \vec w \equiv \sum_{k=1}^{r} \int _{P_{0}}^{Q_{k}} \vec w \pmod \Lambda  \label{eq:integ-sum-cong}
+\end{eq}
+where $\vec \omega = \paren{\omega_{1},\dots,\omega_{g}}$, and the integration is along some curves from $P_{0}$ to $P_{k}$ and from $P_{0}$ to $Q_{k}$ which, for each $k$, are the same for all $\omega_{j}$. Now note that \eqref{eq:integ-sum-cong} is equivalent to
+\begin{eq}
+\boxed{ \sum_{k=1}^{r}\int_{P_{k}}^{Q_{k}} \vec \omega \in \Lambda.  }
+\end{eq}
+To prove Abel's theorem, given $D \in \Div(X)$ with $\deg D = 0$, write $D = \sum_{k=1}^{r}(P_{k}-Q_{k})$. If there exists $f \in \cM(X)$ with $\div f = D$, then
+\begin{eq}
+\frac{df}{f} = \sum_{k=1}^{r}\omega_{P_{k}Q_{k}} + \sum_{\nu=1}^{g} c_{\nu}\omega_{n}
+\end{eq}
+with $c_{\nu} \in \C$ (this follows from the argument principle). Now note that
+\begin{eq}
+\int_{\gamma}\frac{df}{f}\in 2\pi i \Z
+\end{eq}
+for all closed curves $\gamma$, not passing through any of the points $P_{k}$ or $Q_{k}$. Conversely, suppose the $c_{\nu}\in \C$ are chose so that if
+\begin{eq}
+\vphi:= \sum_{k=1}^{r}\omega_{P_{k}Q_{k}} + \sum_{\nu=1}^{g}c_{\nu}\omega_{\nu}, 
+\end{eq}
+then
+\begin{eq}
+\int_{\gamma}\vphi \in 2\pi i \Z
+\end{eq}
+for all closed $\gamma$. Then $\div f = D$, where $f(P)=\exp(\int_{P_{0}}^{P}\vphi)$, which is well defined. Now assume $X$ is identified with the polygon $\Delta$ by cutting along the curves $a_{j}$ and $b_{j}$ which don't pass through $P_{k}$ or $Q_{k}$ for all $k$. We claim $\int_{\gamma}\vphi \in 2\pi i \Z$ for all closed curves $\gamma$ in $X \sm \bigcup_{k}\{P_{k},Q_{k}\}$ if and only if
+\begin{eq}
+A_{\nu}(\vphi) = \int_{a_{\nu}}\vphi \in 2 \pi i \Z \quad \text{and} \quad \int_{b_{\nu}} \vphi \in 2 \pi i \Z
+\end{eq} 
+for all $\nu = 1,\dots,g$. Indeed, if $C_{k}$ and $C_{k}'$ are small circles around $P_{k}$ and $Q_{k}$ respectively, then $\gamma$ is homologous to a linear combination of the $a_{\nu},b_{\nu},C_{k},C_{k}'$, and we have
+\begin{eq}
+\frac{1}{2 \pi i}\int_{C_{k}}\vphi = \pm 1 , \qquad \frac{1}{2\pi i}\int_{C_{k}'}\vphi = -1
+\end{eq}
+for all $k$.
+
+We claim that there exists $f \in \cM(X)$ with $\div f = D$ if and only if
+\begin{eq} \label{eq:big-box-period-condition}
+ \exists c_{\nu} \in \C \text{ such that if } \vphi := \sum_{k=1}^{r} \omega_{P_{k}Q_{k}}+\sum_{\nu=1}^{g}c_{\nu}w_{\nu}, \\ \text{ we have  } A_{\nu}(\vphi),B_{\nu}(\vphi)\in 2 \pi i \Z, \text{ for } \nu=1,2,\dots,g  
+\end{eq}
+Now $A_{\nu}(\vphi)= c_{\nu}$ since the $\omega_{P_{k}Q_{k}}$ are normalized so that their $a$ periods vanish, and $A_{\nu}(\omega_{\mu})=\delta_{\nu\mu}$. The reciprocity theorem implies
+\begin{eq}
+B_{\nu}(\vphi) = \sum_{k=1}^{r}2\pi i \int_{Q_{k}}^{P_{k}} \omega_{\nu} + \sum_{\mu=1}^{g}c_{\mu}B_{\mu \nu}.
+\end{eq}
+So $A_{\nu}(\vphi),B_{\nu}(\vphi)\in 2 \pi i \Z$ if and only if there exists integers $(n_{1},\dots,n_{g})$ and $(m_{1},\dots,m_{g})$ such that $2\pi i n_{\nu} = c_{\nu}$ and
+\begin{eq}
+\sum_{k=1}^{r}\int_{P_{k}}^{Q_{k}}\omega_{\nu} + \sum_{\mu=1}^{g}n_{\mu}B_{\mu \nu} = m_{\nu}, \quad \nu=1,\dots,g \iff \\
+\sum_{k=1}^{r} \int_{P_{k}}^{Q_{k}} \vec \omega = -\sum_{\mu=1}^{g}n_{\mu}B_{\mu}+\sum_{\mu=1}^{g}m_{\mu}e_{\mu},
+\end{eq}
+where $B_{\mu} = (B_{\mu_{1}},\dots,B_{\mu_{g}})$ and $e_{\mu}=(0,\dots,\ovrbr{1}{\mu},\dots,0)$. Since the $e_{\mu}$ and $B_\mu$ form a $\Z$-basis of $\Lambda$, we conclude that \eqref{eq:big-box-period-condition} holds $\iff$
+\begin{eq}
+\sum_{k=1}^{r}\int_{P_{k}}^{Q_{k}} \vec \omega \in \Lambda,
+\end{eq}
+which is condition \eqref{eq:integ-sum-cong}, and is equivalent to $A(D)=0$.
+\end{proof}
+
+\begin{thm}
+The Abel-Jacobi map $A:\Div(X)\to \Jac(X)$ induces an isomorphism of abelian groups $A:\Pic^{0}(X)\to \Jac(X)$.
+\end{thm}
+
+\begin{proof}
+From our previous discussion, it suffices to show that $A$ is surjective.
+
+\begin{lem} \label{lem:1-form-vanising}
+If $X$ is a Riemann surfaces of genus $g \ge 1$, then there exist $g$ distinct points $P_{1},\dots,P_{g}$ on $X$ such that every holomorphic 1-form $\omega$ which vanishes at all the $P_{j}$ is identically zero.
+\end{lem}
+
+\begin{proof}
+For $P \in X$, let
+\begin{eq}
+V_{P}:= \brax{\omega \in \Omega(X)\setbar \omega(P)=0 }.
+\end{eq}
+Then $V_{P}$ is a codimension 1 subspace of $\Omega(X)$. Since $\bigcap_{P \in X} V_{P}=\{0\}$ and $\dim_{\C}\Omega(X)=g$, then there exists $g$ points $P_{1},\dots,P_{g}\in X$ such that $V_{P_{1}}\cap \cdots \cap V_{P_{g}} = \{0\}$.
+\end{proof}
+Now choose points $P_{1},\dots,P_{g}$ as in \Cref{lem:1-form-vanising} and disjoint simply connection coordinate charts $(U_{j},z_{j})$ of $P_{j}$ and $z_{j}(P_{j})=0$, for all $j \in [1,g]$. Let $\omega_{i}=f_{ij}\d z_{j}$ on $U_{j}$. Now \Cref{lem:1-form-vanising} implies the matrix
+\begin{eq}
+\Phi := \brax{ f_{ij}(P_{j}) }_{1 \leq i,j \le g}
+\end{eq}
+has rank $g$. We define a map
+\begin{eq}
+F:U_{1} \times \cdots \times U_{g} &\to \C^{g} \\
+x = (x_{1},\dots,x_{g}) & \maps \paren{F_{1}(x),\dots,F_{g}(x)}
+\end{eq}
+where
+\begin{eq}
+F_{i}(x):= \sum_{j=1}^{g}\int_{P_{j}}^{x_{j}}\omega_{i},
+\end{eq}
+and the integral is along any curve $\gamma$ from $P_{j}$ to $x_{j}$ lying in $U_{j}$. The map $F$ is $\C$-differentiable with respect to $z_{1},\dots,z_{g}$ and has Jacobian matrix
+\begin{eq}
+J_{F}(x) = \paren{ \partder{F_{i}}{z_{j}}(x)  } = \paren{f_{ij}(x_{j})}.
+\end{eq}
+Therefore at the point $P=(P_{1},\dots,P_{g})$, we know $J_{F}(P)= \Phi$ has rank $g$, so is invertible. We now use the inverse function theorem (in several complex variables) to see that
+$W:= F(U_{1}\times \cdots \times U_{g})$
+is a neighborhood of $F(P)=0$. Now let $\zeta \in \Jac(X)$ be any point. Represent $\zeta$ by $\xi \in \C^g$. For $N \gg 0$, the vector $ \frac{1}{N}\xi \in W $. Hence there exists points $P_{j},x_{j}$ in $X$ and curves $\gamma_{j}$ from $P_{j}$ to $x_{j}$ such that if $c:=\gamma_{1}+\cdots + \gamma_{g}$ in $H_{1}(X,\Z)$, then
+\begin{eq}
+\paren{\int_{c}\omega_{1},\dots\int_{c}\omega_{g}}= F(x)=\frac{1}{N}\xi.
+\end{eq}
+Hence for the divisor $D = \partial c $, we have
+\begin{eq}
+A(D) = \frac{1}{N}\xi \pmod \Lambda,
+\end{eq}
+i.e 
+\begin{eq}
+A(ND) = \xi.
+\end{eq}
+\end{proof}
+
+\section{The Weierstrass Preparation and Division Theorems}
+
+
+
 
 
 
