@@ -2581,5 +2581,113 @@ Let $V$ be a neighborhood of $N$, and $U_{x}$, $U_{y}$ distinct neighborhoods of
 
 \end{ex}
 
+\section{Homology With Coefficients}
+
+\begin{defn}
+Let $G$ be an abelian group, and $X$ a space. Let \term[]{$C_n(X;G)$} $=\{\sum a_\alpha \sigma_\alpha\}$ be finite sums with $a_\alpha \in G$ and $\sigma_\alpha :\Delta^n \to X$ a $n$-simplex. The elements of $C_n(X;G)$ are called \term[]{$G$-chains}, and we define
+\begin{eq}
+\partial_n :C_n(X;G) &\to C_{n-1}(X;G), \\
+ \sum a_\alpha \sigma _\alpha & \maps \sum a_\alpha \partial (\sigma_\alpha).
+\end{eq}
+The \term[]{$n$-th homology of $X$ with coefficients in $G$} is once again $\ker (\partial_n)/\Img(\partial_{n+1})$.
+\end{defn}
+
+\begin{rmk}
+Everything works mostly the same for this homology, including
+\begin{itemize}
+\item homotopy invariance,
+\item long exact sequences,
+\item excision,
+\item cellular homology.
+\end{itemize}
+We also have some familiar equalities:
+\begin{eq}
+H_0(X;G) &=G \text{ if  } X \text{ is connected, } \\
+H_n(S^n;G) &\simeq G.
+\end{eq}
+\end{rmk}
+
+\begin{defn}
+When $G = \Z/p\Z$, then the homology is called \term[]{mod-$p$ homology}, and the degree is called the \term[]{mod-$p$ degree}.
+\end{defn}
+
+\begin{ex}
+We previously computed $H_k(\R\P^n;\Z)$. We now want to compute $H_k(\R\P^n;\Z/2\Z)$.
+
+Again, $X=\R\P^n$ has one cell in each dimension, and $X^k = \R\P^k$, with the attaching map:
+
+\tikzfig{figure-03}
+
+Now for the mod-2 cellular homology,
+\begin{eq}
+\partial _k(U_{k+1}) = \paren{\deg^{ \text{mod }2 }\vphi_{k+1}}  \cdot U_k
+\end{eq}
+Now $\vphi_{k+1}$ is a 2-to-1 map, and the degree is the sum of local degrees, and the local degrees must be invertivle elements of $G=\Z/2\Z$, hence they're both $1$, and we conclude that $\deg^{ \text{mod }2 }\vphi_{k+1} = 1+1=0$. Hence $\partial_{k+1}(U_{k+1})=0$. Now
+\begin{eq}
+H_k(\R\P^n;\Z/2\Z) \simeq H_k^{\CW}(\R\P^n ; \Z/2\Z),
+\end{eq}
+and we compute the cellular homology structure by
+\begin{eq}
+0 \to \Z/2\Z \arr[0] \Z/2\Z \arr[0]\Z/2\Z \arr[0] \cdots.
+\end{eq}
+We conclude that
+\begin{eq}
+H_k(\R\P^n, \Z/2\Z) = \begin{cases}
+\Z/2\Z & k \le n, \\ 0 & k>n.
+\end{cases}
+\end{eq}
+\end{ex}
+
+\begin{defn}
+Let $A_1,A_2$ be abelian groups. The \term[]{tensor product} of $A_1$ and $A_2$ is an abelian group \term[]{$A_1 \otimes A_2$} together with a bilinear map
+\begin{eq}
+\otimes : A_1 \times A_2 &\to A_1\otimes A_2 \\
+(a_1,a_1) & \mapsto a_1\otimes a_2
+\end{eq}
+with the following universal property: if $T:A_1\times A_2 \to B$  is bilnear, then there exists a unique map $\vphi:A_1\otimes A_2 \to B$ which makes the following diagram commute:
+
+\tikzfig{figure-04}
+\end{defn}
+
+\begin{ex}
+We compute some examples of tensor products:
+\begin{enumerate}
+\item $A \otimes \Z = A$
+\item $\Z/2\Z \otimes \Z/3\Z = 0$
+\item $\paren{\bigoplus A_i} \otimes B = \bigoplus (A_i \otimes B)$
+\end{enumerate}
+\end{ex}
+
+\begin{defn}
+Let $f_1:A_1 \to B_1$ and $f_2:A_2 \to B_2$ be homomorphisms of abelian groups, and observe that
+\begin{eq}
+(a_1,a_2) \mapsto f(a_1)\otimes f(a_2)
+\end{eq}
+is a bilinear map from $A_1 \times A_2 \to B_1 \otimes B_2$. Thus there is a unique homomorphism
+\begin{eq}
+f_1\otimes f_2 : A_1 \otimes A_2 \to B_1 \otimes B_2
+\end{eq}
+called the \term[]{induced map}.
+\end{defn}
+
+\begin{thm}
+We have
+\begin{eq}
+C_n(X;G) = C_n(X) \otimes G,
+\end{eq}
+and $\partial_n^G = \partial_n^\Z \otimes 1$
+\end{thm}
+
+\begin{prop}
+The tensor product is right exact. Namely, if
+\begin{eq}
+A_1 \to A_2 \to A_3 \to 0
+\end{eq}
+is exact, then
+\begin{eq}
+A_1 \otimes G \to A_2 \otimes G \to A_3 \otimes G \to 0
+\end{eq}
+is exact.
+\end{prop}
 
 \end{document}

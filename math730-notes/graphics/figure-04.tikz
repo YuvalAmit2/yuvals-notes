@@ -1,0 +1,13 @@
+% Made with TikZ Editor (a diagram). Insert with \tikzfig{name} (tikzfig.sty).
+% Reopen this file in TikZ Editor to change it; edits made here by hand are not read back.
+%tikz-editor-diagram {"version":1,"diagram":{"lattice":"square","colSep":1.9875,"rowSep":1.49375,"font":"","cells":[{"id":"mxgeoc0h-15xo5","r":2,"c":-2,"text":"A_1 \\times A_2"},{"id":"mxgeofzh-2jclo","r":2,"c":0,"text":"A_1 \\otimes A_2"},{"id":"mxgeoifx-3n222","r":4,"c":0,"text":"B"}],"arrows":[{"id":"mxgeon0r-4mt67","from":"mxgeoc0h-15xo5","to":"mxgeofzh-2jclo","style":{"color":"black","width":0.6,"line":"solid","start":"none","end":"arrow"},"labels":{},"pos":50,"offset":0,"curve":0,"shorten":[0,100]},{"id":"mxgeoo6i-50d3e","from":"mxgeoc0h-15xo5","to":"mxgeoifx-3n222","style":{"color":"black","width":0.6,"line":"solid","start":"none","end":"arrow"},"labels":{"right":{"text":"T"}},"pos":50,"offset":0,"curve":0,"shorten":[0,100]},{"id":"mxgeouc6-6t14d","from":"mxgeofzh-2jclo","to":"mxgeoifx-3n222","style":{"color":"black","width":0.6,"line":"dashed","start":"none","end":"arrow"},"labels":{"left":{"text":"\\exists ! \\vphi"}},"pos":50,"offset":0,"curve":0,"shorten":[0,100]}]}}
+\begin{tikzfigdiagram}{4.293}{2.988}
+\begin{tikzcd}[column sep=0pt,row sep=0pt]
+A_1 \times A_2 &[2.141\tikzfigunit,between origins]  &[2.152\tikzfigunit,between origins] A_1 \otimes A_2 \\[1.494\tikzfigunit,between origins]
+\\[1.494\tikzfigunit,between origins]
+&  & B
+\arrow[line width=0.6pt, from=1-1, to=1-3]
+\arrow["T"{swap}, line width=0.6pt, from=1-1, to=3-3]
+\arrow["\exists ! \vphi", dashed, line width=0.6pt, from=1-3, to=3-3]
+\end{tikzcd}
+\end{tikzfigdiagram}
