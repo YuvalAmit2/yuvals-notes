@@ -4649,7 +4649,7 @@ A(ND) = \xi.
 
 
 We begin with some preliminaries
-\begin{thm}[Weierstrass' Theorem for $\C^n$]
+\begin{thm}[Weierstrass' Theorem for $\C^n$] \label{weierstrass-theorem}
 Let $\Omega \subset \C^n$ be open and $\{f_\nu\}$ be a sequence of holomorphic functions on $\Omega$ which converges uniformly on compact subsets of $\Omega$ to $f:\Omega \to \C$. Then $f$ is holomorphic on $\Omega$ and for every $\alpha = (\alpha_1,\dots,\alpha_n)\in \Z^n_{\ge 0}$, $D^\alpha f_\nu$ converges to $D^\alpha f$ as $\nu \to \infty$ uniformly on compact subsets of $\Omega$.
 \end{thm}
 
@@ -4714,7 +4714,7 @@ P(z',z_n):= z_n^p + a_1(z')z_n^{p-1}+\cdots + a_p(z'),
 where $a_\nu (0) = 0$, and the coefficients $a_\nu (z')$ are holomorphic on a small disk around $0$ in $\C^{n-1}$.  
 \end{defn}
 
-\begin{thm}[Weierstrass Preparation Theorem]
+\begin{thm}[Weierstrass Preparation Theorem (WPT)] \label{thm:weierstrass-preparation-wpt}
 Let
 \begin{eq}
 D(0,\veps) := \prod_{i=1}^n D(0,\veps_i)
@@ -4722,7 +4722,142 @@ D(0,\veps) := \prod_{i=1}^n D(0,\veps_i)
 be a polydisk around $0$ of polyradius $\veps = (\veps_1,\dots,\veps_n)$ in $\C^n$. Let $f:D(0,\veps) \to \C$ be holomorphic. Assume that $f$ is \term[]{regular} in $z_n$, means $f(0,\dots,0,z_n) \not \equiv 0$. Then there exists a unique $u(z)$ at $0$ (i.e a holomorphic germ at $0$) and a Weierstrass polynomial $P(z',z_n)$ in $z_n$ such that $f=uP$. Moreover, the unit $u$ and the Weierstrass polynomial $P$ are unique, and the integer $p$ is the order of the zero of $z_n \maps f(0,z_n)$ at $z_n =0$.
 \end{thm}
 
+\begin{thm}[Weierstrass Division Theorem (WDT)] \label{thm:weierstrass-division-wdt}
+Let $f \in \cO_{ \C^n,0}$ be a holomorphic germ such that  $f(0,z_n)\not \equiv 0$. Then for any germ $g \in \cO_{\C^n,0}$, there exists a germ $q \in \cO_{\C^n,0}$ and a polynomial $r \in \cO_{\C^{n-1},0}[z_n]$ of degree $<p$ such that $g = qf+r$. Moreover, $q$ and $r$ are uniquely determined.
+\end{thm}
+
+In both theorems, the integer $p$ is the order of vanishing of $z_n \mapsto f(0,z_n)$ at $z_n = 0$.
+
+We will prove both theorems at the same time.
+
+\begin{proof}[Proofs]
+We first show that existence for WDT implies existence for WPT. Indeed, if $p$ is the order of vanishing of $f(0,z_n)$ at $z_n=0$, write
+\begin{eq}
+z_n^p = qf + \sum_{\nu=1}^p \beta_\nu(z')z_n^{p-\nu}.
+\end{eq}
+Then $\beta_\nu (0)=0$ by definition of $p$. Now take
+\begin{eq}
+\restr{\frac{\partial^P}{\partial z_n^P}}_{z=0}
+\end{eq}
+of both sides to get
+\begin{eq}
+p! = q(0)\partder[P]{f}{z_n}(0).
+\end{eq}
+Hence $q(0) \ne 0$, so $q$ is a unit at 0. Now divide by $q(z)$.
+
+The following proof of the WDT is due to Grauert and Remmert: Suppose $f \in \cO_{\C^n,0}$ and $f(0,z_n) \not \equiv 0$, with a zero of order $p$ at $z_n=0$. Write
+\begin{eq}
+f(z) = \sum_{\nu=0}^\infty f_\nu(z')z_n^\nu, \quad \text{so } f(0,z_n)=\sum_{\nu=0}^\infty f_\nu(0)z_n^\nu.
+\end{eq}
+By hypothesis, $f_\nu(0)=0$ for $\nu <p$, and $f_p(0) \ne 0$. Clearly, for the proof, we may divide $f$ by any unit in $\cO_{\C^{n-1},0}$. Therefore, replacing $f$ by $\frac{f(z)}{f_p(z')}$, we may assume that $f_\nu (0)=0$ for $\nu < p$ and $f_p(z')=1$. Hence we have
+\begin{eq}
+f(z) = \sum_{\nu<p}f_\nu(z')z_n^\nu + z_n^p + \sum_{\nu>p}f_\nu(z')z_n^\nu.
+\end{eq}
+Assume that the Taylor series for $f$ at $0$ converges on the polydisk $\abs{z_j}<\rho$ for some $\rho \in (0,1)$. Let $\vec r =(r_1,\dots,r_n)$, and consider the $\C$-vector space
+\begin{eq}
+B(\vec r) := \brax{ g = \sum_{\alpha \ge 0}c_\alpha z^\alpha \setbar \norm{g}_{\vec r} := \sum_\alpha |c_\alpha| r_1^{\alpha_1}\cdots r_n^{\alpha_n} < \infty  }.
+\end{eq}
+By Weierstrass' theorem (\Cref{weierstrass-theorem}), $(B(\vec r), \norm{\cdot}_{\vec r})$ is a Banach space. Since series of positive terms can be multiplied in any order we like,
+\begin{eq}
+\norm{g_1g_2}_{\vec r} \le \norm{g_1}_{\vec r} \cdot \norm{g_2}_{\vec r}
+\end{eq}
+for $g_1,g_2 \in B(\vec r)$. Now set $r_1=\cdots = r_{n-1}= \delta <p$ and $r_n = r<p$. Since $f_\nu(0)=0$ for $\nu  < p$, we know $\norm{f_\nu}_{\vec r} \le M_1\delta$ for $\nu <p$. Now
+\begin{eq}
+\norm{ \sum_{\nu<p} f_\nu (z')z_n^\nu }_{\vec r} \leq M_2 r^{p+1},
+\end{eq}
+where $M_1$ and $M_2$ are constants independent of $\delta,r$. We deduce that $\norm{f - z_n^p}_{\vec r} \le M_3 \delta + M_2 r^{p+1}$. Now given $0 < \veps <1$, we can choose $r<\rho$ small, and then $\delta=\delta(r) \ll 1$ such that
+\begin{eq}
+M_3 \delta + M_2r^{p+1} \le \veps \cdot r^p.
+\end{eq}
+Now for any $g \in B(\vec r)$, write
+\begin{eq}
+g(z) = \sum_\alpha c_\alpha z^\alpha = z_n^p a(g) + b(g),  
+\end{eq}
+where $a(g),b(g) \in B(\vec r)$, and $b(g)$ is a polynomial in $z_n$ of degree $<p$. Then
+\begin{eq}
+\norm{g}_{\vec r} = \norm{a(g)} r^p + \norm{b(g)}.
+\end{eq}
+Let $T = T_f : B(\vec r) \to B(\vec r)$ be the linear operator
+$T(g) := a(g)f + b(g)$. We compute $\norm{T-I}$. For $g = a(g)z^n  +b(g)$, compute
+\begin{eq}
+\norm{(T-I)(g)} = \norm{Tg-g} = \norm{a(g)(f-z_n^p)} \le \veps \norm{a(g)}r^p \le \veps \norm {g},
+\end{eq}
+thus $\norm{T-I} < \veps < 1$. We deduce that $T$ is an isomorphism. In particular, $T$ is surjective on $B(\vec r)$, so if $g \in B(\vec r)$, there exists $\vphi \in B(\vec r)$ with $g= T\vphi = a(\vphi)f + b(\vphi)$. This implies existence.
+
+Now for uniqueness. Recall that if $c_1,\dots,c_p \in \C$, and $t^p+c_1t^{p-1}+\cdots + c_n=0$, then
+\begin{eq}
+|t| < 2 \max _\nu |c_\nu|^{1/\nu} \label{eq:roots-bound}
+\end{eq}
+unless $c_\nu$ = 0. To prove uniqueness, we must show
+\begin{eq}
+q(z)f(z)+ \sum_{\nu=1}^p \beta_\nu(z')z_n^{p-\nu}=0 \label{eq:wdt-stuff} \\ \implies\beta_\nu = q =0
+\end{eq}
+Using the existence part of the preparation theorem, \eqref{eq:wdt-stuff} implies that 
+\begin{eq}
+qu P(z',z_n)+\sum_{\nu=1}^p \beta_\nu (z')z_n^{p-\nu}=0.
+\end{eq}
+Now fix $z'$ with $\norm{z'}<\veps$ in a neighborhood of $0$. Then, by the \eqref{eq:roots-bound}, the polynomial $z_n \mapsto P(z',z_n)$ has exactly $p$ zeros in the disk $|z_n| < \delta$ for some $\delta=\delta(\veps)$. But then $z_n \mapsto \sum_{\nu=1}^p \beta_\nu(z')z_n^{p-\nu}$ has $p$ zeros, and is of degree $\le p-1$ in $z_n$. Therefore, $\beta_\nu \equiv 0$ for each $\nu \in \{1,\dots,p\}$, and also $q=0$.
+
+Finally, we prove uniqueness in the preparation theorem. We have
+\begin{eq}
+f(z) = u(z) \paren{z_n^p + \sum_{\nu<p} a_\nu(z')z_n^{p-\nu}},
+\end{eq}
+observe that for fixed $z'$, the coefficient $a_\nu(z')$ equals $\pm 1$ times the $\nu \th$ elementary symmetric function in the roots of $z_n \maps f(z',z_n)$, where $f = u P(z',z_n)$.
+\end{proof}
+
+\subsection{Geometric Significance}
+
+The Weierstrass Preparation Theorem implies that locally, the zero set 
+\begin{eq}
+V(f) = \brax{z \setbar f(z)=0}
+\end{eq}
+of a holomorphic function $f$ is a finite branched cover of a polydisk:
+
+\tikzfig{figure-01}
 
 
+Now for some applications.
+
+\begin{prop}
+When $n>1$, the zeros of holomorphic functions are not isolated.
+\end{prop}
+
+\begin{thm}
+The ring $\cO_{\C^n,0}$ is Noetherian.
+\end{thm}
+
+\begin{proof}
+We'll show that any ideal in $\cO_n := \cO_{\C^n,0}$ is finitely generation by induction on $n$. The case $n=0$ is trivial, so now assume $\cO_{n-1}$ is Noetherian. By the Hilbert basis theorem, $\cO_{n-1}[z_n]$ is Noetherian, Let $U \subset \cO_n$ be a non-zero ideal and choose $0 \ne f \in I$. Changing coordinates if needed, we may assume that $f(0,z_n)\not \equiv 0$, so $f=uP$ with $P \in \cO_{n-1}[z_n]$ with $P \in \cO_{n-1}[z_n]$ a Weierstrass polynomial, and $u$ a unit. Now observe $P \in I$ because $u$ is a unit. Moreover, $I \cap \cO_{n-1}[z_n]$ is generated by finitely many elements, say $P_1,\dots,P_m$. For any $g \in I$, the WDT (\Cref{thm:weierstrass-division-wdt}) writes
+\begin{eq}
+g = qP + r, \quad r \in \cO_{n-1}[z_n].
+\end{eq}
+Now $g,P \in I$ implies $r \in I$, so $r \in I \cap \cO[z_n]$ and we can write
+\begin{eq}
+g=  qP + \sum_{i=1}^m a_iP_i,
+\end{eq}
+and so $I$ is generated by $P_1,\dots,P_m,P$. 
+\end{proof}
+
+\begin{thm}
+The ring $\cO_{\C^n,0}$ is a local UFD.
+\end{thm}
+
+\begin{proof}
+Again we use induction on $n$, and $n=0,1$ are easy. Let $P$ be a Weierstrass polynomial; then $P(z',z_n)\in \cO_{n-1}[z_n] \subset \cO_n$. 
+
+We claim that $P$ is a prime element in $\cO_{n-1}[z_n] \iff P$ is prime in $\cO_n$. Indeed, the inclusion $\cO_{n-1}[z_n] \subset \cO_n$ induces a map $\vphi : \cO_{n-1}[z_n]\to \cO_n/P\cO_n$. The Division Theorem (dividing by $P$) implies $\vphi$ is surjective, and $\ker \vphi = P\cO_{n-1}[z_n]$. Hence
+\begin{eq}
+\frac{\cO_{n-1}[z_n]}{P\cO_{n-1}[z_n]} \arr[\sim] \frac{\cO_n}{ P\cO_n}
+\end{eq}
+and the claim follows.
+
+By Gauss' Lemma and induction, $\cO_{n-1}[z_n]$ is a UFD. Given any $f \in \cO_n$, choose coordinates so that the Weierstrass Preparation Theorem can be applies, and write $f= uP = uP_1 \cdots P_r$ where $P_i$ is prime in $\cO_{n-1}[z_n]$ for each $i$.  Since $P$ is monic, we may assume (dividing by units) that $P_i$ is monic for $1 \le i \le r$. Now
+\begin{eq}
+P(z',z_n)=\tilde u P_1(z',z_n)\cdots P_r(z'z_n),
+\end{eq} 
+where $\tilde u$ is a unit and $\deg P_i >0$ for $i \in \brax{1,\dots,r}$. Setting $z'=0$, we see that all the $P_i$'s must be Weierstrass polynomials. Then by the claim above, the $P_i$ are all prime in $\cO_n$, proving the existence of a factorization $f$ into prime elements. For uniqueness, if $f= f_1\cdots f_m$, in $\cO_n$, then $f$ being $z_n$-regular implies that $f_i$ is $z_n$-regular for all $i \in \{1,\dots,m\}$. Therefore, the WPT implies that $f=u_1\cdots u_m P_1\cdots P_m$, and the result follows as usual.
+\end{proof}
+
+That concludes the semester! See you next semester :)
 
 \end{document}
