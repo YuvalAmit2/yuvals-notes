@@ -2638,6 +2638,11 @@ H_k(\R\P^n, \Z/2\Z) = \begin{cases}
 \end{eq}
 \end{ex}
 
+
+\begin{notethm}[Motivation]
+Our goal will be to show that homology with coefficients is actually strongly related regular homology with $\Z$. That is, we can compute $H_n(C;G)$ by knowing $H_n(C)$ and $G$.
+\end{notethm}
+
 \begin{defn}
 Let $A_1,A_2$ be abelian groups. The \term[]{tensor product} of $A_1$ and $A_2$ is an abelian group \term[]{$A_1 \otimes A_2$} together with a bilinear map
 \begin{eq}
@@ -2689,5 +2694,85 @@ A_1 \otimes G \to A_2 \otimes G \to A_3 \otimes G \to 0
 \end{eq}
 is exact.
 \end{prop}
+
+\begin{lem}
+Let
+\begin{eq}
+0 \to A \arr[i] B \arr[p] C \to 0
+\end{eq}
+be short exact. Then the following are equivalent:
+\begin{enumerate}[(a)]
+\item There exists $g:C\to B$ such that $p \circ g= \id_C$
+\item There exists $f:B \to A$ such that $f \circ i = \id_A$
+\item There is a homomorphism $\psi:B \to A \oplus C$ such that the following diagram commutes:
+
+\tikzfig[0.4]{figure-05}
+
+\end{enumerate}
+In this case, the sequence is said to \term[]{split}.
+\end{lem}
+
+\begin{prop} \label{prop:split-left-exact}
+If $0 \to A \to B \to C \to 0$ is a split exact sequence, then
+\begin{eq}
+0 \to A \otimes G \to B \otimes G \to C \otimes G \to 0
+\end{eq}
+is exact.
+\end{prop}
+
+\begin{prop} \label{prop:free-splits}
+Let $0 \to A \to B \to C \to 0$ be a short exact sequence. If $C$ is a free abelian group, then the sequence splits.
+\end{prop}
+
+\begin{proof}
+Let $\{e_i\}$ be a basis for $C$, then $p:B \to C$ being surjective means we have $g_i$ with $p(g_i)=e_i$. Set $g:C \to B$ to be $g(e_i)=g_i$, which defines a homomorphism that satisfies condition (a) of the sequence being split.
+\end{proof}
+
+Now we can see how this applies to homology with coefficients. We have the diagram
+
+\tikzfig{figure-06}
+
+and observe that the $B_n$ are free. Thus the sequence splits by \Cref{prop:free-splits}, hence tensoring by $G$ keeps the sequence exact by \Cref{prop:split-left-exact}.
+
+\tikzfig{figure-06-copy}
+
+Now taking the long exact sequence in homology, we have
+\begin{eq}
+Z_n \otimes G \to H_n(C;G) \to B_{n-1}\otimes G \to Z_{n-1}\otimes G
+\end{eq}
+which we break into a short exact sequence by
+\begin{eq}
+0 \to \Img(i_n \otimes 1) \to H_n(C;G) \to \ker (i_{n-1}\otimes 1) \to 0.
+\end{eq}
+Now the remaing task is to express $\Img(i_n \otimes 1)$ and $\ker(i_{n-1}\otimes 1)$ in terms of $H_n(C)$ and $G$.
+
+\begin{claim}
+\begin{eq}
+\Img (Z_n \otimes G \to H_n(C;G)) \simeq H_n(C)\otimes G.
+\end{eq}
+\end{claim}
+
+% \begin{proof}
+% Consider the exact sequence
+% \begin{eq}
+% B_n \otimes G \arr[i_n \otimes 1] Z_n \otimes G \to H_n \otimes G \to 0.
+% \end{eq}
+% By exactness at $Z_n \otimes G$, we know $\Img(i_n \otimes 1) \simeq \frac{Z_n\otimes G}{   }$
+% \end{proof}
+
+\begin{rmk}
+We also see that
+\begin{eq}
+\ker (B_n\otimes G \to Z_n \otimes G)
+\end{eq}
+is the first homology of the sequence
+\begin{eq}
+0 \to B_n \otimes G \to Z_n \otimes G \to H_n \otimes G \to0,
+\end{eq}
+which turns out to be an invariant depending only on $H_n$ and $G$, which is called $\Tor_1(H_n;G)$.
+\end{rmk}
+
+
+
 
 \end{document}

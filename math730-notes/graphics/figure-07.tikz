@@ -1,0 +1,7 @@
+% Made with TikZ Editor (a diagram). Insert with \tikzfig{name} (tikzfig.sty).
+% Reopen this file in TikZ Editor to change it; edits made here by hand are not read back.
+%tikz-editor-diagram {"version":1,"diagram":{"lattice":"square","colSep":1.7666666666666666,"rowSep":1.49375,"font":"","cells":[],"arrows":[]}}
+\begin{tikzfigdiagram}{0}{0}
+\begin{tikzcd}
+\end{tikzcd}
+\end{tikzfigdiagram}
