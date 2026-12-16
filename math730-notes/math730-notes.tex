@@ -67,7 +67,7 @@ Let's see some examples where the power of algebraic topology helps us prove imp
 \end{thm}
 
 \begin{proof}
-    Suppose $f$ does not have a fixed point. Then, for every $x \in \bar{\D}^n$, we may consider the unique straight line from $f(x)$ to $x$. Let $g(x)$ be the point where the line $f(x) \to x$ hits $S^{n-1}$. Observe that $g(x) = x$ for every $x \in S^{n-1}$, and $g$ is continuous. Thus, we have a contradiction by \Cref{thm:boundaryfixedthm} (applied with $n-1$ in place of $n$).
+    Suppose $f$ does not have a fixed point. Then, for every $x \in \bar{\D}^n$, we may consider the unique ray starting at $f(x)$ and passing through $x$. Let $g(x)$ be the point where this ray hits $S^{n-1}$. Observe that $g(x) = x$ for every $x \in S^{n-1}$, and $g$ is continuous. Thus, we have a contradiction by \Cref{thm:boundaryfixedthm} (applied with $n-1$ in place of $n$).
 \end{proof}
 
 \subsection{Topology Review}
@@ -85,7 +85,7 @@ Let's see some examples where the power of algebraic topology helps us prove imp
 \end{thm}
 
 \begin{proof}
-    Suppose $X$ is compact. The set $\{B(0,n)\}_{n=1}^\infty$ of open balls is necessarily an open cover of $X$, hence has a finite subcover, thus $X$ is bounded. Moreover, if $\R^n-X$ is not open, let $p \in \R^n\setminus X$ be such that $B(p,\veps) \cap X \neq \emptyset$ for every $\veps>0$. Then, take the cover of $X$ by 
+    Suppose $X$ is compact. The set $\{B(0,n)\}_{n=1}^\infty$ of open balls is necessarily an open cover of $X$, hence has a finite subcover, thus $X$ is bounded. Moreover, if $\R^n\setminus X$ is not open, let $p \in \R^n\setminus X$ be such that $B(p,\veps) \cap X \neq \emptyset$ for every $\veps>0$. Then, take the cover of $X$ by 
     $$\brax{B(x,\frac{d(p,x)}{2})}_{x \in X}.$$
     One sees that this does not have a finite subcover, a contradiction.
 
@@ -134,7 +134,7 @@ Since $X$ is bounded in $\R^n$, for every $\delta>0$ the number of disjoint ball
 \end{exercise}
 
 \begin{defn}
-    Let $X$ be a topological space, and $\sim$ be an equivalence relation on $X$. The \term{quotient-topology} is defined as follows: let $\pi: X \to X/\!\!\sim$ be the projection map. Then, $U \subset X/\!\!\sim$ is open whenever $\pi^{-1}(U)$ is open.
+    Let $X$ be a topological space, and $\sim$ be an equivalence relation on $X$. The \term{quotient topology} is defined as follows: let $\pi: X \to X/\!\!\sim$ be the projection map. Then, $U \subset X/\!\!\sim$ is open whenever $\pi^{-1}(U)$ is open.
 \end{defn}
 
 \begin{prop}
@@ -218,7 +218,7 @@ Since $X$ is bounded in $\R^n$, for every $\delta>0$ the number of disjoint ball
 \end{exercise}
 
 \begin{lem}
-    Let $X$ be a CW-complex. Then, $U \subset X$ is open $\iff$ for every $n$ and $\alpha \in I(n)$, $(\Phi^n_\alpha)^{-1}(U)$ is open.
+    Let $X$ be a CW complex. Then, $U \subset X$ is open $\iff$ for every $n$ and $\alpha \in I(n)$, $(\Phi^n_\alpha)^{-1}(U)$ is open.
 \end{lem}
 
 \begin{proof}
@@ -317,8 +317,8 @@ Homotopy is denoted $f \sim g$ or $f \overset{H}{\sim} g$.
     Let $X$ be a topological space and $p \in X$. The \term{fundamental group} of $X$ at $p$ is
     $$\pi_1(X,p):=\brax{ \gamma:[0,1]\to X \mid \gamma(0)=\gamma(1)=p } / \braks{ \gamma \overset{\text{rel}(\{0,1\})}{\sim}\mu }.$$
     Equivalently, let $q$ be a fixed point in $S^1$, and we have
-    $$\pi_1(X,p) = \brax{\gamma :S^1 \to X \mid \gamma(q)=p}/\braks{\gamma \overset{\text{rel(q)}}{\sim} \mu}$$
-    This definition is in some ways better, since changing $S^1$ to $S^n$ gives a more generalized definition of the \term[homotopy group]{$n$-th homotopy group} $\pi_n(X,p)$.
+    $$\pi_1(X,p) = \brax{\gamma :S^1 \to X \mid \gamma(q)=p}/\braks{\gamma \overset{\text{rel}(q)}{\sim} \mu}.$$
+    This definition is in some ways better, since changing $S^1$ to $S^n$ gives a more general definition of the \term[homotopy group]{$n$-th homotopy group} $\pi_n(X,p)$.
 \end{defn}
 
 \begin{defn}
@@ -421,7 +421,7 @@ When $q=p$, we know $\id _X \overset{\w{rel} p}{\sim}(x \mapsto p)$, and it foll
 
 \begin{cor}
     Let $\gamma_1,\gamma_2:[0,1] \to S^1$ be such that $\gamma_i(0)=\gamma_i(1)=1$, $i=1,2$. Let $\theta_1,\theta_2$ be their lifts as in \Cref{thm:circlelift}. Then,
-    $$\gamma_1 \overset{\w{rel}\{0,1\}}{\sim}\gamma_2 \iff \theta_1(1)=\theta_2(1)$$
+    $$\gamma_1 \overset{\w{rel}\{0,1\}}{\sim}\gamma_2 \iff \theta_1(1)=\theta_2(1).$$
 \end{cor}
 
 \begin{proof}
@@ -516,7 +516,7 @@ A good way to think about this is gluing $G_1$ and $G_2$ along $H$.
 
 \begin{thm}
     Let $G_1,G_2$ be groups. Then,
-    $$G_1*G_2 \cong G_1*_{\{e\}}G_2$$
+    $$G_1*G_2 \cong G_1*_{\{e\}}G_2.$$
 \end{thm}
 
 \begin{proof}
@@ -543,7 +543,7 @@ The claim follows immediately from the following lemma.
 
 \begin{exercise}
     Show that
-    $$G_1*_HG_2 \cong {(G_1*G_2)}/{\aangles{\varphi_1(h) \varphi_2(h)^{-1} : h \in H}}$$
+    $$G_1*_HG_2 \cong {(G_1*G_2)}/{\aangles{\varphi_1(h) \varphi_2(h)^{-1} : h \in H}}.$$
 \end{exercise}
 
 
@@ -561,24 +561,24 @@ The claim follows immediately from the following lemma.
         \Phi: &*_{\alpha}\pi_1(U_\alpha,p) \to \pi_1(X,p)
         \\ &*_{\alpha}[\gamma_\alpha]\mapsto \star_\alpha[\gamma _\alpha]
     \end{eq}
-    is surjective. Moreover, if $U_\alpha \cap U_\beta \cap U_\delta$ is path-connected for all $\alpha,\beta, \delta \in I$, then
+    is surjective. Moreover, if $U_\alpha \cap U_\beta \cap U_\delta$ is path connected for all $\alpha,\beta, \delta \in I$, then
     $$\pi_1(X,p) \cong *_\alpha\pi_1(U_\alpha, p)/\aangles{ i_{\alpha ,\beta}(\gamma) i_{\beta,\alpha}(\gamma^{-1})},$$
     where
     $$i_{\alpha,\beta}:\pi_1(U_\alpha \cap U_\beta, p) \to \pi_1(U_\alpha, p)$$
     is the homomorphism induced by the inclusion, and $\aangles{-}$ is the normal closure. In particular, if $(X,p) = U_1 \cup U_2$ with $U_1 \cap U_2$ path connected, then
-    $$\pi_1(X,p) = \pi_1(U_1,p) \underset{\pi_1(U_1\cap U_2,p)}{*} \pi_1(U_2,p)$$
+    $$\pi_1(X,p) = \pi_1(U_1,p) \underset{\pi_1(U_1\cap U_2,p)}{*} \pi_1(U_2,p).$$
 \end{thm}
 
 \begin{ex}
     Take $X= \bigvee_{\alpha \in I}(S^1,p)$, which is the space defined by attaching $I$ copies of $S^1$ at one shared point $p$. For each $\alpha$, take $U_\alpha = S^1_\alpha \cup N_\veps (p)$. Then,
     $$U_\alpha \cap U_\beta \cap U_\delta = N_\veps(p)$$
     for every $\alpha,\beta,\delta \in I$ is path connected (and contractible). Thus, by van Kampen's theorem,
-    $$\pi_1(X,p) \cong *_\alpha \pi_1(S^1_\alpha,p)\cong *_\alpha \Z$$
+    $$\pi_1(X,p) \cong *_\alpha \pi_1(S^1_\alpha,p)\cong *_\alpha \Z.$$
     Indeed, the normal subgroup is trivial because $N_\veps(p)$ is contractible.
 \end{ex}
 
 \begin{ex}
-    Let $G=(V,E)$ be an undirected connected graph, viewed as a CW-complex. Let $T$ be a spanning tree. Then, deforming the tree to a point, we get a bouquet as in the previous example:
+    Let $G=(V,E)$ be an undirected connected graph, viewed as a CW complex. Let $T$ be a spanning tree. Then, deforming the tree to a point, we get a bouquet as in the previous example:
     
     % https://q.uiver.app/#q=WzAsOCxbMSwwLCJcXGJ1bGxldCJdLFswLDEsIlxcYnVsbGV0Il0sWzEsMiwiXFxidWxsZXQiXSxbMiwxLCJcXGJ1bGxldCJdLFszLDIsIlxcYnVsbGV0Il0sWzIsMywiXFxidWxsZXQiXSxbNCwzLCJcXGJ1bGxldCJdLFs2LDEsIlxcYnVsbGV0IixbMTIwLDYwLDYwLDFdXSxbMCwxLCIiLDAseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzEsMiwiIiwwLHsic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsyLDMsIiIsMCx7InN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMywwLCIiLDAseyJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzEsMSwiIiwwLHsiYW5nbGUiOi05MCwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsyLDQsIiIsMCx7InN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMyw0LCIiLDAseyJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzQsNSwiIiwwLHsic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs1LDYsIiIsMCx7InN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNiw0LCIiLDAseyJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzAsMywiIiwwLHsib2Zmc2V0IjotMywiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFswLDEsIiIsMCx7Im9mZnNldCI6LTMsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMywyLCIiLDAseyJvZmZzZXQiOi0zLCJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzMsNCwiIiwwLHsib2Zmc2V0IjotMywiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs0LDUsIiIsMCx7Im9mZnNldCI6LTMsImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNCw2LCIiLDAseyJvZmZzZXQiOi0zLCJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzcsNywiIiwwLHsib2Zmc2V0IjozLCJyYWRpdXMiOi01LCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzcsNywiIiwwLHsib2Zmc2V0IjozLCJyYWRpdXMiOi01LCJhbmdsZSI6LTkwLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzcsNywiIiwwLHsib2Zmc2V0IjozLCJyYWRpdXMiOi01LCJhbmdsZSI6LTE4MCwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs3LDcsIiIsMCx7Im9mZnNldCI6MywicmFkaXVzIjotNSwiYW5nbGUiOjkwLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV1d
 \[\begin{tikzcd}[ampersand replacement=\&,cramped]
@@ -632,14 +632,14 @@ We now prove van Kampen's theorem.
 
 \begin{proof}[Proof of van Kampen]
 Let $(X,p)$ be a pointed space, $X = \bigcup _{\alpha \in I}(U_\alpha,p)$, suppose $U_\alpha \cap U_\beta$ is path connected for all $\alpha, \beta$, and let $\Phi$ be the map
-$$\Phi:*\pi_1(U_\alpha,p) \to \pi_1(X,p).$$
+$$\Phi:*_\alpha\pi_1(U_\alpha,p) \to \pi_1(X,p).$$
 We claim $\Phi$ is surjective. Let $\gamma:[0,1] \to X$ be a loop at $p$, and we want to decompose it into loops in $(U_\alpha,p)$. Since $\gamma$ is continuous, the set
 $$\{ \gamma^{-1}(U_\alpha)\} _{\alpha \in I}$$
 is an open cover of $[0,1]$. Thus, there exists $\delta>0$ called the \href{https://en.wikipedia.org/wiki/Lebesgue%27s_number_lemma}{Lebesgue number}, such that any open subset of $[0,1]$ with diameter $<\delta$ is contained in $\gamma^{-1}(U_\alpha)$ for some $\alpha\in I$. Assume $\delta = 1/k$ for $k \in \N$, and partition the interval $[0,1]$ into $2k$ sub-intervals of length $1/(2k)$. Thus, each sub-interval $[\frac{i-1}{2k},\frac{i}{2k}]$ is mapped via $\gamma$ into some $U_{\alpha_i}$. Let $t_i = i/(2k)$ and $p_i = \gamma (t_i) \in U_{\alpha_i }\cap U_{\alpha_{i+1}}$. Since $U_{\alpha_i}\cap U_{\alpha_{i+1}}$ is path connected, there exists a curve $\mu_i$ in $U_{\alpha_i}\cap U_{\alpha_{i+1}}$ from $p_i$ to $p$. Let $\gamma_i = \gamma|_{[t_{i-1},t_i]}$. Then,
 $$\gamma = \gamma_{2k} \star \cdots \star \gamma_1 \sim \gamma_{2k}\cdots \gamma_{3}\mu_2^{-1}\mu_2 \gamma_2 \mu_{1}^{-1}\mu _1 \gamma_1,$$
 proving surjectivity.
 
-Now, in order to prove the desired isomorphism, it suffices to show $$\ker (\Phi) =  \angles{\angles{i_{\alpha \beta}(\gamma) \cdot i_{\beta\alpha}(\gamma^{-1})}}=:N.$$
+Now, in order to prove the desired isomorphism, it suffices to show $$\ker (\Phi) =  \aangles{i_{\alpha \beta}(\gamma) \cdot i_{\beta\alpha}(\gamma^{-1})}=:N.$$
 Indeed, first observe that 
 $$\Phi(i_{\alpha \beta}(\gamma) \cdot i_{\beta\alpha}(\gamma^{-1})) = [\gamma] [\gamma^{-1}]=e,$$
 so clearly $N \subset \ker \Phi$.
@@ -685,7 +685,7 @@ The idea is as follows: we thicken one of our circles so that it becomes a torus
 \end{ex}
 
 \begin{prop}
-Suppose $Y$ is obtained from a path-connected pointed space $(X,x_0)$ by attaching a $2$-cell, i.e.
+Suppose $Y$ is obtained from a path connected pointed space $(X,x_0)$ by attaching a $2$-cell, i.e.
 \[
 Y= X\sqcup \bar D^2/ (\varphi(x) \sim x),
 \]
@@ -695,7 +695,7 @@ where $x \in \partial \bar D^2$ and $\varphi:\partial D^2 \to X$.  Let $p \in X$
 \]
 \end{prop}
 \begin{proof}
-    Let $p'$ be a point in the interior of $D$ obtained by moving radially inward from $\tilde p$. Let $\tilde \varphi$ be a loop at $p'$, let $\varphi_1$ be a loop in $D^2$ with $\tilde \varphi$ in the interior, and $\varphi_2$ be a loop with $\tilde \varphi$ in the exterior. Let $G$ be the region within the loop $\varphi_1$, and $P$ the region outside the loop $\varphi_2$. Then, $p'$ is contained in $G \cap P$, and we may write $Y=G \cup P$. Moreover, $G \cap P$ is an annulus which is homotopy equivalent to $S^1$. It follows that
+    Let $p'$ be a point in the interior of $D^2$ obtained by moving radially inward from $\tilde p$. Let $\tilde \varphi$ be a loop at $p'$, let $\varphi_1$ be a loop in $D^2$ with $\tilde \varphi$ in the interior, and $\varphi_2$ be a loop with $\tilde \varphi$ in the exterior. Let $G$ be the region within the loop $\varphi_1$, and $P$ the region outside the loop $\varphi_2$. Then, $p'$ is contained in $G \cap P$, and we may write $Y=G \cup P$. Moreover, $G \cap P$ is an annulus which is homotopy equivalent to $S^1$. It follows that
     \[
     \pi_1(Y,p') = \pi_1(G,p')*_{\pi_1(S^1,p')}\pi_1(P,p').
     \]
@@ -703,7 +703,7 @@ where $x \in \partial \bar D^2$ and $\varphi:\partial D^2 \to X$.  Let $p \in X$
     \[
     \pi_1(Y,p')\cong \pi_1(P,p')/\aangles{\bar{p'p}^{-1}\varphi \bar{p'p}}.
     \]
-    But, note that $P$ deformation retracts via $\mu_p\bar{p'p}^{-1}$ to give the desired result.
+    But, note that $P$ deformation retracts onto $X$, and changing the base point from $p'$ to $x_0$ along the path $\mu_p^{-1}\bar{p'p}$ gives the desired result.
 \end{proof}
 
 \begin{que}
@@ -712,7 +712,7 @@ where $x \in \partial \bar D^2$ and $\varphi:\partial D^2 \to X$.  Let $p \in X$
 
 \begin{claim}
 If $Y=X\coprod D^k/\varphi(x)\sim x$ where $x\in \partial D^k$ for $k>2$, then $\pi_{1}(Y)=\pi_{1}(X)$.
-That is, ``attaching $k$-cells with $k>2$ does not change the fundamental group'' 
+That is, ``attaching $k$-cells with $k>2$ does not change the fundamental group''.
 \end{claim}
 
 \begin{proof}
@@ -721,7 +721,7 @@ That is, ``attaching $k$-cells with $k>2$ does not change the fundamental group'
     as both $\pi_{1}(S^{k-1})$ and $\pi_{1}(D^k)$ are trivial.
 \end{proof}
 
-Let $X$ be a finite path connected CW-complex. 
+Let $X$ be a finite path connected CW complex. 
 
 $X^0$ is just points. $X^1$ is a connected graph which is homotopy equivalent to $\bigvee_{i=1}^j S_{i}^1$ for some $j$, hence $\pi_{1}(X^1)=\mathbb{Z}^{*j}$.
 
@@ -752,7 +752,7 @@ Now $\pi_{1}(X)=\pi_{1}(X^{2})$.
 \section{Covering Spaces}
 
 \begin{defn}
-    Let $X$ be path connected. A space $\tilde{X}$ with a continuous map $p:\tilde{X}\to X$ is called a \term{covering space} for $X$ if for all $x\in X$ there exists an open set $U\ni x$ such that $p^{-1}(U)=\coprod_{\alpha\in I_{x}}U_{\alpha}$ for some index set $I_{x}$, where $p:U_{\alpha}\to U$ is a homeomorphism for all $\alpha \in I_x$.
+    Let $X$ be path connected. A space $\tilde{X}$ with a continuous map $p:\tilde{X}\to X$ is called a \term{covering space} for $X$ if for all $x\in X$ there exists an open set $U\ni x$ such that $p^{-1}(U)=\coprod_{\alpha\in I_{x}}U_{\alpha}$ for some index set $I_{x}$, where $p|_{U_\alpha}:U_{\alpha}\to U$ is a homeomorphism for all $\alpha \in I_x$.
 \end{defn}
 
 \begin{ex}
@@ -760,7 +760,7 @@ Now $\pi_{1}(X)=\pi_{1}(X^{2})$.
 \end{ex}
 
 \begin{ex}
-    $X=S^1$, $\tilde{X} = S^1$, by $z\mapsto z^k$ or equivalently $\theta\to k\theta$. 
+    $X=S^1$, $\tilde{X} = S^1$, by $z\mapsto z^k$ or equivalently $\theta\mapsto k\theta$. 
 \end{ex}
 
 
@@ -773,9 +773,7 @@ Now $\pi_{1}(X)=\pi_{1}(X^{2})$.
 \end{ex}
 
 \begin{ex}
-We get a covering of $S^{1}\lor S^{2}$ by turning $S^1$ into an interval. 
-   Then we find another covering by ``going around $A$ at twice the speed.''
-   We of course want another covering, so we take the first covering and turn the remaining circles into intervals as well. This last covering is connected. 
+    Let $X = S^1 \lor S^1$, with the two circles labeled $A$ and $B$. Unwrapping $A$ into $\R$ and attaching a copy of $B$ at each integer gives a covering of $X$. Going around $A$ at twice the speed instead gives a $2$-sheeted covering: a circle with two copies of $B$ attached. If we take the first covering and keep unwrapping the remaining circles into lines, we get a tree in which every vertex has degree $4$. This last covering is simply connected, so it is the universal cover of $X$.
 \end{ex}
 
 \begin{prop}[Homotopy Lifting Property][label=prop:homoliftingprop]
@@ -803,7 +801,7 @@ commutes for all $t$.
 \end{prop}
 
 \begin{proof}
-Fix a point $y\in Y$, then $\operatorname{Im} (\overbrace{ t\mapsto f_{t}(y) }^{ \gamma_{y}(t) })$ is compact and for each $t$ we can choose $U_{f_{t}(y)}\subset X$ as in the definition of the covering space. (a neighborhood whose preimage under $p$ is a disjoint union of open sets, each mapped homeomorphically onto it). Now, $\left\{ \gamma_{y}^{-1}(U_{f_{t}(y)}) \right\}_{t\in [0,1]}$ is an open cover of $[0,1]$, which is compact so it has a Lebesgue number. Then, we want to construct $\tilde{\gamma}_{y}(t):=\tilde{f_{t}}(y)$, and to do this we can trace along the interval and watch where the path ``must lift''. 
+Fix a point $y\in Y$, then $\operatorname{Im} (\overbrace{ t\mapsto f_{t}(y) }^{ \gamma_{y}(t) })$ is compact and for each $t$ we can choose $U_{f_{t}(y)}\subset X$ as in the definition of a covering space (a neighborhood whose preimage under $p$ is a disjoint union of open sets, each mapped homeomorphically onto it). Now, $\left\{ \gamma_{y}^{-1}(U_{f_{t}(y)}) \right\}_{t\in [0,1]}$ is an open cover of $[0,1]$, which is compact so it has a Lebesgue number. Then, we want to construct $\tilde{\gamma}_{y}(t):=\tilde{f_{t}}(y)$, and to do this we can trace along the interval and watch where the path ``must lift''. 
 
 \begin{exercise}
     Prove $\tilde{f_t}$ is continuous.
@@ -866,11 +864,11 @@ i.e. when $[\gamma_1]$ and $[\gamma_2]$ lie in the same left coset.
 \end{cor}
 
 \begin{que}
-When can $f$ be lifted to a map
+Given $f:(Y,y_0)\to (X,x_0)$, when can $f$ be lifted to a map
 \[
 \tilde f:(Y,y_0)\to(\tilde X, \tilde{x_0})?
 \]
-That is, when can we make the following diagram commute?:
+That is, when can we make the following diagram commute?
 % https://q.uiver.app/#q=WzAsMyxbMCwyLCIoWSx5XzApIl0sWzIsMCwiKFxcdGlsZGUgWCwgXFx0aWxkZXt4XzB9KSJdLFsyLDIsIihYLHhfMCkiXSxbMCwxLCJcXHRpbGRlIGYiLDAseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJkYXNoZWQifX19XSxbMCwyLCJmIiwyXSxbMSwyLCJwIl1d
 \[\begin{tikzcd}[ampersand replacement=\&,cramped]
 	\&\& {(\tilde X, \tilde{x_0})} \\
@@ -885,7 +883,7 @@ That is, when can we make the following diagram commute?:
 \begin{thm}[][label=thm:lifting-criterion]
     Suppose $Y$ is path connected and locally path connected. Then, a map $f:(Y,y_0) \to (X,x_0)$ can be lifted to $\tilde f:(Y,y_0) \to (\tilde X,\tilde {x_0})$ if and only if
     \[
-    f_*\paren{\pi_1(Y,y_0)} \subset p_*\paren{\pi_1(\tilde X,\tilde {x_0})}
+    f_*\paren{\pi_1(Y,y_0)} \subset p_*\paren{\pi_1(\tilde X,\tilde {x_0})}.
     \]
 \end{thm}
 
@@ -893,15 +891,15 @@ That is, when can we make the following diagram commute?:
 \begin{proof}
     If a lift exists, i.e. there exists $\tilde f$ such that $p \circ \tilde f = f$, then
     \[
-    f_* =p_* \circ \tilde{f_*} \implies \Img(f_*) \subset \Img (p_*),
+    f_* =p_* \circ \tilde f_* \implies \Img(f_*) \subset \Img (p_*),
     \]
-    proving the first direction. For the other direction, fix $y \in Y$, and take a path $\gamma$ connecting $y_0$ to $y$. Then, $f \circ \gamma$ is a curve in $X$ starting at $x_0$, so by the homotopy lifting property there exists $\tilde{\mu}(t)$ lifting $f(\gamma(t))$. Define $\tilde f_\gamma(y):=\tilde{\mu}(1)$. We now need to show that this $\tilde f$ is independent of the choice of $\gamma$. 
+    proving the first direction. For the other direction, fix $y \in Y$, and take a path $\gamma$ connecting $y_0$ to $y$. Then, $f \circ \gamma$ is a curve in $X$ starting at $x_0$, so by the homotopy lifting property there exists $\tilde{\mu}(t)$ lifting $f(\gamma(t))$ and starting at $\tilde{x_0}$. Define $\tilde f_\gamma(y):=\tilde{\mu}(1)$. We now need to show that this $\tilde f$ is independent of the choice of $\gamma$. 
 
     Let $\gamma_1,\gamma_2$ be two such paths from $y_0$ to $y$. Define $\mu_i(t)=f(\gamma_i(t))$, and let $\tilde{\mu_i}$ be the lifts. We want to show $\tilde{\mu_1}(1)=\tilde{\mu_2}(1)$. Note that $\mu_1^{-1} \star \mu_2$ is a loop in $X$ at $x_0$, and 
     \[
     [\mu_1^{-1} \star \mu_2] = f_*\paren{[ \gamma_1^{-1} \star \gamma_2 ]}\in f_*(\pi_1 (Y,y_0)) \subset p_*(\pi_1 (\tilde X, \tilde{x_0})).
     \]
-    Thus, $\mu_1,\mu_2,$ and $\mu_1^{-1} \star \mu_2$ have all been lifted to $\tilde X$, and these lifts are unique. It follows that $\tilde{\mu_1}(1)=\tilde{\mu}_2(1)$. Since we have well-definedness, we may set $\tilde f(y)=\tilde f_{\gamma}(y)$ for any $\gamma$.
+    Thus, by \Cref{prop:liftingtoloop}, the lift of $\mu_1^{-1}\star\mu_2$ starting at $\tilde{x_0}$ is a loop. This lift is $\tilde{\mu_2}$ followed by a lift $\lambda$ of $\mu_1^{-1}$ that ends at $\tilde{x_0}$. Then, $\lambda^{-1}$ is a lift of $\mu_1$ starting at $\tilde{x_0}$, so $\lambda^{-1}=\tilde{\mu_1}$ by uniqueness of lifts, and $\tilde{\mu_1}(1)=\lambda(0)=\tilde{\mu_2}(1)$. Since we have well-definedness, we may set $\tilde f(y)=\tilde f_{\gamma}(y)$ for any $\gamma$.
 
     % We're now left to show continuity. Fix $y \in Y$, and let $U \ni f(y)$ be as in the covering space definition. Take $U_\alpha \subset \tilde X$ containing $\tilde f(y)$, so that $U \arr[p]U_\alpha$ is a homeomorphism. Select $V \subset f^{-1}(U)$ to be path connected with $y\ in V$.
     Continuity is left to the reader.
@@ -912,7 +910,11 @@ That is, when can we make the following diagram commute?:
 \end{thm}
 
 \begin{proof}
-    Consider the set $A:=\brax{ y \setbar \tilde f(y)= \tilde f'(y)}$, which we assume is non-empty. It suffices to show that $A$ is clopen. Fix $y \in A$, and select $U\ni y$ as in the definition of a covering space. Let $U_\alpha \subset \tilde X$ map homeomorphically to $U$ via $p$, and such that $\tilde f(y) = \tilde f'(y) \in U_\alpha$. We claim $y \in f^{-1}(U) \subset A$. Indeed, since $p$ is a homeomorphism from $U_\alpha$ to $U$, one sees that this is the case.
+    Consider the set $A:=\brax{ y \in Y \setbar \tilde f(y)= \tilde f'(y)}$, which we assume is non-empty. Since $Y$ is connected, it suffices to show that $A$ is clopen. Fix $y \in Y$, and select $U\ni f(y)$ as in the definition of a covering space. Let $U_\alpha, U_\beta \subset \tilde X$ be the sheets over $U$ containing $\tilde f(y)$ and $\tilde f'(y)$, respectively, and set $N := \tilde f^{-1}(U_\alpha) \cap \tilde f'^{-1}(U_\beta)$, which is an open neighborhood of $y$.
+
+    If $y \in A$, then $U_\alpha = U_\beta$. For every $z \in N$, both $\tilde f(z)$ and $\tilde f'(z)$ lie in $U_\alpha$, and $p(\tilde f(z))=f(z)=p(\tilde f'(z))$, so $\tilde f(z) = \tilde f'(z)$ since $p|_{U_\alpha}$ is injective. Thus $N \subset A$, and $A$ is open.
+
+    If $y \notin A$, then $U_\alpha \neq U_\beta$, since otherwise injectivity of $p|_{U_\alpha}$ would give $\tilde f(y)=\tilde f'(y)$. As $U_\alpha \cap U_\beta = \emptyset$, we get $N \cap A = \emptyset$, so $Y \sm A$ is open.
 \end{proof}
 
 \subsection{Covering Space / Subgroup Correspondence}
@@ -977,11 +979,11 @@ If $X$ has a universal cover, then $X$ is semi-locally simply connected.
 \end{thm}
 
 \begin{proof}
-    We want to construct the universal cover $\tilde X$. Suppose, for now, that such a universal cover existed, and $p:\tilde X \to X$ is the projection. Fix $x_0 \in X$, and $\tilde {x_0}\in p^{-1}(x_0)$. Given a curve $\gamma$ at $x_0$, we can lift it to $\tilde \gamma$ starting at $\tilde{x_0}$. Now, consider
+    We want to construct the universal cover $\tilde X$. Suppose, for now, that such a universal cover existed, and $p:\tilde X \to X$ is the projection. Fix $x_0 \in X$, and $\tilde {x_0}\in p^{-1}(x_0)$. Given a curve $\gamma$ starting at $x_0$, we can lift it to $\tilde \gamma$ starting at $\tilde{x_0}$. Now, consider
     \[
     \Gamma:= \{\gamma:[0,1] \to X, \gamma(0)=x_0\}.
     \]
-    Then, we have an induced map $F:\Gamma \to \tilde X$ given by $F(\gamma):=\tilde \gamma(1)$, where $\tilde \gamma$ is the corresponding lift. Since $\tilde X$ is path connected, $F$ is surjective. Moreover, if $F(\gamma_1)=F(\gamma_2)$, we must have $\gamma_1(1)=\gamma_2(1)$, and $\tilde{\gamma_2}^{-1} \star \tilde{\gamma_1}$ is a loop in $\tilde X$ and therefore homotopically trivial, which means $\gamma_2^{-1} \star \gamma_1$ is as well. That is, $\gamma_1\overset{\w{rel\{0,1\}}}{\sim}  \gamma_2$. Conversely, if $\gamma_1 \sim \gamma_2$, then by the homotopy lifting property, $F(\gamma_1)=F(\gamma_2)$. Thus, $F$ induces a bijection $(\Gamma/\sim) \leftrightarrow \tilde X$, where $\sim$ is homotopy relative to $\{0,1\}$. This hints that, to find our universal cover $\tilde X$, we should use the collection $\Gamma / \sim$.
+    Then, we have an induced map $F:\Gamma \to \tilde X$ given by $F(\gamma):=\tilde \gamma(1)$, where $\tilde \gamma$ is the corresponding lift. Since $\tilde X$ is path connected, $F$ is surjective. Moreover, if $F(\gamma_1)=F(\gamma_2)$, we must have $\gamma_1(1)=\gamma_2(1)$, and $\tilde{\gamma_2}^{-1} \star \tilde{\gamma_1}$ is a loop in $\tilde X$ and therefore homotopically trivial, which means $\gamma_2^{-1} \star \gamma_1$ is as well. That is, $\gamma_1\overset{\w{rel}\{0,1\}}{\sim}  \gamma_2$. Conversely, if $\gamma_1 \sim \gamma_2$, then by the homotopy lifting property, $F(\gamma_1)=F(\gamma_2)$. Thus, $F$ induces a bijection $(\Gamma/\sim) \leftrightarrow \tilde X$, where $\sim$ is homotopy relative to $\{0,1\}$. This hints that, to find our universal cover $\tilde X$, we should use the collection $\Gamma / \sim$.
     
     Indeed, define
     \[
@@ -991,7 +993,7 @@ and let $p:\tilde X \to X$ be the projection $p([\gamma])=\gamma(1)$, which is w
 \[
 B := \brax{U \text{ open, path connected, and } i_*(\pi _1(U,x)) \subset \pi_1(X,x) \text{ is trivial for all } x \in U}.
 \]
-Note that if $V \subset U\in B$ is open and path-connected, then $V \in B$. Thus, if $U_0 \cap U_1$ is non-empty for $U_0,U_1\in B$, then for any $x \in U_0 \cap U_1$, there exists an open path connected $V \ni x$, $V \subset U_0 \cap U_1$, because $X$ is locally path connected, and then $V \in B$. Moreover, $B$ covers $X$ (by semi-local simple connectivity and local path connectivity), hence $B$ indeed defines a basis for $X$.
+Note that if $V \subset U\in B$ is open and path connected, then $V \in B$. Thus, if $U_0 \cap U_1$ is non-empty for $U_0,U_1\in B$, then for any $x \in U_0 \cap U_1$, there exists an open path connected $V \ni x$, $V \subset U_0 \cap U_1$, because $X$ is locally path connected, and then $V \in B$. Moreover, $B$ covers $X$ (by semi-local simple connectivity and local path connectivity), hence $B$ indeed defines a basis for $X$.
 
 Now, to obtain a topology for $\tilde X$: for every $[\gamma] \in \tilde X$ and $U \in B$ such that $\gamma(1) \in U$, take
 \[
@@ -1003,11 +1005,11 @@ Then, $p$ induces a bijection $U_{[\gamma]} \to U$ for similar reasons as before
 \]
 defines a basis for $\tilde X$: if $U^1_{[\gamma_1]} \cap U^2_{[\gamma_2]}\neq \emptyset$, then we may take $\gamma_3$ in the intersection so that $U^1_{[\gamma_1]}=U^1_{[\gamma_3]}$ and $U^2_{[\gamma_2]}=U^2_{[\gamma_3]}$. Thus, since $B$ is a basis for $X$, we may take $V \in B$ with $\gamma_3(1) \in V \subset U^1 \cap U^2$, and then $V_{[\gamma_3]} \in \tilde B$ with $[\gamma_3] \in V_{[\gamma_3]} \subset U^1_{[\gamma_3]} \cap U^2_{[\gamma_3]}$, proving $\tilde B$ is a basis.
 
-One now checks that $\tilde X$, with the topology induced by $\tilde B$, indeed defines a covering. Finally, to prove that it's simply connected: fix $[\gamma]$ a curve on $X$, and define
+One now checks that $\tilde X$, with the topology induced by $\tilde B$, indeed defines a covering. Finally, to prove that it's simply connected: fix $[\gamma] \in \tilde X$, and define
 \[
 [\gamma]_t(s) := \case{ \gamma(s) & 0 \leq s \leq t \\ \gamma(t)  & t \leq s \leq 1},
 \]
-which demonstrates that $\tilde X$ is path-connected. Moreover, if $[\gamma] \in p_* \paren{\pi_1(\tilde X,\tilde x_0)}$, and $\tilde \gamma$ is the lift, then we know that $[\gamma] = [x_0]$, and so $\tilde \gamma$ is homotopically trivial, proving simply connectedness.
+which demonstrates that $\tilde X$ is path connected. Moreover, if $[\gamma] \in p_* \paren{\pi_1(\tilde X,\tilde x_0)}$, and $\tilde \gamma$ is the lift, then $\tilde\gamma(t)=[\gamma]_t$ is a loop at $\tilde{x_0}=[x_0]$, so $[\gamma] = [x_0]$. Hence $p_*\paren{\pi_1(\tilde X,\tilde x_0)}$ is trivial, and since $p_*$ is injective (by the homotopy lifting property), $\tilde X$ is simply connected.
 \end{proof}
 
 \begin{ex}[][label=ex:S1S2]
@@ -1039,7 +1041,7 @@ The universal cover of $S^1$ adjoined to $S^2$ is $\R$ with a copy of $S^2$ at e
 \end{lem}
 
 \begin{proof}
-    Take $\tilde{x_0} \in p^{-1}(x_0)$. Given $g\in \pi_1(X,x_0)$. We have the induced projections
+    Take $\tilde{x_0} \in p^{-1}(x_0)$. Given $g\in \pi_1(X,x_0)$, we have the induced projections
     % https://q.uiver.app/#q=WzAsMyxbMCwyLCIoXFx0aWxkZXtYfSwgXFx0aWxkZXt4XzB9KSJdLFsyLDIsIihYLHhfMCkiXSxbMiwwLCIoXFx0aWxkZSBYLGdcXHRpbGRle3hfMH0pIl0sWzIsMSwicCJdLFswLDEsInAiLDJdXQ==
 \[\begin{tikzcd}[ampersand replacement=\&]
 	\&\& {(\tilde X,g\tilde{x_0})} \\
@@ -1050,13 +1052,13 @@ The universal cover of $S^1$ adjoined to $S^2$ is $\R$ with a copy of $S^2$ at e
 \end{tikzcd}\]
 and so we want to find a continuous map $T_g$ between $(\tilde X,\tilde{x_0})$ and $(\tilde X,g\tilde{x_0})$. 
 
-Given $\tilde x \in \tilde X$, take a curve $\tilde \mu$ from $\tilde{x_0}$ to $\tilde x$, and so consider $\mu:=p \circ \tilde \mu$, which we lift back up to $\tilde X$ starting at $g(\tilde{x_0})$. It's left as an exercise to show that this is a group action.
+Given $\tilde x \in \tilde X$, take a curve $\tilde \mu$ from $\tilde{x_0}$ to $\tilde x$, and so consider $\mu:=p \circ \tilde \mu$, which we lift back up to $\tilde X$ starting at $g(\tilde{x_0})$, and define $T_g(\tilde x)$ to be the endpoint of this lift. It's left as an exercise to show that this is a group action.
 \end{proof}
 
 \begin{prop}
-    Let $\tilde X$ be the universal cover of $X$, let $H \leq \pi_1(X,x_0)$ be a subgroup, and denote $X_H:= \tilde X/H$, the space modded out by induced action of $H$. Then $X_H$ is a covering space of $X$, with projection $p_H:X_H \to X$, and
+    Let $\tilde X$ be the universal cover of $X$, let $H \leq \pi_1(X,x_0)$ be a subgroup, and denote $X_H:= \tilde X/H$, the space modded out by the induced action of $H$. Then $X_H$ is a covering space of $X$, with projection $p_H:X_H \to X$, and
     \[
-    p_{H*}\paren{ \pi_1(X_H,[\tilde{x_0}]) }=H
+    p_{H*}\paren{ \pi_1(X_H,[\tilde{x_0}]) }=H.
     \]
 \end{prop}
 
@@ -1082,12 +1084,12 @@ Given $\tilde x \in \tilde X$, take a curve $\tilde \mu$ from $\tilde{x_0}$ to $
 \begin{thm}[][label=thm:quotientaction]
     Let $\paren{\tilde X,\tilde{x_0}}$ be a simply connected, locally path connected, path connected space. Let $G$ act on $\tilde X$ properly discontinuously, and set $X:= \tilde X/G$ with the natural projection $p:\tilde X \to X$. Then, $\tilde X$ is the universal cover of $X$, and setting $x_0 = p(\tilde x_0)$ gives
     \[
-    \pi_1(X , x_0)\cong G
+    \pi_1(X , x_0)\cong G.
     \]
 \end{thm}
 
 \begin{proof}
-Take $x \in X$, $\tilde x \in p^{-1}(x)$, and let $\tilde U$ be a neighborhood of $\tilde x$ as in the definition, and $U = p(\tilde U)$. Then, $p:\tilde U \to U$ is a homeomorphism, and $p^{-1}(U)=\bigsqcup_{g \in G}g\tilde U.$ Thus, $\tilde X$ is the universal cover, and both $\pi_1(X,x_0)$ and $G$ act on $\tilde X$ by deck transformations. For all $\tilde x_0' \in p^{-1}(x_0)$, there exists a unique $g \in G$ such that $g(\tilde{x}_0) = \tilde x_0'$, and there exists a unique $\gamma \in \pi_1(X,x_0)$ such that $F_\gamma(\tilde x_0)=\tilde x_0'$. The map $\gamma \mapsto g$ is the desired isomorphism.
+Take $x \in X$, $\tilde x \in p^{-1}(x)$, and let $\tilde U$ be a neighborhood of $\tilde x$ as in the definition, and $U = p(\tilde U)$. Then, $p:\tilde U \to U$ is a homeomorphism, and $p^{-1}(U)=\bigsqcup_{g \in G}g\tilde U.$ Thus, $\tilde X$ is the universal cover, and both $\pi_1(X,x_0)$ and $G$ act on $\tilde X$ by deck transformations. For all $\tilde x_0' \in p^{-1}(x_0)$, there exists a unique $g \in G$ such that $g(\tilde{x}_0) = \tilde x_0'$, and there exists a unique $\gamma \in \pi_1(X,x_0)$ such that $\gamma\cdot\tilde x_0=\tilde x_0'$. The map $\gamma \mapsto g$ is the desired isomorphism.
 \end{proof}
 
 \begin{ex}
@@ -1103,9 +1105,9 @@ Take $x \in X$, $\tilde x \in p^{-1}(x)$, and let $\tilde U$ be a neighborhood o
 \section{Simplicial Homology}
 
 \begin{defn}
-Let $v_0,\dots,v_n \in \R^m$ be ordered points such that no points $v_{i_1},\dots,v_{i_k}$ lie in any $k-2$ dimensional affine space. The $n$-\term{simplex} $[v_0,\dots,v_n]$ is the convex hull of $v_0,\dots,v_n$. That is,
+Let $v_0,\dots,v_n \in \R^m$ be ordered points such that no points $v_{i_1},\dots,v_{i_k}$ lie in any $(k-2)$-dimensional affine space. The $n$-\term{simplex} $[v_0,\dots,v_n]$ is the convex hull of $v_0,\dots,v_n$. That is,
 \[
-[v_0,\dots,v_n]= \brax{ \sum t_iv_i \setbar t_i\geq 0, \sum t_i=1 }
+[v_0,\dots,v_n]= \brax{ \sum t_iv_i \setbar t_i\geq 0, \sum t_i=1 }.
 \]
 \end{defn}
 
@@ -1185,7 +1187,7 @@ Such an expression $\sum m_\alpha \sigma_\alpha$ is called a \term{simplicial ch
 \begin{defn}
 The $n\th$ \term{boundary map} $\partial_n :\Delta_n(X) \to \Delta_{n-1}(X)$ is the homomorphism defined on the basis by 
 \[
-\partial_n(\sigma_\alpha)=\sum_{i=0}^{n}(-1)^{i}\sigma_\alpha\big |_{[e_0,\dots,\hat e_i,\dots,e_n]}
+\partial_n(\sigma_\alpha)=\sum_{i=0}^{n}(-1)^{i}\sigma_\alpha\big |_{[e_0,\dots,\hat e_i,\dots,e_n]}.
 \]
 \end{defn}
 
@@ -1218,7 +1220,7 @@ Note that the condition $\partial_{n} \circ \partial_{n+1} \equiv 0$ means that 
 \begin{defn}
 By \Cref{prop:cycle-condition}, the simplicial $n$-chains $\{\Delta_n(X)\}_{n=0}^\infty$ along with the boundary maps $\partial_n:\Delta_n(X)\to \Delta_{n-1}(X)$ form a chain complex. The $n$-th \term{simplicial homology group} of $X$ is
 \[
-H_n^\Delta (X):= \ker(\partial_{n}(X))/\Img \paren{\partial_{n+1}(X)}
+H_n^\Delta (X):= \ker(\partial_{n}(X))/\Img \paren{\partial_{n+1}(X)}.
 \]
 \end{defn}
 
@@ -1240,7 +1242,7 @@ Similar to before, we have $H_k^\Delta(\T^2)=0$ for $k \geq 3$, since there are 
 Now, we observe that the two $2$-simplices $U$ and $L$ have the same image under the boundary map:
 \begin{eq}
     \partial _2U &= b-c+a, \\
-    \partial _2L &= a-c+b,
+    \partial _2L &= a-c+b.
 \end{eq}
 Since $U$ and $L$ generate $\Delta_2(X)$, it follows that $\ker (\partial_2)= \angles{U-L}\cong \Z$, i.e. the free abelian group on one generator. Moreover, there are no $3$-simplices so $\Img(\partial_3)=0$, and we deduce that
 \[
@@ -1252,7 +1254,7 @@ H_1^\Delta(\T^2)=\ker(\partial_1)/\Img(\partial_2)\cong \Z^3/\angles{a+b-c} \con
 \]
 Finally, $x$ is the only $0$-simplex, and is trivially in the kernel of $\partial_0$. Moreover, we saw everything was in the kernel of $\partial_1$, so $\Img (\partial_1)=0$, and we conclude that
 \[
-H_0^\Delta(\T^2)=\ker(\partial_0)/\Img(\partial_1) \cong \Z
+H_0^\Delta(\T^2)=\ker(\partial_0)/\Img(\partial_1) \cong \Z.
 \]
 \end{ex}
 
@@ -1271,9 +1273,9 @@ Let $X$ be a topological space. The group \term{$C_n(X)$} of \term{singular $n$-
 \[
 \brax{ \sigma: \Delta ^n \to X \setbar \sigma \text{ continuous}}.
 \]
-That is
+That is,
 \[
-C_n(X) := \brax{ \sum_{i=1}^m k_i\sigma_i \setbar \sigma_i : \Delta^n \to X, k_i \in \Z, m \in \N}
+C_n(X) := \brax{ \sum_{i=1}^m k_i\sigma_i \setbar \sigma_i : \Delta^n \to X, k_i \in \Z, m \in \N}.
 \]
 Each such $\sigma$ is called a \term{singular simplex}.
 
@@ -1281,7 +1283,7 @@ If $\sigma$ is a singular simplex, we define its \term{boundary} to be
 \[
 \partial \sigma = \sum_{i=0}^n(-1)^i\sigma \circ \iota_i.
 \]
-This extends to a homomorphism $\partial_n:C_n(X) \to C_{n-1}(X)$, and $\partial_{n-1}\circ \partial _n=0$. The \term[singular homology,$H_n$]{$n\th$ singular homology group $H_n(X)$} of $X$ is the $n\th$ homology of the chain complex $C_n(X)$. That is
+This extends to a homomorphism $\partial_n:C_n(X) \to C_{n-1}(X)$, and $\partial_{n-1}\circ \partial _n=0$. The \term[singular homology,$H_n$]{$n\th$ singular homology group $H_n(X)$} of $X$ is the $n\th$ homology of the chain complex $C_n(X)$. That is,
 \[
 H_n(X)=\ker \partial _n/\Img\partial_{n+1}.
 \]
@@ -1289,9 +1291,9 @@ The elements of $\ker \partial _n$ are called \term[cycle,cycles]{$n$-cycles}, a
 \end{defn}
 
 \begin{rmk}
-If $f:X \to Y$ is continuous, and $\sigma:\Delta^n \to X$ is a singular $n$-simplex in $X$, then $f \circ \sigma$ is a singular $n$-simplex in $Y$. Hence $f_*: C_n(X) \to C_n(Y)$  sending $\sigma \mapsto f \circ \sigma$ defines a homomorphism. Moreover
+If $f:X \to Y$ is continuous, and $\sigma:\Delta^n \to X$ is a singular $n$-simplex in $X$, then $f \circ \sigma$ is a singular $n$-simplex in $Y$. Hence $f_*: C_n(X) \to C_n(Y)$  sending $\sigma \mapsto f \circ \sigma$ defines a homomorphism. Moreover,
 \[
-\partial_n \circ f_* = f_* \circ \partial _n
+\partial_n \circ f_* = f_* \circ \partial _n.
 \]
 \end{rmk}
 
@@ -1402,7 +1404,7 @@ Furthermore, $\veps\paren{[mp_0]}=m$.
 \begin{defn}
 The \term[reduced homology]{reduced homology groups} of $X$ are the homologies of the complex
 \[
-\cdots \to C_n(X) \arr[\partial_n]C_{n-1}(X) \arr \cdots \arr C_1(X)\arr[\partial _1]C_0(X) \arr[\veps] \Z \to 0
+\cdots \to C_n(X) \arr[\partial_n]C_{n-1}(X) \arr \cdots \arr C_1(X)\arr[\partial _1]C_0(X) \arr[\veps] \Z \to 0.
 \]
 We write this as
 \[
@@ -1439,9 +1441,9 @@ If $f,g : \brax{C_n} \to \brax{D_n}$ are chain homotopic maps, then the induced 
 \end{claim}
 
 \begin{proof}
-Let $[z] \in H_n(C)$, and we want to show $g_{*n}(z)-f_{*n}(z)=0$, i.e. that it's a boundary. Well if $p$ is a chain homotopy between $f$ and $g$, then
+Let $[z] \in H_n(C)$, and we want to show $g_{*n}([z])-f_{*n}([z])=0$, i.e. that $g_n(z)-f_n(z)$ is a boundary. Well, if $p$ is a chain homotopy between $f$ and $g$, then
 \[
-g_{*n}(z)-f_{*n}(z) = \partial p_n(z)+ p_{n-1}(\partial z)= \partial p_n(z),
+g_n(z)-f_n(z) = \partial p_n(z)+ p_{n-1}(\partial z)= \partial p_n(z),
 \]
 as desired.
 \end{proof}
@@ -1457,7 +1459,7 @@ This will be used to obtain a chain homotopy.
 \end{proof}
 
 \begin{defn}
-A sequence of abelian groups is
+A sequence of abelian groups
 \[
 A_{n} \arr[f_n] A_{n-1} \arr[f_{n-1}] \cdots \arr A_1 \arr[f_1]0
 \]
@@ -1465,7 +1467,7 @@ is said to be an \term[]{exact sequence} if $\Img(f_{n+1})=\ker (f_{n})$ for all
 \[
 0 \to A \arr[f] B \arr[g] C \to 0.
 \]
-That is $f$ is injective, $g$ is surjective, and $\Img (f) = \ker (g)$.
+That is, $f$ is injective, $g$ is surjective, and $\Img (f) = \ker (g)$.
 
 Let $\w{Stuff}=\brax{\w{Stuff}_n}$ be chain complexes, where $\w{Stuff}=A,B,C$. Let $f=\brax{f_n}$ and $g=\brax{g_n}$ be chain maps, with $f:A \to B$ and $g:B \to C$. The sequence
 \[
@@ -1473,9 +1475,9 @@ Let $\w{Stuff}=\brax{\w{Stuff}_n}$ be chain complexes, where $\w{Stuff}=A,B,C$. 
 \]
 is said to be a \term{short exact sequence of chain complexes} if
 \[
-0 \to A_n \arr[f_n]B_n \arr[g_n]C_n \to 0,
+0 \to A_n \arr[f_n]B_n \arr[g_n]C_n \to 0
 \]
-is exact, and the diagram
+is exact for every $n$, and the diagram
 % https://q.uiver.app/#q=WzAsNixbMCwwLCJBX24iXSxbMCwxLCJBX3tuLTF9Il0sWzEsMCwiQl9uIl0sWzEsMSwiQl97bi0xfSJdLFsyLDAsIkNfbiJdLFsyLDEsIkNfe24tMX0iXSxbMCwyLCJmX24iXSxbMSwzLCJmX3tuLTF9Il0sWzAsMSwiYV9uIiwyXSxbMiwzLCJiX24iXSxbMiw0LCJnX24iXSxbMyw1LCJnX3tuLTF9Il0sWzQsNSwiY19uIl1d
 \[\begin{tikzcd}[ampersand replacement=\&,cramped]
 	{A_n} \& {B_n} \& {C_n} \\
@@ -1543,7 +1545,7 @@ Suppose $X$ is a topological space, and suppose $\cA$ is a collection of sets in
 \begin{prop}
 Let $A,B \subset X$ be open such that $A \cup B = X$. Then the following sequence of complexes is exact:
 \[
-0 \to C_n(A \cap B)\arr[(i_{1*},i_{2*})] C_n(A)\oplus C_n(B) \arr[(a,b)\mapsto a-b] C_n^{\{A,B\}}(X)\to 0
+0 \to C_n(A \cap B)\arr[(i_{1*},i_{2*})] C_n(A)\oplus C_n(B) \arr[(a,b)\mapsto a-b] C_n^{\{A,B\}}(X)\to 0.
 \]
 \end{prop}
 
@@ -1553,7 +1555,7 @@ Let $X$ be a topological space, and $\cA$ be as in \Cref{def:collection-interior
 \rho:\brax{C_n(X)} \to \brax{C_n^{\cA}(X)}
 \]
 such that, considering the inclusion $\iota : \brax{C_n^\cA (X)}\to \brax{C_n(X)},$
-we have that $\rho \circ \iota$ and $\iota \circ \rho$ are chain homotopic to the identity. In particular
+we have that $\rho \circ \iota$ and $\iota \circ \rho$ are chain homotopic to the identity. In particular,
 \[
 \iota_*:H_n(C_n^{\cA}(X)) \to H_n(X)
 \]
@@ -1635,7 +1637,7 @@ Exercise.
 \end{proof}
 
 \begin{defn}
-Let $\sigma:=[v_0,\dots,v_n]$ be a simplex. The \term[barycenter]{barycenter} of $\sigma$, denoted \term[]{$b_\sigma$} is the point
+Let $\sigma:=[v_0,\dots,v_n]$ be a simplex. The \term[barycenter]{barycenter} of $\sigma$, denoted \term[]{$b_\sigma$}, is the point
 \[
 b_\sigma := \sum_{i=0}^n\frac{1}{n+1}v_i.
 \]
@@ -1747,7 +1749,7 @@ We define
 S &: C_n(X) \to C_n(X) \\
 T &:C_n(X) \to C_{n+1}(X)
 \end{eq}
-by pushing forward $S$ and $T$ via simplices. That is, defining $S,T$ amounts to defining them on $\sigma : \Delta^n \to X$ continuous. For instance
+by pushing forward $S$ and $T$ via simplices. That is, defining $S,T$ amounts to defining them on $\sigma : \Delta^n \to X$ continuous. For instance,
 \begin{eq}
 S(\sigma) &= \sigma_*\paren{S [ e_0,\dots,e_n]} \\
 &= \sigma_* \paren{\sum m_{\alpha}[w_0^\alpha,\dots,w_n^\alpha]} \\
@@ -1788,7 +1790,7 @@ We claim $\rho$ has all the desired properties. Namely,
     \item $\rho$ is a chain map: \begin{eq}
     \partial \rho(\sigma)= \partial (\id \sigma)-\partial \partial D\sigma - \partial D \partial \sigma = \partial \sigma -\partial D \partial \sigma = \rho(\partial \sigma)
     \end{eq}
-    \item $\rho$ is well-defined: \begin{eq}
+    \item $\rho$ takes values in $C_n^{\cA}(X)$: \begin{eq}
     \rho(\sigma)=\sigma - \partial D \sigma - D \partial \sigma = \sigma - \partial D_{m(\sigma)}\sigma -D\partial \sigma,
     \end{eq}
     and $\partial D_{m(\sigma)}\sigma + D_{m(\sigma)}\partial\sigma =\sigma-S^{m(\sigma)}\sigma$, so
@@ -1808,7 +1810,7 @@ This concludes the proof.
 \end{proof}
 
 \begin{defn}
-Let $A \subset X$. The \term[]{chains in $X$ relative to $A$}, denoted \term[]{$C_n(X,A)$}, is
+Let $A \subset X$. The \term[]{chains in $X$ relative to $A$}, denoted \term[]{$C_n(X,A)$}, are
 \begin{eq}
 C_n(X,A):= C_n(X)/C_n(A).
 \end{eq}
@@ -1919,7 +1921,7 @@ is an isomorphism.
 \end{thm}
 
 \begin{proof}
-Take $B =X-Z$, and use the first excision theorem.
+Take $B =X\sm Z$, and use the first excision theorem.
 \end{proof}
 
 \begin{cor}
@@ -1937,8 +1939,9 @@ H_k(\R^n \sm p) \to H_k (\R^n)\to H_k(\R^n,\R^n\sm p) \to H_{k-1}(\R^n\sm p) \to
 \end{eq}
 says
 \begin{eq}
-H_n(U,U\sm p) = \Z.
+H_k(U,U\sm p) \cong \tilde H_{k-1}(S^{n-1}) = \case{\Z & k=n \\ 0 & k \neq n}.
 \end{eq}
+The same holds for $V$ with $m$ in place of $n$, and a homeomorphism $\vphi:U\to V$ induces isomorphisms $H_k(U,U\sm p)\cong H_k(V,V\sm\vphi(p))$, so $m=n$.
 \end{proof}
 
 \subsection{Homology of quotients}
@@ -2142,7 +2145,7 @@ Surjectivity is similar.
 \begin{rmk}
 This claim is sufficient to prove the desired isomorphism $H_n^\Delta \cong H_n$, since
 \begin{eq}
-H_n^\Delta(X) \cong H_n^\Delta(X^{n+1}) \cong H_n(X^{n+1}) \cong H_n(X)
+H_n^\Delta(X) \cong H_n^\Delta(X^{n+1}) \cong H_n(X^{n+1}) \cong H_n(X).
 \end{eq}
 \end{rmk}
 
@@ -2170,7 +2173,7 @@ The degree has some basic properties:
 \begin{proof}
 (1) and (2) are easy to show. (3) follows from \Cref{thm:homo-invar-of-hom}. (4) follows from $S^n \sm \{p\}$ being contractible.
 
-For (5), assume WLOG that $i=n+1$. Let $U = S^n\cap \{x_{n+1}\ge 0\}$ and $L = S^n\cap \{x_{n+1}\le 0\}$. Let $\sigma_1 : \Delta^n \to U$ be a homeomorphism such that $\partial \Delta^n$ is mapped to $U \cap \{x_{n+1}=0\}$. Then take $\sigma_2 = A_{n+1}\circ\sigma_1$, and observe $\sigma_2$ is a homeomorphism of $\Delta^n \to L$.
+For (5), assume WLOG that $i=n+1$. Let $U = S^n\cap \{x_{n+1}\ge 0\}$ and $L = S^n\cap \{x_{n+1}\le 0\}$. Let $\sigma_1 : \Delta^n \to U$ be a homeomorphism such that $\partial \Delta^n$ is mapped to $U \cap \{x_{n+1}=0\}$. Then take $\sigma_2 = A_{n+1}\circ\sigma_1$, and observe $\sigma_2$ is a homeomorphism $\Delta^n \to L$.
 
 We claim $\sigma_1 - \sigma_2$ is a generator of $H_n(S^n)$. Clearly $\partial(\sigma_1-\sigma_2)=0$ because they agree on the boundary, thus $[\sigma_1-\sigma_2] \in H_n(S^n)$. Moreover, we have
 \begin{eq}
@@ -2179,7 +2182,7 @@ H_n(S^n) &\arr[\sim] H_n(S^n,L) \\
 \end{eq}
 but additionally
 \begin{eq}
-H_n(\Delta^n,\partial\Delta^n) &\arr[\sigma_1] H_n(S^n,L) \\
+H_n(\Delta^n,\partial\Delta^n) &\arr[\sigma_{1*}] H_n(S^n,L) \\
 \id & \mapsto \sigma_1.
 \end{eq}
 Thus if we show that \begin{eq}
@@ -2200,7 +2203,7 @@ thus the desired map is an isomorphism.
 
 Now (5) is clear, since $A_{n+1}$ maps $\sigma_1 -\sigma_2 \mapsto \sigma_2-\sigma_1$, then $\deg =-1$.
 
-For (6), if $A \sim \id$, then $(-1)^{n+1}=1$ and so $n$ is odd. On the other hand, if $n$ is odd, then let $2m=n+1$, and we have $S^n \subset \R^{n+1} = \R^{2m}\cong \C^m$, and consider the homotopy $H(X,t)=e^{it}X$.
+For (6), if $A \sim \id$, then $(-1)^{n+1}=1$ and so $n$ is odd. On the other hand, if $n$ is odd, then let $2m=n+1$, and we have $S^n \subset \R^{n+1} = \R^{2m}\cong \C^m$, and consider the homotopy $H(X,t)=e^{it}X$ for $t \in [0,\pi]$.
 \end{proof}
 
 \begin{thm}[Hairy Ball Theorem] \label{thm:hairy-ball}
@@ -2212,7 +2215,7 @@ If $n$ is odd, then $S^n\subset \R^{n+1}=\R^{2m}$, and define
 \begin{eq}
 V(x_1,\dots,x_{2m}) = \paren{x_2,-x_1,x_4,-x_3,\dots,x_{2m},-x_{2m-1}},
 \end{eq}
-which one sees satisfies the non-zero and tangent condition. Converely, suppose such a $V$ exists, and assume WLOG that $\norm{V} = 1$. Consider the homotopy \begin{eq}
+which one sees satisfies the non-zero and tangent condition. Conversely, suppose such a $V$ exists, and assume WLOG that $\norm{V} = 1$. Consider the homotopy \begin{eq}
 H(x,t):=\cos(t)x + \sin(t)V(x):S^n \times [0,\pi] \to S^n,
 \end{eq}
 and observe
@@ -2237,7 +2240,7 @@ provides a homotopy between $f$ and $A$.
 \end{proof}
 
 \begin{cor}
-Suppose $n$ is even, and a group $G$ acts freely on $S^n$. If $fx \ne x$ for all $f \in G\sm \{1\}$, then $G \cong \Z/2\Z$.
+Suppose $n$ is even, and a group $G$ acts freely on $S^n$. If $fx \ne x$ for all $f \in G\sm \{1\}$, then $G$ is trivial or $G \cong \Z/2\Z$.
 \end{cor}
 
 \begin{proof}
@@ -2253,7 +2256,7 @@ f \sim A &\implies \deg f = -1 \\
 \subsection{Local Degree}
 
 \begin{notethm}[Motivation]
-We've seen the definition of a ``global'' degree of a map $f:S^n \to S^n$. In general, however, it's helpful to consider a ``local'' degree of a map. We 
+We've seen the definition of a ``global'' degree of a map $f:S^n \to S^n$. In general, however, it's helpful to consider a ``local'' degree of a map.
 \end{notethm}
 
 Suppose $f:S^n \to S^n$ is continuous, and suppose further that $y \in S^n$ is such that $f^{-1}(y) = \brax{X_1,\dots,X_m}$, i.e. the preimage of $y$ is finite. Choose $V\ni y$ open such that
@@ -2262,13 +2265,13 @@ f^{-1}(V) = \coprod_{i=1}^m U_i, \quad X_i \in U_i.
 \end{eq}
 Now consider the short exact sequence
 \begin{eq}
-0 \to C_n(S^n \sm \{y\}) \to C_n(S^n) \arr[p] C_n(S^n,S^n\sm \{0\} ) \to 0,
+0 \to C_n(S^n \sm \{y\}) \to C_n(S^n) \arr[p] C_n(S^n,S^n\sm \{y\} ) \to 0,
 \end{eq}
 which induces the long exact sequence
 \begin{eq}
-H_n(S^n \sm \{y\}) \to H_n(S^n) \arr[p_*] H_n(S^n,S^n \sm \{y\}) \to H_{n-1}(S_n\sm \{y\}),
+H_n(S^n \sm \{y\}) \to H_n(S^n) \arr[p_*] H_n(S^n,S^n \sm \{y\}) \to H_{n-1}(S^n\sm \{y\}),
 \end{eq}
-but $S_n \sm \{y\}$ is contractible, so we just have
+but $S^n \sm \{y\}$ is contractible, so we just have
 \begin{eq}
 0 \to H_n(S^n) \arr[p_*] H_n(S^n,S^n \sm \{y\}) \to 0,
 \end{eq}
@@ -2298,7 +2301,7 @@ hence $p_*$ is an isomorphism. Now we have the commutative diagram
 
 Hence $H_n(U_j,U_j \sm \{X_j\})$ is generated by
 \begin{eq}
-\tilde p_{n*} \paren{\tilde i_{jn*}}^{-1}(\alpha)= \alpha_i,
+\tilde p_{n*} \paren{\tilde i_{jn*}}^{-1}(\alpha)= \alpha_j,
 \end{eq}
 and $H_n(V,V \sm \{y\})$ is generated by 
 \begin{eq}
@@ -2311,7 +2314,7 @@ thus
 \begin{defn}
 This $m_i$ above is called the \term[]{local degree} of $f$ at $X_i$, denoted \term[]{$\deg_{X_i}(f)$}. In other words,
 \begin{eq}
-\deg_{X_i}(f)= \frac{f_{n*}(\alpha _i)}{\tilde \alpha_i}
+\deg_{X_i}(f)= \frac{(f|_{U_i})_{n*}(\alpha _i)}{\tilde \alpha}.
 \end{eq}
 \end{defn}
 
@@ -2323,7 +2326,7 @@ For $f:S^n \to S^n$ as in the above discussion,
 \end{thm}
 
 \begin{rmk}
-Suppose $f:U_i \to V$ is a homeomorphism. Then $\deg_{X_i}f = \pm 1$.
+Suppose $f|_{U_i}:U_i \to V$ is a homeomorphism. Then $\deg_{X_i}f = \pm 1$.
 \end{rmk}
 
 \begin{cor}
@@ -2335,7 +2338,7 @@ By \Cref{prop:6-degree-props}, $\deg (f) \ne 0 \implies f$ is surjective. Well, 
 \end{proof}
 
 \begin{rmk}
-Suppose $f:S^n \to S^n$ is smooth and $y$ is such that $f^{-1}(y)= \{x_1,\dots,x_k\}$, where $f$ is a local diffeomorphism around each $x_i$. Then $\deg f = 1$ (resp. $-1$) if and only if $D_{x_i}f$ is orientation preserving (resp. reversing).
+Suppose $f:S^n \to S^n$ is smooth and $y$ is such that $f^{-1}(y)= \{x_1,\dots,x_k\}$, where $f$ is a local diffeomorphism around each $x_i$. Then $\deg_{x_i} f = 1$ (resp. $-1$) if and only if $D_{x_i}f$ is orientation preserving (resp. reversing).
 \end{rmk}
 
 \begin{ex}
@@ -2343,7 +2346,7 @@ For every $k \in \Z$, the map $e^{i\theta} \mapsto e^{i\theta k}:S^1 \to S^1$ ha
 \end{ex}
 
 \begin{exercise}[]
-Let $\sigma_j(x):= \exp\paren{\frac{2\pi i (j+x)}{k}}:[0,1] \to S^1$. Show that for all $k$, $\sum_{j=0}^{k-1}\sigma _j$ is a generator of $H_1(S^1)$, and is holomologous to $\sigma := e^{2\pi i x}$. Use this to compute $\deg (e^{i\theta} \mapsto e^{i\theta k})$.
+Let $\sigma_j(x):= \exp\paren{\frac{2\pi i (j+x)}{k}}:[0,1] \to S^1$. Show that for all $k$, $\sum_{j=0}^{k-1}\sigma _j$ is a generator of $H_1(S^1)$, and is homologous to $\sigma := e^{2\pi i x}$. Use this to compute $\deg (e^{i\theta} \mapsto e^{i\theta k})$.
 \end{exercise}
 
 \tikzfig{exponential-circle-map}
@@ -2351,13 +2354,13 @@ Let $\sigma_j(x):= \exp\paren{\frac{2\pi i (j+x)}{k}}:[0,1] \to S^1$. Show that 
 We see that the local maps are orientation-preserving, so
 
 \begin{eq}
-\deg (e^{i\theta} \mapsto e^{i \theta k}) = \sum_{j=0}^{k-1} \deg_{x_i} f_i = k
+\deg (e^{i\theta} \mapsto e^{i \theta k}) = \sum_{j=0}^{k-1} \deg_{x_j} f = k.
 \end{eq}
 
 \begin{thm}
-Let $X$ be a CW-complex with skeleton $X^k$. Then
+Let $X$ be a CW complex with skeleton $X^k$. Then
 \begin{enumerate}
-\item $H_k(X^k,X^{k-1})$ is the free abelian group with generates corresponding to $k$-cells.
+\item $H_k(X^k,X^{k-1})$ is the free abelian group with generators corresponding to $k$-cells.
 \item $H_i(X^k)=\{0\}$ for all $i \ge k+1$.
 \item $i:X^k \to X$ induces an isomorphism on $H_j$ for all $j \le k-1$.
 \end{enumerate}
@@ -2373,36 +2376,36 @@ Observe that we have the following maps:
 % https://q.uiver.app/#q=WzAsNSxbMCwxLCJIX2soWF5rLFhee2stMX0pIl0sWzEsMCwiSF97ay0xfShYXntrLTF9KSJdLFsyLDEsIkhfe2stMX0oWF57ay0xfSxYXntrLTJ9KSJdLFszLDIsIkhfe2stMn0oWF57ay0yfSkiXSxbNCwxLCJIX2soWF57ay0yfSxYXntrLTN9KSJdLFswLDEsImRfayJdLFsxLDIsInBfe2stMX0iXSxbMiwzLCJkX3trLTJ9Il0sWzMsNCwicF9rIl1d
 \[\begin{tikzcd}[ampersand replacement=\&,cramped]
 	\& {H_{k-1}(X^{k-1})} \&\&\& \\
-	{H_k(X^k,X^{k-1})} \&\& {H_{k-1}(X^{k-1},X^{k-2})} \&\& {H_k(X^{k-2},X^{k-3})} \\
+	{H_k(X^k,X^{k-1})} \&\& {H_{k-1}(X^{k-1},X^{k-2})} \&\& {H_{k-2}(X^{k-2},X^{k-3})} \\
 	\&\&\& {H_{k-2}(X^{k-2})}
 	\arrow["{p_{k-1}}", from=1-2, to=2-3]
 	\arrow["{d_k}", from=2-1, to=1-2]
-	\arrow["{d_{k-2}}", from=2-3, to=3-4]
-	\arrow["{p_k}", from=3-4, to=2-5]
+	\arrow["{d_{k-1}}", from=2-3, to=3-4]
+	\arrow["{p_{k-2}}", from=3-4, to=2-5]
 \end{tikzcd}\]
 So we may define the composed maps
 % https://q.uiver.app/#q=WzAsNSxbMCwxLCJIX2soWF5rLFhee2stMX0pIl0sWzEsMCwiSF97ay0xfShYXntrLTF9KSJdLFsyLDEsIkhfe2stMX0oWF57ay0xfSxYXntrLTJ9KSJdLFszLDIsIkhfe2stMn0oWF57ay0yfSkiXSxbNCwxLCJIX2soWF57ay0yfSxYXntrLTN9KSJdLFswLDEsImRfayJdLFsxLDIsInBfe2stMX0iXSxbMiwzLCJkX3trLTJ9Il0sWzMsNCwicF9rIl0sWzAsMiwiXFxwYXJ0aWFsX3trfSIsMCx7ImNvbG91ciI6WzI0MCw2MCw2MF19LFsyNDAsNjAsNjAsMV1dLFsyLDQsIlxccGFydGlhbF97ay0xfSIsMCx7ImNvbG91ciI6WzI0MCw2MCw2MF19LFsyNDAsNjAsNjAsMV1dXQ==
 \[\begin{tikzcd}[ampersand replacement=\&,cramped]
 	\& {H_{k-1}(X^{k-1})} \&\&\& \\
-	{H_k(X^k,X^{k-1})} \&\& {H_{k-1}(X^{k-1},X^{k-2})} \&\& {H_k(X^{k-2},X^{k-3})} \\
+	{H_k(X^k,X^{k-1})} \&\& {H_{k-1}(X^{k-1},X^{k-2})} \&\& {H_{k-2}(X^{k-2},X^{k-3})} \\
 	\&\&\& {H_{k-2}(X^{k-2})}
 	\arrow["{p_{k-1}}", from=1-2, to=2-3]
 	\arrow["{d_k}", from=2-1, to=1-2]
 	\arrow["{\partial_{k}}", color={rgb,255:red,92;green,92;blue,214}, from=2-1, to=2-3]
 	\arrow["{\partial_{k-1}}", color={rgb,255:red,92;green,92;blue,214}, from=2-3, to=2-5]
-	\arrow["{d_{k-2}}", from=2-3, to=3-4]
-	\arrow["{p_k}", from=3-4, to=2-5]
+	\arrow["{d_{k-1}}", from=2-3, to=3-4]
+	\arrow["{p_{k-2}}", from=3-4, to=2-5]
 \end{tikzcd}\]
 
 \begin{rmk}
 With $ \partial_k $ defined as above, we have
 \begin{eq}
-\partial _{k-1} \circ \partial _k = 0
+\partial _{k-1} \circ \partial _k = 0.
 \end{eq}
 \end{rmk}
 
 \begin{proof}
-The $ p_{k-1} $ and $ d_{k-1} $ are in a long exact sequence, hence $ p_{k-1} \circ d_{k-1}=0 $.
+The $ p_{k-1} $ and $ d_{k-1} $ are consecutive maps in a long exact sequence, hence $ d_{k-1} \circ p_{k-1}=0 $, and $\partial_{k-1}\circ\partial_k = p_{k-2}\circ (d_{k-1}\circ p_{k-1})\circ d_k = 0$.
 \end{proof}
 
 \begin{defn}
@@ -2412,7 +2415,7 @@ The cellular chain complex of a CW complex $ X $ with skeleton $ X^k $ is
 \end{eq}
 defined above. The \term[]{cellular homology group} of $ X $ is
 \begin{eq}
-H_k^{\CW}( X ) := \frac{\ker \partial_k}{\Img \partial_{k+1}}
+H_k^{\CW}( X ) := \frac{\ker \partial_k}{\Img \partial_{k+1}}.
 \end{eq}
 \end{defn}
 
@@ -2429,7 +2432,7 @@ We expand the diagram from above:
 	\&\&\& {\ovrbr{H_{k-1}(X^k,X^{k-1})}{0}} \& \\
 	\&\& {\ovrbr{H_{k-1}(X^k)}{H_{k-1}(X)}} \\
 	\& {H_{k-1}(X^{k-1})} \\
-	{H_k(X^k,X^{k-1})} \&\& {H_{k-1}(X^{k-1},X^{k-2})} \&\& {H_k(X^{k-2},X^{k-3})} \\
+	{H_k(X^k,X^{k-1})} \&\& {H_{k-1}(X^{k-1},X^{k-2})} \&\& {H_{k-2}(X^{k-2},X^{k-3})} \\
 	\&\&\& {H_{k-2}(X^{k-2})}
 	\arrow[from=2-3, to=1-4]
 	\arrow["{i_{k-1}}", from=3-2, to=2-3]
@@ -2437,12 +2440,12 @@ We expand the diagram from above:
 	\arrow["{d_k}", from=4-1, to=3-2]
 	\arrow["{\partial_{k}}", color={rgb,255:red,92;green,92;blue,214}, from=4-1, to=4-3]
 	\arrow["{\partial_{k-1}}", color={rgb,255:red,92;green,92;blue,214}, from=4-3, to=4-5]
-	\arrow["{d_{k-2}}", from=4-3, to=5-4]
-	\arrow["{p_k}", from=5-4, to=4-5]
+	\arrow["{d_{k-1}}", from=4-3, to=5-4]
+	\arrow["{p_{k-2}}", from=5-4, to=4-5]
 \end{tikzcd}\]
 It follows that
 \begin{eq}
-H_{k-1}( X ) \simeq \frac{H_{k-1}( X_{k-1} )}{\ker ( i_{k-1} )} = \frac{H_{k-1}( X_{k-1} )}{\Img(d_k)}.
+H_{k-1}( X ) \simeq \frac{H_{k-1}( X^{k-1} )}{\ker ( i_{k-1} )} = \frac{H_{k-1}( X^{k-1} )}{\Img(d_k)}.
 \end{eq}
 Now observe
 % https://q.uiver.app/#q=WzAsOCxbMCwzLCJIX2soWF5rLFhee2stMX0pIl0sWzEsMiwiSF97ay0xfShYXntrLTF9KSJdLFsyLDMsIkhfe2stMX0oWF57ay0xfSxYXntrLTJ9KSJdLFszLDQsIkhfe2stMn0oWF57ay0yfSkiXSxbNCwzLCJIX2soWF57ay0yfSxYXntrLTN9KSJdLFsyLDEsIntIX3trLTF9KFgpfSJdLFszLDAsInswfSJdLFswLDEsIlxcb3ZyYnJ7SF97ay0xfShYXntrLTJ9KX17MH0iLFsyNDAsNjAsNjAsMV1dLFswLDEsImRfayJdLFsxLDIsInBfe2stMX0iLDAseyJjb2xvdXIiOlsyNDAsNjAsNjBdLCJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJob29rIiwic2lkZSI6InRvcCJ9fX0sWzI0MCw2MCw2MCwxXV0sWzIsMywiZF97ay0yfSJdLFszLDQsInBfayJdLFswLDIsIlxccGFydGlhbF97a30iXSxbMiw0LCJcXHBhcnRpYWxfe2stMX0iXSxbMSw1LCJpX3trLTF9Il0sWzUsNl0sWzcsMSwiIiwwLHsiY29sb3VyIjpbMjQwLDYwLDYwXX1dXQ==
@@ -2450,7 +2453,7 @@ Now observe
 	\&\&\& {{0}} \& \\
 	\textcolor{rgb,255:red,92;green,92;blue,214}{{\ovrbr{H_{k-1}(X^{k-2})}{0}}} \&\& {{H_{k-1}(X)}} \\
 	\& {H_{k-1}(X^{k-1})} \\
-	{H_k(X^k,X^{k-1})} \&\& {H_{k-1}(X^{k-1},X^{k-2})} \&\& {H_k(X^{k-2},X^{k-3})} \\
+	{H_k(X^k,X^{k-1})} \&\& {H_{k-1}(X^{k-1},X^{k-2})} \&\& {H_{k-2}(X^{k-2},X^{k-3})} \\
 	\&\&\& {H_{k-2}(X^{k-2})}
 	\arrow[color={rgb,255:red,92;green,92;blue,214}, from=2-1, to=3-2]
 	\arrow[from=2-3, to=1-4]
@@ -2459,13 +2462,13 @@ Now observe
 	\arrow["{d_k}", from=4-1, to=3-2]
 	\arrow["{\partial_{k}}", from=4-1, to=4-3]
 	\arrow["{\partial_{k-1}}", from=4-3, to=4-5]
-	\arrow["{d_{k-2}}", from=4-3, to=5-4]
-	\arrow["{p_k}", from=5-4, to=4-5]
+	\arrow["{d_{k-1}}", from=4-3, to=5-4]
+	\arrow["{p_{k-2}}", from=5-4, to=4-5]
 \end{tikzcd}\]
 
 so $ p_{k-1} $ is injective, and
 \begin{eq}
-\frac{H_{k-1}( X_{k-1} )}{\Img(d_k)} \simeq \frac{\Img(p_{k-1})}{\Img(\partial _k)} \simeq \frac{\ker(d_{k-1})}{\Img(\partial _k)}.
+\frac{H_{k-1}( X^{k-1} )}{\Img(d_k)} \simeq \frac{\Img(p_{k-1})}{\Img(\partial _k)} \simeq \frac{\ker(d_{k-1})}{\Img(\partial _k)}.
 \end{eq}
 Next,
 % https://q.uiver.app/#q=WzAsOSxbMCwzLCJIX2soWF5rLFhee2stMX0pIl0sWzEsMiwiSF97ay0xfShYXntrLTF9KSJdLFsyLDMsIkhfe2stMX0oWF57ay0xfSxYXntrLTJ9KSJdLFszLDQsIkhfe2stMn0oWF57ay0yfSkiXSxbNCwzLCJIX2soWF57ay0yfSxYXntrLTN9KSJdLFsyLDEsIntIX3trLTF9KFgpfSJdLFszLDAsInswfSJdLFswLDEsIjAiXSxbMiw1LCJcXHVuZGJye0hfe2stMn0oWF57ay0zfSl9ezB9IixbMjQwLDYwLDYwLDFdXSxbMCwxLCJkX2siXSxbMSwyLCJwX3trLTF9IiwwLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiaG9vayIsInNpZGUiOiJ0b3AifX19XSxbMiwzLCJkX3trLTJ9Il0sWzMsNCwicF97ay0yfSJdLFswLDIsIlxccGFydGlhbF97a30iXSxbMiw0LCJcXHBhcnRpYWxfe2stMX0iXSxbMSw1LCJpX3trLTF9Il0sWzUsNl0sWzcsMV0sWzgsMywiIiwwLHsiY29sb3VyIjpbMjQwLDYwLDYwXX1dXQ==
@@ -2473,7 +2476,7 @@ Next,
 	\&\&\& {{0}} \& \\
 	0 \&\& {{H_{k-1}(X)}} \\
 	\& {H_{k-1}(X^{k-1})} \\
-	{H_k(X^k,X^{k-1})} \&\& {H_{k-1}(X^{k-1},X^{k-2})} \&\& {H_k(X^{k-2},X^{k-3})} \\
+	{H_k(X^k,X^{k-1})} \&\& {H_{k-1}(X^{k-1},X^{k-2})} \&\& {H_{k-2}(X^{k-2},X^{k-3})} \\
 	\&\&\& {H_{k-2}(X^{k-2})} \\
 	\&\& \textcolor{rgb,255:red,92;green,92;blue,214}{{\undbr{H_{k-2}(X^{k-3})}{0}}}
 	\arrow[from=2-1, to=3-2]
@@ -2483,15 +2486,15 @@ Next,
 	\arrow["{d_k}", from=4-1, to=3-2]
 	\arrow["{\partial_{k}}", from=4-1, to=4-3]
 	\arrow["{\partial_{k-1}}", from=4-3, to=4-5]
-	\arrow["{d_{k-2}}", from=4-3, to=5-4]
+	\arrow["{d_{k-1}}", from=4-3, to=5-4]
 	\arrow["{p_{k-2}}", from=5-4, to=4-5]
 	\arrow[color={rgb,255:red,92;green,92;blue,214}, from=6-3, to=5-4]
 \end{tikzcd}\]
 so we conclude that
 \begin{eq}
-\cdots \simeq \frac{\ker ( \partial_{k-1} )}{ \Img(\partial_k) } = H_{k-1}^{\CW} 
+\cdots \simeq \frac{\ker ( \partial_{k-1} )}{ \Img(\partial_k) } = H_{k-1}^{\CW}(X), 
 \end{eq}
-as desired
+as desired.
 \end{proof}
 
 \begin{cor}
@@ -2509,7 +2512,7 @@ If $ X $ has at most $ n( k ) < \infty $ $ k $-cells, then $ H_k( X^k ) $ is gen
 \end{cor}
 
 \begin{defn}
-Let $ X $ be a finite CW complex with skelton $ X^k $. Denote by $ n( k ) $ the number of $ k $-cells. The \term[]{Euler characteristic} of $ X $ is 
+Let $ X $ be a finite CW complex with skeleton $ X^k $. Denote by $ n( k ) $ the number of $ k $-cells. The \term[]{Euler characteristic} of $ X $ is 
 \begin{eq}
 \chi(X) = \sum_{k=0}^\infty ( -1 )^k n( k ).
 \end{eq}
@@ -2531,9 +2534,9 @@ Let
 \begin{eq}
 C_n \arr[\partial_n] C_{n-1} \arr[\partial_{n-1}] \cdots
 \end{eq}
-be a chain complex with $ C_1 $ a finitely generated abelian group. Then
+be a chain complex of finitely generated abelian groups. Then
 \begin{eq}
-\sum ( -1 )^k \rank(C_k) = \sum ( -1)^k \rank ( H_n( C_k ) ). \label{eq:rank-sum-equivalence-lemma}
+\sum ( -1 )^k \rank(C_k) = \sum ( -1)^k \rank ( H_k( C ) ). \label{eq:rank-sum-equivalence-lemma}
 \end{eq}
 \end{lem}
 \begin{proof}
@@ -2554,9 +2557,9 @@ Let $X$ be a CW complex with an $n$-cell $e_{\alpha}^{n}$ and, for any $(n-1)$-c
 \begin{eq}
 S_{\alpha}^{n-1} \to X^{n-1} \to S_{\beta}^{n-1}
 \end{eq}
-of the attatching map of $e_{\alpha}^{n}$ with the quotient map collapsing $X^{n-1}\sm e_{\beta}^{n-1}$ to a point. Let $d_{\alpha \beta}$ be the degree of this composed map. Then
+of the attaching map of $e_{\alpha}^{n}$ with the quotient map collapsing $X^{n-1}\sm e_{\beta}^{n-1}$ to a point. Let $d_{\alpha \beta}$ be the degree of this composed map. Then
 \begin{eq}
-d_{n}(e_{\alpha}^{n}) = \sum_{\beta} d_{\alpha\beta}e_{\beta}^{n-1}.
+\partial_{n}(e_{\alpha}^{n}) = \sum_{\beta} d_{\alpha\beta}e_{\beta}^{n-1}.
 \end{eq}
 \end{thm}
 
@@ -2565,26 +2568,42 @@ Consider the torus.
 
 \tikzfig{figure-01}
 
-Not sure about this example either. Will fix!
+The torus $T$ has a CW structure with one $0$-cell $v$, two $1$-cells $a,b$, and one $2$-cell $e$, attached along the word $bab^{-1}a^{-1}$ read around the boundary of the square. The cellular chain complex is
+\begin{eq}
+0 \arr \Z e \arr[\partial_2] \Z a \oplus \Z b \arr[\partial_1] \Z v \arr 0.
+\end{eq}
+Since $T$ is path connected, $H_0(T) = \Z v/\Img \partial_1 \simeq \Z$, which forces $\partial_1 = 0$. For $\partial_2$, the coefficient $d_{ea}$ is the degree of the composition
+\begin{eq}
+S^1 \to X^1 = S_a^1 \lor S_b^1 \to S_a^1,
+\end{eq}
+which collapses $b$ to a point. Going around the boundary of the square, this map traverses $a$ once forward and once backward, so it is the loop $aa^{-1}$ (up to reparametrization), which is nullhomotopic. Hence $d_{ea} = 0$, and likewise $d_{eb}=0$, so $\partial_2 = 0$. We conclude that
+\begin{eq}
+H_k(T) = \case{\Z & k=0,2, \\ \Z^2 & k=1, \\ 0 & \otherwise.}
+\end{eq}
+As a check, $\chi(T) = 1 - 2 + 1 = 0$, which agrees with the alternating sum of the ranks above.
 \end{ex}
 
 \begin{ex}
-We compute the homologies of $\R\P^{n}$, which has a $1$-cell in each dimension, and a $k$-skeleton $\R\P^{k}$.
+We compute the homologies of $\R\P^{n}$, which has one cell in each dimension, and a $k$-skeleton $\R\P^{k}$.
 
 \tikzfig{figure-02}
 
 We claim that when $k$ is even, $\partial_{k}(e_{k})=2e_{k-1}$. When $k$ is odd, $\partial_{k}(e_{k})=0$. If $N$ is the north pole of $e_{k-1}$, then
 \begin{eq}
-\paren{\vphi^{k}}^{-1}(\{N\}) = \{x,y\}
+\paren{\vphi^{k}}^{-1}(\{N\}) = \{x,y\}.
 \end{eq}
-Let $V$ be a neighborhood of $N$, and $U_{x}$, $U_{y}$ distinct neighborhoods of $x,y$ such that $U_{x}\to V$ and $U_{y}\to V$ are homeomorphisms. Then $\deg \vphi = \deg_{x}\vphi + \deg_{y}\vphi$
+Let $V$ be a neighborhood of $N$, and $U_{x}$, $U_{y}$ distinct neighborhoods of $x,y$ such that $U_{x}\to V$ and $U_{y}\to V$ are homeomorphisms. Then $\deg \vphi = \deg_{x}\vphi + \deg_{y}\vphi$. Note that $y=-x$, and near $y$ we have $\vphi = \vphi \circ A$, where $A$ is the antipodal map of $S^{k-1}$, which has degree $(-1)^k$ by \Cref{prop:6-degree-props}. Hence
+\begin{eq}
+\deg_y \vphi = (-1)^k \deg_x \vphi = \pm (-1)^k,
+\end{eq}
+so $\deg \vphi = \pm(1+(-1)^k)$, which is $\pm 2$ when $k$ is even and $0$ when $k$ is odd.
 
 \end{ex}
 
 \section{Homology With Coefficients}
 
 \begin{defn}
-Let $G$ be an abelian group, and $X$ a space. Let \term[]{$C_n(X;G)$} $=\{\sum a_\alpha \sigma_\alpha\}$ be finite sums with $a_\alpha \in G$ and $\sigma_\alpha :\Delta^n \to X$ a $n$-simplex. The elements of $C_n(X;G)$ are called \term[]{$G$-chains}, and we define
+Let $G$ be an abelian group, and $X$ a space. Let \term[]{$C_n(X;G)$} $=\{\sum a_\alpha \sigma_\alpha\}$ be finite sums with $a_\alpha \in G$ and $\sigma_\alpha :\Delta^n \to X$ an $n$-simplex. The elements of $C_n(X;G)$ are called \term[]{$G$-chains}, and we define
 \begin{eq}
 \partial_n :C_n(X;G) &\to C_{n-1}(X;G), \\
  \sum a_\alpha \sigma _\alpha & \maps \sum a_\alpha \partial (\sigma_\alpha).
@@ -2602,7 +2621,7 @@ Everything works mostly the same for this homology, including
 \end{itemize}
 We also have some familiar equalities:
 \begin{eq}
-H_0(X;G) &=G \text{ if  } X \text{ is connected, } \\
+H_0(X;G) &=G \text{ if  } X \text{ is path connected, } \\
 H_n(S^n;G) &\simeq G.
 \end{eq}
 \end{rmk}
@@ -2620,9 +2639,9 @@ Again, $X=\R\P^n$ has one cell in each dimension, and $X^k = \R\P^k$, with the a
 
 Now for the mod-2 cellular homology,
 \begin{eq}
-\partial _k(U_{k+1}) = \paren{\deg^{ \text{mod }2 }\vphi_{k+1}}  \cdot U_k
+\partial _{k+1}(U_{k+1}) = \paren{\deg^{ \text{mod }2 }\vphi_{k+1}}  \cdot U_k.
 \end{eq}
-Now $\vphi_{k+1}$ is a 2-to-1 map, and the degree is the sum of local degrees, and the local degrees must be invertivle elements of $G=\Z/2\Z$, hence they're both $1$, and we conclude that $\deg^{ \text{mod }2 }\vphi_{k+1} = 1+1=0$. Hence $\partial_{k+1}(U_{k+1})=0$. Now
+Now $\vphi_{k+1}$ is a 2-to-1 map, and the degree is the sum of local degrees, and the local degrees must be invertible elements of $G=\Z/2\Z$, hence they're both $1$, and we conclude that $\deg^{ \text{mod }2 }\vphi_{k+1} = 1+1=0$. Hence $\partial_{k+1}(U_{k+1})=0$. Now
 \begin{eq}
 H_k(\R\P^n;\Z/2\Z) \simeq H_k^{\CW}(\R\P^n ; \Z/2\Z),
 \end{eq}
@@ -2632,7 +2651,7 @@ and we compute the cellular homology structure by
 \end{eq}
 We conclude that
 \begin{eq}
-H_k(\R\P^n, \Z/2\Z) = \begin{cases}
+H_k(\R\P^n; \Z/2\Z) = \begin{cases}
 \Z/2\Z & k \le n, \\ 0 & k>n.
 \end{cases}
 \end{eq}
@@ -2640,16 +2659,16 @@ H_k(\R\P^n, \Z/2\Z) = \begin{cases}
 
 
 \begin{notethm}[Motivation]
-Our goal will be to show that homology with coefficients is actually strongly related regular homology with $\Z$. That is, we can compute $H_n(C;G)$ by knowing $H_n(C)$ and $G$.
+Our goal will be to show that homology with coefficients is actually strongly related to regular homology with $\Z$. That is, we can compute $H_n(C;G)$ by knowing $H_n(C)$ and $G$.
 \end{notethm}
 
 \begin{defn}
 Let $A_1,A_2$ be abelian groups. The \term[]{tensor product} of $A_1$ and $A_2$ is an abelian group \term[]{$A_1 \otimes A_2$} together with a bilinear map
 \begin{eq}
 \otimes : A_1 \times A_2 &\to A_1\otimes A_2 \\
-(a_1,a_1) & \mapsto a_1\otimes a_2
+(a_1,a_2) & \mapsto a_1\otimes a_2
 \end{eq}
-with the following universal property: if $T:A_1\times A_2 \to B$  is bilnear, then there exists a unique map $\vphi:A_1\otimes A_2 \to B$ which makes the following diagram commute:
+with the following universal property: if $T:A_1\times A_2 \to B$  is bilinear, then there exists a unique map $\vphi:A_1\otimes A_2 \to B$ which makes the following diagram commute:
 
 \tikzfig{figure-04}
 \end{defn}
@@ -2666,7 +2685,7 @@ We compute some examples of tensor products:
 \begin{defn}
 Let $f_1:A_1 \to B_1$ and $f_2:A_2 \to B_2$ be homomorphisms of abelian groups, and observe that
 \begin{eq}
-(a_1,a_2) \mapsto f(a_1)\otimes f(a_2)
+(a_1,a_2) \mapsto f_1(a_1)\otimes f_2(a_2)
 \end{eq}
 is a bilinear map from $A_1 \times A_2 \to B_1 \otimes B_2$. Thus there is a unique homomorphism
 \begin{eq}
@@ -2680,7 +2699,7 @@ We have
 \begin{eq}
 C_n(X;G) = C_n(X) \otimes G,
 \end{eq}
-and $\partial_n^G = \partial_n^\Z \otimes 1$
+and $\partial_n^G = \partial_n^\Z \otimes 1$.
 \end{thm}
 
 \begin{prop}
@@ -2725,7 +2744,7 @@ Let $0 \to A \to B \to C \to 0$ be a short exact sequence. If $C$ is a free abel
 \end{prop}
 
 \begin{proof}
-Let $\{e_i\}$ be a basis for $C$, then $p:B \to C$ being surjective means we have $g_i$ with $p(g_i)=e_i$. Set $g:C \to B$ to be $g(e_i)=g_i$, which defines a homomorphism that satisfies condition (a) of the sequence being split.
+Let $\{e_i\}$ be a basis for $C$. Then $p:B \to C$ being surjective means we have $g_i$ with $p(g_i)=e_i$. Set $g:C \to B$ to be $g(e_i)=g_i$, which defines a homomorphism that satisfies condition (a) of the sequence being split.
 \end{proof}
 
 Now we can see how this applies to homology with coefficients. We have the diagram
@@ -2738,13 +2757,13 @@ and observe that the $B_n$ are free. Thus the sequence splits by \Cref{prop:free
 
 Now taking the long exact sequence in homology, we have
 \begin{eq}
-Z_n \otimes G \to H_n(C;G) \to B_{n-1}\otimes G \to Z_{n-1}\otimes G
+Z_n \otimes G \to H_n(C;G) \to B_{n-1}\otimes G \to Z_{n-1}\otimes G,
 \end{eq}
 which we break into a short exact sequence by
 \begin{eq}
-0 \to \Img(i_n \otimes 1) \to H_n(C;G) \to \ker (i_{n-1}\otimes 1) \to 0.
+0 \to \coker(i_n \otimes 1) \to H_n(C;G) \to \ker (i_{n-1}\otimes 1) \to 0.
 \end{eq}
-Now the remaing task is to express $\Img(i_n \otimes 1)$ and $\ker(i_{n-1}\otimes 1)$ in terms of $H_n(C)$ and $G$.
+Now the remaining task is to express $\coker(i_n \otimes 1)$ and $\ker(i_{n-1}\otimes 1)$ in terms of $H_n(C)$ and $G$.
 
 \begin{claim}
 \begin{eq}
@@ -2769,7 +2788,7 @@ is the first homology of the sequence
 \begin{eq}
 0 \to B_n \otimes G \to Z_n \otimes G \to H_n \otimes G \to0,
 \end{eq}
-which turns out to be an invariant depending only on $H_n$ and $G$, which is called $\Tor_1(H_n;G)$.
+which turns out to be an invariant depending only on $H_n$ and $G$, which is called $\Tor_1(H_n,G)$.
 \end{rmk}
 
 
